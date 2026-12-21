@@ -17,16 +17,13 @@ libraries = libraries.split("\n## ", 1)[0]
 
 proof_counts = Counter()
 project_links = set()
-lines = libraries.splitlines()
-for entry, proof in zip(lines, lines[1:] + [""]):
+library_entry = re.compile(r"- \[[^\]]+\]\((https://[^\s)]+)\) — .+ \(\*([^*]+)\*\)")
+for entry in libraries.splitlines():
     if not entry.startswith("- ["):
         continue
-    match = re.fullmatch(r"- \[[^\]]+\]\((https://[^\s)]+)\) — .+\\", entry)
-    check(match is not None, f"Invalid library entry: {entry}")
-    label = re.fullmatch(r"  \*\*What’s proved:\*\* \*(.+)\*", proof)
-    check(label is not None, f"Missing or invalid proof label for {entry}")
-    link = match[1]
-    proof_label = label[1]
+    match = library_entry.fullmatch(entry)
+    check(match is not None, f"Missing or invalid inline proof label for {entry}")
+    link, proof_label = match.groups()
     url = urlsplit(link)
     project = (url.netloc.lower(), url.path.rstrip("/").lower())
     check(project not in project_links, f"Duplicate library link: {link}")
@@ -47,7 +44,7 @@ for label, count, percentage in re.findall(coverage_entry, coverage, re.M):
 check({label: count for label, count in coverage_counts.items() if count} == dict(proof_counts),
       f"Update the coverage summary to match the library entries: {dict(proof_counts)}.")
 
-proved_count = proof_counts["Core functions match their specs"]
+proved_count = proof_counts["Core behavior proved"]
 for badge in (f"libraries-{library_count}-", f"core_behavior_proved-{proved_count}_of_{library_count}-"):
     check(f"https://img.shields.io/badge/{badge}" in readme, f"Update the badge URL for {badge}.")
 for alt in (f"Libraries: {library_count}", f"Core behavior proved in {proved_count} of {library_count} libraries"):

@@ -74,7 +74,7 @@ def build(output):
     categories = sections(content["Libraries"], 3)
     library_lines = content["Libraries"].splitlines()
     library_count = sum(line.startswith("- [") for line in library_lines)
-    proved = library_lines.count("  **What’s proved:** *Core functions match their specs*")
+    proved = sum(line.endswith("(*Core behavior proved*)") for line in library_lines)
 
     group_html = []
     category_links = []

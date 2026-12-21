@@ -227,7 +227,7 @@ code { font-size: .93em; }
   overflow-wrap: anywhere;
 }
 .library-group li a { font-weight: 700; }
-.library-group li strong { color: var(--ink); font-size: .88em; }
+.library-group li { padding: .65rem .8rem; }
 .library-group li em { font-size: .88em; font-style: normal; }
 .proof-coverage > ul { margin-bottom: 1rem; }
 .proof-coverage li strong:first-child { color: var(--ink); }
