@@ -209,7 +209,7 @@ code { font-size: .93em; }
 }
 .category-links a:hover { background: var(--spruce); text-decoration: underline; }
 
-.library-group > ul, .proof-coverage > ul {
+.proof-coverage > ul {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -217,7 +217,7 @@ code { font-size: .93em; }
   margin: 0;
   padding: 0;
 }
-.library-group li, .proof-coverage li {
+.proof-coverage li {
   padding: .8rem .9rem;
   border: 1px solid var(--line);
   border-radius: .55rem;
@@ -226,9 +226,30 @@ code { font-size: .93em; }
   font-size: .93rem;
   overflow-wrap: anywhere;
 }
-.library-group li a { font-weight: 700; }
-.library-group li { padding: .65rem .8rem; }
-.library-group li em { font-size: .88em; font-style: normal; }
+.library-group table {
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--white);
+  color: var(--muted);
+  font-size: .91rem;
+}
+.library-group th, .library-group td {
+  padding: .5rem .7rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.library-group th {
+  border-bottom: 1px solid var(--line);
+  color: var(--forest);
+}
+.library-group th:first-child { width: 28%; }
+.library-group tbody tr + tr td { border-top: 1px solid var(--line); }
+.library-group td a { font-weight: 700; }
+.library-group td em { font-size: .88em; font-style: normal; }
 .proof-coverage > ul { margin-bottom: 1rem; }
 .proof-coverage li strong:first-child { color: var(--ink); }
 .proof-coverage li strong:nth-of-type(2) {
@@ -254,7 +275,9 @@ code { font-size: .93em; }
   .sidebar { display: none; }
 }
 @media (max-width: 40rem) {
-  .library-group > ul, .proof-coverage > ul { grid-template-columns: minmax(0, 1fr); }
+  .proof-coverage > ul { grid-template-columns: minmax(0, 1fr); }
+  .library-group th:first-child { width: 35%; }
+  .library-group th, .library-group td { padding: .45rem .5rem; }
 }
 @media (max-width: 34rem) {
   .filter-fields, .resources ul, .site-footer { grid-template-columns: minmax(0, 1fr); }

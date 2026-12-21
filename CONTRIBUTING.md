@@ -4,11 +4,28 @@ Add a Rattle library, tool, example, or learning resource that someone can inspe
 
 ## Suggest an addition
 
-1. Check the [README](README.md) and open pull requests for the project.
-2. Link to the upstream repository or official documentation and place the entry in the closest section. Keep library entries alphabetical by project name.
+1. Check the [README](README.md) and open pull requests for the project. For a new repository, complete the [source review](#review-a-new-repository) before submitting.
+2. Link to the upstream repository or official documentation and place the entry in the closest section. Keep each library table alphabetical by project name.
 3. Write one sentence that explains what the project does or when someone would use it.
 4. For a library, end the description with a [proof coverage](README.md#proof-coverage) label in italic parentheses, like `(*Memory safety*)`. Include the source for the classification in your PR. If the source differs from the coverage summary, link it in the entry and explain the scope it covers. Use **Unclassified** when the available documentation does not establish a proof scope, and add that label to the summary if needed.
 5. Before opening the PR, open the links you changed, preview the README, and run `python3 .github/scripts/check-readme.py`. Update the summary and badge counts when library entries change.
+
+## Review a new repository
+
+A maintainer should review every new repository before merge. Record the source link, the commit or tag reviewed, and any outstanding concern in the pull request.
+
+1. Confirm that the link leads to the maintainer’s upstream project. Check the owner, fork status, recent history, and links from the project’s official documentation. Use a direct GitHub repository URL for each library.
+2. Inspect the public source and license. Read the dependency manifests, install scripts, and workflows as text. Check whether any advertised release can be traced to the source.
+3. Check GitHub issues and security advisories for reported problems. Leave the project out if the source is unavailable, the identity is unclear, or you find unresolved suspicious behavior. A missing advisory or a proof label alone gives limited evidence.
+4. Review from GitHub or its read-only metadata APIs. Keep candidate scripts, installers, and release binaries out of the catalog review and its CI.
+
+This command can help confirm a candidate’s identity and status:
+
+```sh
+gh repo view OWNER/REPO --json url,owner,isPrivate,isFork,isArchived,licenseInfo,pushedAt
+```
+
+[OpenSSF Scorecard](https://scorecard.dev/) can provide additional signals about project practices. Use it alongside review of the source and history.
 
 ## Report a correction
 

@@ -80,76 +80,88 @@ Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqt
 
 ### Post-quantum cryptography
 
-- [leanVM-rattle](https://github.com/jiayaoqijia/leanVM-rattle) — Port of Ethereum’s leanVM stack for aggregating post-quantum signatures. (*Memory safety*)
-- [pqc-rattle](https://github.com/jiayaoqijia/pqc-rattle) — Post-quantum key encapsulation and signatures, including ML-KEM, ML-DSA, and SLH-DSA. (*Memory safety*)
+| Library | Details |
+| --- | --- |
+| [leanVM-rattle](https://github.com/jiayaoqijia/leanVM-rattle) | Port of Ethereum’s leanVM stack for aggregating post-quantum signatures. (*Memory safety*) |
+| [pqc-rattle](https://github.com/jiayaoqijia/pqc-rattle) | Post-quantum key encapsulation and signatures, including ML-KEM, ML-DSA, and SLH-DSA. (*Memory safety*) |
 
 ### Cryptography and randomness
 
-- [blake3-rattle](https://github.com/jiayaoqijia/blake3-rattle) — BLAKE3 digests and keyed hashing. (*Core behavior proved*)
-- [chacha20-rattle](https://github.com/jiayaoqijia/chacha20-rattle) — ChaCha20 and XChaCha20 stream ciphers. (*Core behavior proved*)
-- [ed25519-dalek-rattle](https://github.com/jiayaoqijia/ed25519-dalek-rattle) — Ed25519 signing and verification with the Rust crate’s API. (*Core behavior proved*)
-- [getrandom-rattle](https://github.com/jiayaoqijia/getrandom-rattle) — Fills byte buffers with randomness supplied by Linux. (*Core behavior proved*)
-- [k256-rattle](https://github.com/jiayaoqijia/k256-rattle) — Keys, ECDSA signatures, key recovery, and ECDH on secp256k1, the curve of Bitcoin and Ethereum. Not constant-time. (*Core behavior proved*)
-- [md-5-rattle](https://github.com/jiayaoqijia/md-5-rattle) — MD5 digests for compatibility with legacy formats. (*Core behavior proved*)
-- [openssl-rattle](https://github.com/jiayaoqijia/openssl-rattle) — OpenSSL primitives with result proofs for selected hashes, MACs, key derivation functions, and authenticated ciphers. (*Some results proved*)
-- [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle) — RIPEMD-160 digests for Bitcoin addresses and other formats that need them. (*Core behavior proved*)
-- [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle) — Keys from passwords with scrypt and PBKDF2-HMAC-SHA-256. (*Core behavior proved*)
-- [sha1-rattle](https://github.com/jiayaoqijia/sha1-rattle) — SHA-1 digests for compatibility with legacy formats. (*Core behavior proved*)
-- [siphasher-rattle](https://github.com/jiayaoqijia/siphasher-rattle) — SipHash-1-3 and SipHash-2-4 for keyed hashing. (*Core behavior proved*)
-- [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle) — Keccak-256, SHA-3, SHAKE, cSHAKE, KMAC, TupleHash, and ParallelHash. (*Core behavior proved*)
-- [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle) — X25519 key exchange, with a proof that both sides get the same secret. Not known to be constant-time. (*Core behavior proved*)
-- [zeroize-rattle](https://github.com/jiayaoqijia/zeroize-rattle) — In-place clearing of sensitive values, with tests for write retention. (*Some results proved*)
+| Library | Details |
+| --- | --- |
+| [blake3-rattle](https://github.com/jiayaoqijia/blake3-rattle) | BLAKE3 digests and keyed hashing. (*Core behavior proved*) |
+| [chacha20-rattle](https://github.com/jiayaoqijia/chacha20-rattle) | ChaCha20 and XChaCha20 stream ciphers. (*Core behavior proved*) |
+| [ed25519-dalek-rattle](https://github.com/jiayaoqijia/ed25519-dalek-rattle) | Ed25519 signing and verification with the Rust crate’s API. (*Core behavior proved*) |
+| [getrandom-rattle](https://github.com/jiayaoqijia/getrandom-rattle) | Fills byte buffers with randomness supplied by Linux. (*Core behavior proved*) |
+| [k256-rattle](https://github.com/jiayaoqijia/k256-rattle) | Keys, ECDSA signatures, key recovery, and ECDH on secp256k1, the curve of Bitcoin and Ethereum. Not constant-time. (*Core behavior proved*) |
+| [md-5-rattle](https://github.com/jiayaoqijia/md-5-rattle) | MD5 digests for compatibility with legacy formats. (*Core behavior proved*) |
+| [openssl-rattle](https://github.com/jiayaoqijia/openssl-rattle) | OpenSSL primitives with result proofs for selected hashes, MACs, key derivation functions, and authenticated ciphers. (*Some results proved*) |
+| [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle) | RIPEMD-160 digests for Bitcoin addresses and other formats that need them. (*Core behavior proved*) |
+| [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle) | Keys from passwords with scrypt and PBKDF2-HMAC-SHA-256. (*Core behavior proved*) |
+| [sha1-rattle](https://github.com/jiayaoqijia/sha1-rattle) | SHA-1 digests for compatibility with legacy formats. (*Core behavior proved*) |
+| [siphasher-rattle](https://github.com/jiayaoqijia/siphasher-rattle) | SipHash-1-3 and SipHash-2-4 for keyed hashing. (*Core behavior proved*) |
+| [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle) | Keccak-256, SHA-3, SHAKE, cSHAKE, KMAC, TupleHash, and ParallelHash. (*Core behavior proved*) |
+| [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle) | X25519 key exchange, with a proof that both sides get the same secret. Not known to be constant-time. (*Core behavior proved*) |
+| [zeroize-rattle](https://github.com/jiayaoqijia/zeroize-rattle) | In-place clearing of sensitive values, with tests for write retention. (*Some results proved*) |
 
 ### Checksums and fast hashes
 
-- [adler2-rattle](https://github.com/jiayaoqijia/adler2-rattle) — Incremental Adler-32 checksums for zlib data. (*Core behavior proved*)
-- [crc32fast-rattle](https://github.com/jiayaoqijia/crc32fast-rattle) — CRC-32 checksums for formats such as gzip and ZIP. (*Core behavior proved*)
-- [fnv-rattle](https://github.com/jiayaoqijia/fnv-rattle) — FNV-1a hashing and hash-map adapters. (*Core behavior proved*)
-- [foldhash-rattle](https://github.com/jiayaoqijia/foldhash-rattle) — Fast, seeded hashing for hash-map keys. (*Core behavior proved*)
-- [rustc-hash-rattle](https://github.com/jiayaoqijia/rustc-hash-rattle) — Fx hashing, as used by the Rust compiler. (*Core behavior proved*)
+| Library | Details |
+| --- | --- |
+| [adler2-rattle](https://github.com/jiayaoqijia/adler2-rattle) | Incremental Adler-32 checksums for zlib data. (*Core behavior proved*) |
+| [crc32fast-rattle](https://github.com/jiayaoqijia/crc32fast-rattle) | CRC-32 checksums for formats such as gzip and ZIP. (*Core behavior proved*) |
+| [fnv-rattle](https://github.com/jiayaoqijia/fnv-rattle) | FNV-1a hashing and hash-map adapters. (*Core behavior proved*) |
+| [foldhash-rattle](https://github.com/jiayaoqijia/foldhash-rattle) | Fast, seeded hashing for hash-map keys. (*Core behavior proved*) |
+| [rustc-hash-rattle](https://github.com/jiayaoqijia/rustc-hash-rattle) | Fx hashing, as used by the Rust compiler. (*Core behavior proved*) |
 
 ### Collections
 
-- [arrayvec-rattle](https://github.com/jiayaoqijia/arrayvec-rattle) — Fixed-capacity vectors and strings backed by arrays. (*Core behavior proved*)
-- [bytes-rattle](https://github.com/jiayaoqijia/bytes-rattle) — Shared byte buffers and cursor-style reads and writes. (*Core behavior proved*)
-- [either-rattle](https://github.com/jiayaoqijia/either-rattle) — An enum for values that can take one of two types. (*Core behavior proved*)
-- [fixedbitset-rattle](https://github.com/jiayaoqijia/fixedbitset-rattle) — Compact sets of integer indices stored as bits. (*Core behavior proved*)
-- [indexmap-rattle](https://github.com/jiayaoqijia/indexmap-rattle) — Hash maps and sets that preserve insertion order. (*Core behavior proved*)
-- [lru-rattle](https://github.com/jiayaoqijia/lru-rattle) — A bounded cache that evicts the least recently used item. (*Core behavior proved*)
-- [once_cell-rattle](https://github.com/jiayaoqijia/once_cell-rattle) — Write-once cells and values initialized on first use. (*Specific guarantees*)
-- [slab-rattle](https://github.com/jiayaoqijia/slab-rattle) — Slot-based storage with stable keys for live entries. (*Core behavior proved*)
-- [smallvec-rattle](https://github.com/jiayaoqijia/smallvec-rattle) — Vectors that store short sequences inline and spill to the heap as they grow. (*Core behavior proved*)
+| Library | Details |
+| --- | --- |
+| [arrayvec-rattle](https://github.com/jiayaoqijia/arrayvec-rattle) | Fixed-capacity vectors and strings backed by arrays. (*Core behavior proved*) |
+| [bytes-rattle](https://github.com/jiayaoqijia/bytes-rattle) | Shared byte buffers and cursor-style reads and writes. (*Core behavior proved*) |
+| [either-rattle](https://github.com/jiayaoqijia/either-rattle) | An enum for values that can take one of two types. (*Core behavior proved*) |
+| [fixedbitset-rattle](https://github.com/jiayaoqijia/fixedbitset-rattle) | Compact sets of integer indices stored as bits. (*Core behavior proved*) |
+| [indexmap-rattle](https://github.com/jiayaoqijia/indexmap-rattle) | Hash maps and sets that preserve insertion order. (*Core behavior proved*) |
+| [lru-rattle](https://github.com/jiayaoqijia/lru-rattle) | A bounded cache that evicts the least recently used item. (*Core behavior proved*) |
+| [once_cell-rattle](https://github.com/jiayaoqijia/once_cell-rattle) | Write-once cells and values initialized on first use. (*Specific guarantees*) |
+| [slab-rattle](https://github.com/jiayaoqijia/slab-rattle) | Slot-based storage with stable keys for live entries. (*Core behavior proved*) |
+| [smallvec-rattle](https://github.com/jiayaoqijia/smallvec-rattle) | Vectors that store short sequences inline and spill to the heap as they grow. (*Core behavior proved*) |
 
 ### Text and search
 
-- [aho-corasick-rattle](https://github.com/jiayaoqijia/aho-corasick-rattle) — Search for multiple patterns in a single pass. (*Core behavior proved*)
-- [heck-rattle](https://github.com/jiayaoqijia/heck-rattle) — Unicode-aware conversion between naming styles such as snake_case and CamelCase. (*Core behavior proved*)
-- [idna-rattle](https://github.com/jiayaoqijia/idna-rattle) — Punycode conversion and DNS length checks. (*Some results proved*)
-- [memchr-rattle](https://github.com/jiayaoqijia/memchr-rattle) — SIMD-accelerated search for bytes and substrings. (*Core behavior proved*)
-- [strsim-rattle](https://github.com/jiayaoqijia/strsim-rattle) — Levenshtein and Damerau–Levenshtein edit distances. (*Core behavior proved*)
-- [unicode-ident-rattle](https://github.com/jiayaoqijia/unicode-ident-rattle) — Unicode rules for characters that begin or continue identifiers. (*Core behavior proved*)
-- [unicode-normalization-rattle](https://github.com/jiayaoqijia/unicode-normalization-rattle) — Canonical and compatibility normalization for Unicode strings. (*Core behavior proved*)
-- [utf8parse-rattle](https://github.com/jiayaoqijia/utf8parse-rattle) — Incremental UTF-8 decoding one byte at a time. (*Core behavior proved*)
+| Library | Details |
+| --- | --- |
+| [aho-corasick-rattle](https://github.com/jiayaoqijia/aho-corasick-rattle) | Search for multiple patterns in a single pass. (*Core behavior proved*) |
+| [heck-rattle](https://github.com/jiayaoqijia/heck-rattle) | Unicode-aware conversion between naming styles such as snake_case and CamelCase. (*Core behavior proved*) |
+| [idna-rattle](https://github.com/jiayaoqijia/idna-rattle) | Punycode conversion and DNS length checks. (*Some results proved*) |
+| [memchr-rattle](https://github.com/jiayaoqijia/memchr-rattle) | SIMD-accelerated search for bytes and substrings. (*Core behavior proved*) |
+| [strsim-rattle](https://github.com/jiayaoqijia/strsim-rattle) | Levenshtein and Damerau–Levenshtein edit distances. (*Core behavior proved*) |
+| [unicode-ident-rattle](https://github.com/jiayaoqijia/unicode-ident-rattle) | Unicode rules for characters that begin or continue identifiers. (*Core behavior proved*) |
+| [unicode-normalization-rattle](https://github.com/jiayaoqijia/unicode-normalization-rattle) | Canonical and compatibility normalization for Unicode strings. (*Core behavior proved*) |
+| [utf8parse-rattle](https://github.com/jiayaoqijia/utf8parse-rattle) | Incremental UTF-8 decoding one byte at a time. (*Core behavior proved*) |
 
 ### Numbers and formats
 
-- [base64-rattle](https://github.com/jiayaoqijia/base64-rattle) — SIMD Base64 encoding and decoding. (*Core behavior proved*)
-- [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle) — Base58 text for Bitcoin addresses, Solana keys, and similar formats, with checksums. (*Core behavior proved*)
-- [byteorder-rattle](https://github.com/jiayaoqijia/byteorder-rattle) — Read and write integers in big-endian or little-endian byte order. (*Core behavior proved*)
-- [form_urlencoded-rattle](https://github.com/jiayaoqijia/form_urlencoded-rattle) — Parse and serialize URL-encoded form fields. (*Core behavior proved*)
-- [hex-rattle](https://github.com/jiayaoqijia/hex-rattle) — Hexadecimal encoding and decoding with SIMD support. (*Core behavior proved*)
-- [httpdate-rattle](https://github.com/jiayaoqijia/httpdate-rattle) — Parse and format timestamps used in HTTP headers. (*Core behavior proved*)
-- [itoa-rattle](https://github.com/jiayaoqijia/itoa-rattle) — Format integers as decimal text. (*Core behavior proved*)
-- [leb128-rattle](https://github.com/jiayaoqijia/leb128-rattle) — Encode and decode variable-length integers in LEB128. (*Core behavior proved*)
-- [num-bigint-rattle](https://github.com/jiayaoqijia/num-bigint-rattle) — Arbitrary-precision integer arithmetic. (*Core behavior proved*)
-- [num-traits-rattle](https://github.com/jiayaoqijia/num-traits-rattle) — Numeric traits for primitive and wrapping integers. (*Some results proved*)
-- [percent-encoding-rattle](https://github.com/jiayaoqijia/percent-encoding-rattle) — Percent-escape and unescape URL bytes. (*Core behavior proved*)
-- [rand_core-rattle](https://github.com/jiayaoqijia/rand_core-rattle) — Random-generator traits, seed expansion, and block buffering. (*Core behavior proved*)
-- [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf) — Protocol Buffers wire decoder with a result proof for variable-length integers and reference tests for message traversal. (*Some results proved*)
-- [semver-rattle](https://github.com/jiayaoqijia/semver-rattle) — Semantic versions and Cargo-style version constraints. (*Core behavior proved*)
-- [snap-rattle](https://github.com/jiayaoqijia/snap-rattle) — Snappy compression, for single blocks and framed streams. (*Core behavior proved*)
-- [uuid-rattle](https://github.com/jiayaoqijia/uuid-rattle) — UUID handling based on RFC 9562. (*Core behavior proved*)
-- [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle) — Format floating-point numbers as the shortest decimal strings that round-trip. (*Core behavior proved*)
+| Library | Details |
+| --- | --- |
+| [base64-rattle](https://github.com/jiayaoqijia/base64-rattle) | SIMD Base64 encoding and decoding. (*Core behavior proved*) |
+| [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle) | Base58 text for Bitcoin addresses, Solana keys, and similar formats, with checksums. (*Core behavior proved*) |
+| [byteorder-rattle](https://github.com/jiayaoqijia/byteorder-rattle) | Read and write integers in big-endian or little-endian byte order. (*Core behavior proved*) |
+| [form_urlencoded-rattle](https://github.com/jiayaoqijia/form_urlencoded-rattle) | Parse and serialize URL-encoded form fields. (*Core behavior proved*) |
+| [hex-rattle](https://github.com/jiayaoqijia/hex-rattle) | Hexadecimal encoding and decoding with SIMD support. (*Core behavior proved*) |
+| [httpdate-rattle](https://github.com/jiayaoqijia/httpdate-rattle) | Parse and format timestamps used in HTTP headers. (*Core behavior proved*) |
+| [itoa-rattle](https://github.com/jiayaoqijia/itoa-rattle) | Format integers as decimal text. (*Core behavior proved*) |
+| [leb128-rattle](https://github.com/jiayaoqijia/leb128-rattle) | Encode and decode variable-length integers in LEB128. (*Core behavior proved*) |
+| [num-bigint-rattle](https://github.com/jiayaoqijia/num-bigint-rattle) | Arbitrary-precision integer arithmetic. (*Core behavior proved*) |
+| [num-traits-rattle](https://github.com/jiayaoqijia/num-traits-rattle) | Numeric traits for primitive and wrapping integers. (*Some results proved*) |
+| [percent-encoding-rattle](https://github.com/jiayaoqijia/percent-encoding-rattle) | Percent-escape and unescape URL bytes. (*Core behavior proved*) |
+| [rand_core-rattle](https://github.com/jiayaoqijia/rand_core-rattle) | Random-generator traits, seed expansion, and block buffering. (*Core behavior proved*) |
+| [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf) | Protocol Buffers wire decoder with a result proof for variable-length integers and reference tests for message traversal. (*Some results proved*) |
+| [semver-rattle](https://github.com/jiayaoqijia/semver-rattle) | Semantic versions and Cargo-style version constraints. (*Core behavior proved*) |
+| [snap-rattle](https://github.com/jiayaoqijia/snap-rattle) | Snappy compression, for single blocks and framed streams. (*Core behavior proved*) |
+| [uuid-rattle](https://github.com/jiayaoqijia/uuid-rattle) | UUID handling based on RFC 9562. (*Core behavior proved*) |
+| [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle) | Format floating-point numbers as the shortest decimal strings that round-trip. (*Core behavior proved*) |
 
 ## Contributing
 

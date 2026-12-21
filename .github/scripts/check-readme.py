@@ -3,7 +3,6 @@
 from collections import Counter
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
 
 
 def check(condition, message):
@@ -17,15 +16,17 @@ libraries = libraries.split("\n## ", 1)[0]
 
 proof_counts = Counter()
 project_links = set()
-library_entry = re.compile(r"- \[[^\]]+\]\((https://[^\s)]+)\) — .+ \(\*([^*]+)\*\)")
+library_entry = re.compile(r"\| \[[^\]]+\]\((https://[^\s)]+)\) \| .+ \(\*([^*]+)\*\) \|")
+github_repo = re.compile(r"https://github\.com/([A-Za-z0-9][A-Za-z0-9-]*)/([A-Za-z0-9_.-]+)/?", re.IGNORECASE)
 for entry in libraries.splitlines():
-    if not entry.startswith("- ["):
+    if not entry.startswith("| ["):
         continue
     match = library_entry.fullmatch(entry)
     check(match is not None, f"Missing or invalid inline proof label for {entry}")
     link, proof_label = match.groups()
-    url = urlsplit(link)
-    project = (url.netloc.lower(), url.path.rstrip("/").lower())
+    repo = github_repo.fullmatch(link)
+    check(repo is not None and repo[2] not in {".", ".."}, f"Use a direct GitHub repository URL: {link}")
+    project = (repo[1].lower(), repo[2].lower())
     check(project not in project_links, f"Duplicate library link: {link}")
     project_links.add(project)
     proof_counts[proof_label] += 1

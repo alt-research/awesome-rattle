@@ -6,10 +6,10 @@ const status = document.querySelector("#library-status");
 const groups = Array.from(document.querySelectorAll(".library-group"), (section) => {
   const heading = section.querySelector("h3");
   const shortcut = document.querySelector(`#category-links a[href="#${heading.id}"]`);
-  const entries = Array.from(section.querySelectorAll(":scope > ul > li"), (item) => ({
+  const entries = Array.from(section.querySelectorAll("tbody tr"), (item) => ({
     item,
     text: `${heading.textContent} ${item.textContent}`.toLowerCase(),
-    proof: item.querySelector(":scope > em:last-child").textContent.trim(),
+    proof: item.querySelector("td:last-child > em:last-child").textContent.trim(),
   }));
   return { section, shortcut, entries };
 });
