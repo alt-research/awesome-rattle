@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-58-0969da" alt="Libraries: 58"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-48_of_58-1a7f37" alt="Core behavior proved in 48 of 58 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-60-0969da" alt="Libraries: 60"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-50_of_60-1a7f37" alt="Core behavior proved in 50 of 60 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -66,7 +66,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core behavior proved**\
-  **48 libraries (83%)** — The proofs show that each core function returns the result its specification defines.
+  **50 libraries (83%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Some results proved**\
   **7 libraries (12%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific guarantees**\
@@ -74,7 +74,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🔴 **Memory safety**\
   **2 libraries (3%)** — Proofs cover safe memory access, such as staying within array bounds.
 
-Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs. The labels for these libraries come from their own proof notes: [bls12_381-rattle](https://github.com/jiayaoqijia/bls12_381-rattle/blob/main/SOUNDNESS.md), [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md), [c-kzg-rattle](https://github.com/jiayaoqijia/c-kzg-rattle/blob/main/SOUNDNESS.md), [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md), [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf#proofs-vs-unit-tests), [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md), [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle/blob/main/SOUNDNESS.md), [snap-rattle](https://github.com/jiayaoqijia/snap-rattle/blob/main/SOUNDNESS.md), [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle/blob/main/SOUNDNESS.md), [tinyvec-rattle](https://github.com/jiayaoqijia/tinyvec-rattle/blob/main/SOUNDNESS.md) and [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md).
+Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs. The labels for these libraries come from their own proof notes: [alloy-rlp-rattle](https://github.com/jiayaoqijia/alloy-rlp-rattle/blob/main/SOUNDNESS.md), [blake2-rattle](https://github.com/jiayaoqijia/blake2-rattle/blob/main/SOUNDNESS.md), [bls12_381-rattle](https://github.com/jiayaoqijia/bls12_381-rattle/blob/main/SOUNDNESS.md), [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md), [c-kzg-rattle](https://github.com/jiayaoqijia/c-kzg-rattle/blob/main/SOUNDNESS.md), [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md), [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf#proofs-vs-unit-tests), [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md), [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle/blob/main/SOUNDNESS.md), [snap-rattle](https://github.com/jiayaoqijia/snap-rattle/blob/main/SOUNDNESS.md), [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle/blob/main/SOUNDNESS.md), [tinyvec-rattle](https://github.com/jiayaoqijia/tinyvec-rattle/blob/main/SOUNDNESS.md) and [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md).
 
 ## Libraries
 
@@ -89,6 +89,7 @@ Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqt
 
 | Library | Proof | Details |
 | --- | --- | --- |
+| [blake2-rattle](https://github.com/jiayaoqijia/blake2-rattle) | 🟢 Core behavior proved | BLAKE2b digests and keyed hashing, as RFC 7693 defines them. |
 | [blake3-rattle](https://github.com/jiayaoqijia/blake3-rattle) | 🟢 Core behavior proved | BLAKE3 digests and keyed hashing. |
 | [bls12_381-rattle](https://github.com/jiayaoqijia/bls12_381-rattle) | 🟠 Some results proved | BLS12-381 curve, pairing, and signatures for Ethereum, with proofs for the field arithmetic. Not constant-time. |
 | [c-kzg-rattle](https://github.com/jiayaoqijia/c-kzg-rattle) | 🟠 Some results proved | KZG commitments and proofs for Ethereum blobs and cells, with proofs for the field arithmetic. |
@@ -148,6 +149,7 @@ Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqt
 
 | Library | Proof | Details |
 | --- | --- | --- |
+| [alloy-rlp-rattle](https://github.com/jiayaoqijia/alloy-rlp-rattle) | 🟢 Core behavior proved | Reads and writes RLP, the encoding of Ethereum’s transactions and blocks, and accepts only the one valid encoding of a value. |
 | [base64-rattle](https://github.com/jiayaoqijia/base64-rattle) | 🟢 Core behavior proved | SIMD Base64 encoding and decoding. |
 | [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle) | 🟢 Core behavior proved | Base58 text for Bitcoin addresses, Solana keys, and similar formats, with checksums. |
 | [byteorder-rattle](https://github.com/jiayaoqijia/byteorder-rattle) | 🟢 Core behavior proved | Read and write integers in big-endian or little-endian byte order. |
