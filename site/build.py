@@ -68,9 +68,26 @@ def write_discovery_files(output, content):
 
 
 
+def apply_site_library_layout(content):
+    # GitHub has a standalone Proof column. Keep the website’s compact layout.
+    libraries = content["Libraries"]
+    entry = r"(?m)^(\| \[[^\]]+\]\([^)]+\) \|) [🟢🟠🔴⚪] ([^|]+) \| (.+) \|$"
+    normalized, count = re.subn(entry, r"\1 \3 (*\2*) |", libraries)
+    if count != sum(line.startswith("| [") for line in libraries.splitlines()):
+        raise ValueError("A library row does not match the GitHub catalog format.")
+    content["Libraries"] = (
+        normalized.replace("| Library | Proof | Details |", "| Library | Details |")
+        .replace("| --- | --- | --- |", "| --- | --- |")
+    )
+    content["Proof coverage"] = re.sub(
+        r"(?m)^- [🟢🟠🔴⚪] (?=\*\*)", "- ", content["Proof coverage"]
+    )
+
+
 def build(output):
     readme = (SITE.parent / "README.md").read_text(encoding="utf-8")
     content = sections(readme, 2)
+    apply_site_library_layout(content)
     categories = sections(content["Libraries"], 3)
     library_lines = content["Libraries"].splitlines()
     library_count = sum(line.startswith("| [") for line in library_lines)
