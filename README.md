@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-53-0969da" alt="Libraries: 53"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-45_of_53-1a7f37" alt="Core behavior proved in 45 of 53 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-54-0969da" alt="Libraries: 54"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-46_of_54-1a7f37" alt="Core behavior proved in 46 of 54 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a></p>
@@ -66,7 +66,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The **What’s proved** label tells you what the proofs cover for each library. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - **Core functions match their specs**\
-  **45 libraries (85%)** — The proofs show that each core function returns the result its specification defines.
+  **46 libraries (85%)** — The proofs show that each core function returns the result its specification defines.
 - **Some functions match their specs**\
   **5 libraries (9%)** — The proofs establish that result for some core functions.
 - **Specific guarantees**\
@@ -74,7 +74,7 @@ The **What’s proved** label tells you what the proofs cover for each library. 
 - **Memory safety**\
   **2 libraries (4%)** — Proofs cover safe memory access, such as staying within array bounds.
 
-Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs. The labels for these libraries come from their own proof notes: [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md), [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md), [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf#proofs-vs-unit-tests), [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md), [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle/blob/main/SOUNDNESS.md) and [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md).
+Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs. The labels for these libraries come from their own proof notes: [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md), [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md), [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf#proofs-vs-unit-tests), [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md), [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle/blob/main/SOUNDNESS.md), [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle/blob/main/SOUNDNESS.md) and [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md).
 
 ## Libraries
 
@@ -108,6 +108,8 @@ Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqt
 - [sha1-rattle](https://github.com/jiayaoqijia/sha1-rattle) — SHA-1 digests for compatibility with legacy formats.\
   **What’s proved:** *Core functions match their specs*
 - [siphasher-rattle](https://github.com/jiayaoqijia/siphasher-rattle) — SipHash-1-3 and SipHash-2-4 for keyed hashing.\
+  **What’s proved:** *Core functions match their specs*
+- [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle) — Keccak-256, SHA-3, SHAKE, cSHAKE, KMAC, TupleHash, and ParallelHash.\
   **What’s proved:** *Core functions match their specs*
 - [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle) — X25519 key exchange, with a proof that both sides get the same secret. Not known to be constant-time.\
   **What’s proved:** *Core functions match their specs*
