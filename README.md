@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-63-0969da" alt="Libraries: 63"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-53_of_63-1a7f37" alt="Core behavior proved in 53 of 63 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-68-0969da" alt="Libraries: 68"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-58_of_68-1a7f37" alt="Core behavior proved in 58 of 68 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -66,15 +66,15 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core behavior proved**\
-  **53 libraries (84%)** — The proofs show that each core function returns the result its specification defines.
+  **58 libraries (85%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Some results proved**\
-  **7 libraries (11%)** — The proofs show that some core functions return the results their specifications define.
+  **7 libraries (10%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific guarantees**\
-  **1 library (2%)** — Proofs cover particular rules, such as avoiding data races.
+  **1 library (1%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory safety**\
   **2 libraries (3%)** — Proofs cover safe memory access, such as staying within array bounds.
 
-Most labels were first compiled for [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/), whose Rattle page has moved here. That review, as of 21 Dec 2026, compared the labels with the repositories without rebuilding the proofs. The labels for these libraries come from their own proof notes: [alloy-rlp-rattle](https://github.com/jiayaoqijia/alloy-rlp-rattle/blob/main/SOUNDNESS.md), [bit-vec-rattle](https://github.com/jiayaoqijia/bit-vec-rattle/blob/main/SOUNDNESS.md), [blake2-rattle](https://github.com/jiayaoqijia/blake2-rattle/blob/main/SOUNDNESS.md), [bls12_381-rattle](https://github.com/jiayaoqijia/bls12_381-rattle/blob/main/SOUNDNESS.md), [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md), [c-kzg-rattle](https://github.com/jiayaoqijia/c-kzg-rattle/blob/main/SOUNDNESS.md), [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md), [murmur3-rattle](https://github.com/jiayaoqijia/murmur3-rattle/blob/main/SOUNDNESS.md), [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf#proofs-vs-unit-tests), [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md), [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle/blob/main/SOUNDNESS.md), [shlex-rattle](https://github.com/jiayaoqijia/shlex-rattle/blob/main/SOUNDNESS.md), [snap-rattle](https://github.com/jiayaoqijia/snap-rattle/blob/main/SOUNDNESS.md), [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle/blob/main/SOUNDNESS.md), [tinyvec-rattle](https://github.com/jiayaoqijia/tinyvec-rattle/blob/main/SOUNDNESS.md) and [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md).
+Most labels were first compiled for [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/), whose Rattle page has moved here. That review, as of 21 Dec 2026, compared the labels with the repositories without rebuilding the proofs. The labels for these libraries come from their own proof notes: [alloy-rlp-rattle](https://github.com/jiayaoqijia/alloy-rlp-rattle/blob/main/SOUNDNESS.md), [bit-vec-rattle](https://github.com/jiayaoqijia/bit-vec-rattle/blob/main/SOUNDNESS.md), [blake2-rattle](https://github.com/jiayaoqijia/blake2-rattle/blob/main/SOUNDNESS.md), [bls12_381-rattle](https://github.com/jiayaoqijia/bls12_381-rattle/blob/main/SOUNDNESS.md), [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md), [c-kzg-rattle](https://github.com/jiayaoqijia/c-kzg-rattle/blob/main/SOUNDNESS.md), [ethereum_ssz-rattle](https://github.com/jiayaoqijia/ethereum_ssz-rattle/blob/main/SOUNDNESS.md), [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md), [modexp-rattle](https://github.com/jiayaoqijia/modexp-rattle/blob/main/SOUNDNESS.md), [murmur3-rattle](https://github.com/jiayaoqijia/murmur3-rattle/blob/main/SOUNDNESS.md), [p256-rattle](https://github.com/jiayaoqijia/p256-rattle/blob/main/SOUNDNESS.md), [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf#proofs-vs-unit-tests), [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md), [ruint-rattle](https://github.com/jiayaoqijia/ruint-rattle/blob/main/SOUNDNESS.md), [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle/blob/main/SOUNDNESS.md), [shlex-rattle](https://github.com/jiayaoqijia/shlex-rattle/blob/main/SOUNDNESS.md), [snap-rattle](https://github.com/jiayaoqijia/snap-rattle/blob/main/SOUNDNESS.md), [substrate-bn-rattle](https://github.com/jiayaoqijia/substrate-bn-rattle/blob/main/SOUNDNESS.md), [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle/blob/main/SOUNDNESS.md), [tinyvec-rattle](https://github.com/jiayaoqijia/tinyvec-rattle/blob/main/SOUNDNESS.md) and [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md).
 
 ## Libraries
 
@@ -87,7 +87,7 @@ Most labels were first compiled for [PQ Tracker (pqtracker.xyz)](https://pqtrack
 
 ### Cryptography and randomness
 
-bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, and x25519-dalek-rattle use elliptic curves, which a large enough quantum computer could break.
+bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, substrate-bn-rattle, and x25519-dalek-rattle use elliptic curves, which a large enough quantum computer could break.
 
 | Library | Proof | Details |
 | --- | --- | --- |
@@ -100,11 +100,14 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, and x25519-da
 | [getrandom-rattle](https://github.com/jiayaoqijia/getrandom-rattle) | 🟢 Core behavior proved | Fills byte buffers with randomness supplied by Linux. That the bytes are random is the kernel’s promise, not something proved here. |
 | [k256-rattle](https://github.com/jiayaoqijia/k256-rattle) | 🟢 Core behavior proved | Keys, ECDSA signatures, key recovery, and ECDH on secp256k1, the curve of Bitcoin and Ethereum. Not constant-time, so never use it with real keys. |
 | [md-5-rattle](https://github.com/jiayaoqijia/md-5-rattle) | 🟢 Core behavior proved | MD5 digests for compatibility with legacy formats. |
+| [modexp-rattle](https://github.com/jiayaoqijia/modexp-rattle) | 🟢 Core behavior proved | Powers modulo a number, for numbers of every length, as in RSA and Ethereum’s contract 0x05. Not constant-time, so not for secret exponents. |
 | [openssl-rattle](https://github.com/jiayaoqijia/openssl-rattle) | 🟠 Some results proved | OpenSSL primitives with result proofs for selected hashes, MACs, key derivation functions, and authenticated ciphers. The rest, such as SHA-1, CMAC, and PBKDF2, is only tested. |
+| [p256-rattle](https://github.com/jiayaoqijia/p256-rattle) | 🟢 Core behavior proved | Verifies ECDSA signatures on P-256, the curve of passkeys and many certificates. It cannot sign. |
 | [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle) | 🟢 Core behavior proved | RIPEMD-160 digests for Bitcoin addresses and other formats that need them. RIPEMD-128, RIPEMD-256, and RIPEMD-320 are missing. |
 | [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle) | 🟢 Core behavior proved | Keys from passwords with scrypt and PBKDF2-HMAC-SHA-256. Not constant-time, so never use it with real passwords. |
 | [sha1-rattle](https://github.com/jiayaoqijia/sha1-rattle) | 🟢 Core behavior proved | SHA-1 digests for compatibility with legacy formats. |
 | [siphasher-rattle](https://github.com/jiayaoqijia/siphasher-rattle) | 🟢 Core behavior proved | SipHash-1-3 and SipHash-2-4 for keyed hashing. |
+| [substrate-bn-rattle](https://github.com/jiayaoqijia/substrate-bn-rattle) | 🟢 Core behavior proved | Adds and multiplies points in the first group of BN254, as Ethereum’s contracts 0x06 and 0x07 do. It has no pairing. Not constant-time. |
 | [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle) | 🟢 Core behavior proved | Keccak-256, SHA-3, SHAKE, cSHAKE, KMAC, TupleHash, and ParallelHash. Nothing is proved about timing, so never use KMAC with a real key. |
 | [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle) | 🟢 Core behavior proved | X25519 key exchange, with a proof that both sides get the same secret. Not known to be constant-time, so never use it with real keys. |
 | [zeroize-rattle](https://github.com/jiayaoqijia/zeroize-rattle) | 🟠 Some results proved | In-place clearing of sensitive values, with tests for write retention. |
@@ -158,6 +161,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, and x25519-da
 | [base64-rattle](https://github.com/jiayaoqijia/base64-rattle) | 🟢 Core behavior proved | SIMD Base64 encoding and decoding. |
 | [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle) | 🟢 Core behavior proved | Base58 text for Bitcoin addresses, Solana keys, and similar formats, with checksums. Not constant-time, so not for secret keys. |
 | [byteorder-rattle](https://github.com/jiayaoqijia/byteorder-rattle) | 🟢 Core behavior proved | Read and write integers in big-endian or little-endian byte order. |
+| [ethereum_ssz-rattle](https://github.com/jiayaoqijia/ethereum_ssz-rattle) | 🟢 Core behavior proved | Reads and writes SSZ, the encoding of Ethereum’s consensus layer, with its Merkle roots and proofs. |
 | [form_urlencoded-rattle](https://github.com/jiayaoqijia/form_urlencoded-rattle) | 🟢 Core behavior proved | Parse and serialize URL-encoded form fields. |
 | [hex-rattle](https://github.com/jiayaoqijia/hex-rattle) | 🟢 Core behavior proved | Hexadecimal encoding and decoding with SIMD support. |
 | [httpdate-rattle](https://github.com/jiayaoqijia/httpdate-rattle) | 🟢 Core behavior proved | Parse and format timestamps used in HTTP headers. |
@@ -168,6 +172,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, and x25519-da
 | [percent-encoding-rattle](https://github.com/jiayaoqijia/percent-encoding-rattle) | 🟢 Core behavior proved | Percent-escape and unescape URL bytes. |
 | [rand_core-rattle](https://github.com/jiayaoqijia/rand_core-rattle) | 🟢 Core behavior proved | Random-generator traits, seed expansion, and block buffering. It makes no random numbers itself. |
 | [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf) | 🟠 Some results proved | Protocol Buffers wire decoder with a result proof for variable-length integers and reference tests for message traversal. |
+| [ruint-rattle](https://github.com/jiayaoqijia/ruint-rattle) | 🟢 Core behavior proved | Unsigned integers of 256 bits, as Ethereum uses them. Not constant-time, so not for secret keys. |
 | [semver-rattle](https://github.com/jiayaoqijia/semver-rattle) | 🟢 Core behavior proved | Semantic versions and Cargo-style version constraints. |
 | [snap-rattle](https://github.com/jiayaoqijia/snap-rattle) | 🟢 Core behavior proved | Snappy compression, for single blocks and framed streams. Compressed data is proved to decompress to the input, but its exact bytes are only tested. The stream reader and writer are missing. |
 | [uuid-rattle](https://github.com/jiayaoqijia/uuid-rattle) | 🟢 Core behavior proved | UUID handling based on RFC 9562. |
