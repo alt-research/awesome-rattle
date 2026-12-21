@@ -75,7 +75,12 @@ def run(args):
         old = project.read()
         latest = catalog.plan(old)
         changes = {k: dict(locked=v, catalog=latest[k]) for k, v in old.items() if v != latest[k]}
-        rows = [f"{k}  {old[k]['revision']} -> {latest[k]['revision']}" for k in sorted(changes)]
+        rows = []
+        for name in sorted(changes):
+            fields = [field for field in old[name] if old[name][field] != latest[name][field]]
+            rows.append(f"{name}  changed {', '.join(sorted(fields))}")
+            for field in sorted(fields):
+                rows.append(f"  {field}  {old[name][field]} -> {latest[name][field]}")
         return changes, "\n".join(rows) or "All pins match this catalog"
     pins = project.change(command, getattr(args, "names", []))
     rows = [f"{name}  {pin['revision']}  @{pin['module']}{pin['target']}" for name, pin in pins.items()]

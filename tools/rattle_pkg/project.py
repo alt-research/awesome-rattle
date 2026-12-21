@@ -1,4 +1,5 @@
 """Explicit project operations. Only Bazel fetches or evaluates dependency modules."""
+import ast
 import hashlib
 import json
 import os
@@ -34,6 +35,37 @@ def dump(data):
     return json.dumps(data, indent=2, sort_keys=True) + "\n"
 
 
+def inspect_module(text, packages, initialized):
+    """Inspect literal top-level declarations in the Python-compatible Starlark subset."""
+    try:
+        body = ast.parse(text).body
+    except SyntaxError as error:
+        raise ValueError(f"Cannot inspect MODULE.bazel near line {error.lineno}") from error
+    modules = {p["module"] for p in packages.values()}
+    includes = rattle = 0
+    for node in body:
+        if not isinstance(node, ast.Expr) or not isinstance(node.value, ast.Call):
+            continue
+        call = node.value
+        if not isinstance(call.func, ast.Name):
+            continue
+        name = call.func.id
+        if name == "include" and call.args and isinstance(call.args[0], ast.Constant):
+            includes += call.args[0].value == "//:" + GENERATED
+        if name != "bazel_dep" and not name.endswith("_override"):
+            continue
+        fields = {kw.arg: kw.value.value for kw in call.keywords if isinstance(kw.value, ast.Constant)}
+        module = fields.get("name" if name == "bazel_dep" else "module_name")
+        if name == "bazel_dep" and module == "rattle":
+            rattle += 1
+        if module in modules:
+            raise ValueError(f"MODULE.bazel already declares or overrides {module}")
+    if rattle != 1:
+        raise ValueError("Expected one direct Rattle dependency in MODULE.bazel")
+    if includes != int(initialized):
+        raise ValueError(f"Expected {int(initialized)} includes of {GENERATED} in MODULE.bazel")
+
+
 class Project:
     def __init__(self, catalog, directory):
         self.catalog = catalog
@@ -52,8 +84,7 @@ class Project:
                 raise ValueError(f"{p.name} already exists")
         if self.module.exists():
             text = self.module.read_text(encoding="utf-8")
-            if GENERATED in text or not re.search(r'bazel_dep\(\s*name\s*=\s*["\x27]rattle["\x27]', text):
-                raise ValueError("Expected a Rattle module without an existing rattle.MODULE.bazel include")
+            inspect_module(text, {}, initialized=False)
             if path:
                 raise ValueError("Use the existing module's Rattle override, omit --rattle")
         else:
@@ -65,11 +96,11 @@ class Project:
         self.root.mkdir(parents=True, exist_ok=True)
         if not any((self.root / name).exists() for name in ("BUILD", "BUILD.bazel")):
             write(self.root / "BUILD.bazel", "# Root package for the module include.\n")
-        self.save({})
+        self.save({}, initialized=False)
         write(self.module, text.rstrip() + "\n\n" + INCLUDE + "\n")
 
     def read(self, check=True):
-        if not self.module.exists() or INCLUDE not in self.module.read_text(encoding="utf-8").splitlines():
+        if not self.module.exists():
             raise ValueError("Missing module include. Run rattle-pkg init in a Rattle project")
         if not any((self.root / name).is_file() for name in ("BUILD", "BUILD.bazel")):
             raise ValueError("Root BUILD file required by the module include")
@@ -82,6 +113,7 @@ class Project:
             if not isinstance(record, dict) or name != item["name"] or record.get("url") != item["url"]:
                 raise ValueError(f"Locked source does not match catalog for {name}")
             validate_pin(record)
+        inspect_module(self.module.read_text(encoding="utf-8"), packages if check else {}, initialized=True)
         if check:
             if json.loads(self.manifest.read_text(encoding="utf-8")) != {"dependencies": sorted(packages)}:
                 raise ValueError("Manifest differs from lockfile. Run sync after reviewing the manifest")
@@ -89,7 +121,9 @@ class Project:
                 raise ValueError(f"{GENERATED} differs from lockfile. Run sync to regenerate")
         return packages
 
-    def save(self, packages):
+    def save(self, packages, initialized=True):
+        if initialized:
+            inspect_module(self.module.read_text(encoding="utf-8"), packages, initialized=True)
         generated = bazel(packages)
         write(self.manifest, dump({"dependencies": sorted(packages)}))
         write(self.lock, dump({"version": 1, "packages": packages}))

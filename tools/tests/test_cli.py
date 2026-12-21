@@ -153,3 +153,33 @@ class TestPackages(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             Catalog(index)
+
+    def test_commented_dependency(self):
+        self.project.module.write_text('# bazel_dep(name = "rattle")\n')
+        self.cli("init", success=False)
+        self.assertFalse(self.project.manifest.exists())
+        self.project.module.write_text('bazel_dep(\n name="rattle",\n)\n')
+        self.cli("init")
+        self.project.module.write_text('# bazel_dep(name = "rattle")\n' + INCLUDE)
+        self.cli("check", success=False)
+
+    def test_conflicting_declarations(self):
+        self.project.init(None)
+        existing = self.project.module.read_text()
+        for extra in ['bazel_dep(name = "url_rattle")',
+                      'local_path_override(module_name = "url_rattle", path="../url")']:
+            self.project.module.write_text(existing + extra)
+            self.cli("add", "url", success=False)
+            self.assertEqual({}, self.cli("check"))
+        self.project.module.write_text(existing + INCLUDE)
+        self.cli("check", success=False)
+
+    def test_metadata_only_change(self):
+        self.project.init(None)
+        pins = self.project.change("add", ["url"])
+        pins["url-rattle"]["target"] = "//url:old"
+        self.project.save(pins)
+        result = subprocess.check_output([sys.executable, str(TOOLS / "rattle-pkg"), "outdated"],
+                                         cwd=self.root, text=True)
+        self.assertIn("target  //url:old -> //url:url", result)
+        self.assertNotIn("revision", result)

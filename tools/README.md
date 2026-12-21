@@ -31,7 +31,7 @@ cd demo
 bazel build @adler2_rattle//adler2:adler2 @url_rattle//url:url
 ```
 
-In an existing Rattle project run `"$pkg" init` at the root, omitting `--rattle`. The tool expects a direct `bazel_dep(name = "rattle")` and keeps your compiler selection. It appends one include to MODULE.bazel and creates an empty root package if needed. Check for existing manual declarations of the same modules before adding dependencies. Keep one writer per project.
+In an existing Rattle project run `"$pkg" init` at the root, omitting `--rattle`. The tool expects a direct `bazel_dep(name = "rattle")` and keeps your compiler selection. It appends one include to MODULE.bazel and creates an empty root package if needed. The CLI checks literal top-level calls in Python-compatible Starlark syntax without evaluating the module. Review other includes and computed declarations for conflicts. Keep one writer per project.
 
 Use the printed labels in your target's `deps`, for example `"@adler2_rattle//adler2:adler2"`. Build your own consuming target too. You can use `plan` without initialization to inspect or manually integrate the declarations.
 
@@ -65,7 +65,7 @@ For a library's own skill, first inspect the link and digest, then choose a dest
 "$pkg" skill adler2 --install .claude/skills
 ```
 
-This selects the **catalog revision**. Use `skill adler2 --locked` to preview the revision and digest in a trusted project lock. Add `--install DIR` to install that version. The installer verifies SHA-256 on the downloaded bytes, rewrites repository-relative links to the pinned source, normalizes underscores in the skill name and creates a fresh folder. It refuses to overwrite a folder. A matching digest establishes consistency with this index. Inspect instructions before enabling them.
+This selects the **catalog revision**. Use `skill adler2 --locked` to preview the revision and digest in a trusted project lock. Add `--install DIR` to install that version. The installer verifies SHA-256 on the downloaded bytes, rewrites repository-relative links to the pinned source, normalizes underscores in the skill name and creates a fresh folder. It refuses to overwrite a folder. Some skills explain manual setup from a local checkout. In managed projects, keep the generated pins, skip duplicate declarations or local overrides and follow the skill’s API and proof guidance. A matching digest establishes consistency with the selected metadata. Inspect instructions before enabling them.
 
 ## Read-only MCP server
 

@@ -12,3 +12,5 @@ Use `tools/rattle-pkg` in an [Awesome Rattle checkout](https://github.com/alt-re
 5. Review the project diff, including the lock and generated files. Build affected targets with Bazel in a supported environment when permitted. Report the build result separately from the catalog label and lock consistency.
 
 For library skills, `skill NAME` shows the pinned file and expected digest. Review the content before an authorized `skill NAME --install DIR`. The directory is the parent of the new skill folder.
+
+For managed dependencies skip any manual clone, bazel_dep or local_path_override steps in a library skill. Keep the generated dependency and use its API and proof guidance.
