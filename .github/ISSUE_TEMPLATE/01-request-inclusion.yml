@@ -1,0 +1,70 @@
+name: Request project inclusion
+description: Suggest a Rattle library, tool, example, or learning resource for the catalog.
+labels:
+  - inclusion
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the project name in the issue title. Check the [catalog](https://rattle.to/) and [open requests](https://github.com/alt-research/awesome-rattle/issues?q=is%3Aissue+is%3Aopen+label%3Ainclusion) for duplicates.
+  - type: input
+    id: upstream
+    attributes:
+      label: Upstream project URL
+      description: Link to the public upstream repository or official resource.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Library
+        - Tool
+        - Example or application
+        - Guide or learning resource
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: What does it do?
+      description: Explain how it uses Rattle or AnTT and when a reader would use it. Mention the closest library category if you know it.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: References and limits
+      description: Link to the relevant docs, a demo, or proof notes. If the project claims proofs, describe what is proved and what is covered by tests. Mention any known limitations.
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Upstream commit or release
+      description: Link to the exact revision your references describe, if known.
+  - type: dropdown
+    id: proof
+    attributes:
+      label: Suggested library proof label
+      description: Choose a label for a library if the references support one. Choose Unclassified if the proof scope is unclear.
+      options:
+        - Core behavior proved
+        - Some results proved
+        - Specific guarantees
+        - Memory safety
+        - Unclassified
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Your relationship to the project
+      options:
+        - Maintainer or author
+        - Contributor
+        - User
+        - No affiliation
+        - Other
+    validations:
+      required: true

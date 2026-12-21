@@ -8,7 +8,7 @@
   <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-47_of_57-1a7f37" alt="Core behavior proved in 47 of 57 libraries"></a>
 </p>
 
-<p align="center"><a href="https://rattle.to/">Browse the website</a></p>
+<p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
 
 ## Contents
 
@@ -167,7 +167,7 @@ Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqt
 
 ## Contributing
 
-See the [contribution guide](CONTRIBUTING.md) to suggest a project or report a correction.
+Use the [inclusion request form](https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml) to suggest a project. See the [contribution guide](CONTRIBUTING.md) for source review, pull requests, and corrections.
 
 ## License
 

@@ -2,9 +2,15 @@
 
 Add a Rattle library, tool, example, or learning resource that someone can inspect and use. Corrections to descriptions, links, and proof classifications are welcome.
 
-## Suggest an addition
+## Request project inclusion
 
-1. Check the [README](README.md) and open pull requests for the project. For a new repository, complete the [source review](#review-a-new-repository) before submitting.
+1. Check the [catalog](README.md) and [open inclusion requests](https://github.com/alt-research/awesome-rattle/issues?q=is%3Aissue+is%3Aopen+label%3Ainclusion) for the project.
+2. Open an [inclusion request](https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml) with the upstream link, its use case, and supporting references. Include the commit or release and proof scope if you know them.
+3. A maintainer reviews the request and checks the sources before adding the project. Use the issue to discuss the listing and record any follow-up.
+
+## Prepare a catalog pull request
+
+1. Link the inclusion issue if one exists. For a new repository, record the [source review](#review-a-new-repository) before merging.
 2. Link to the upstream repository or official documentation and place the entry in the closest section. Keep each library table alphabetical by project name.
 3. Write one sentence that explains what the project does or when someone would use it.
 4. For a library, end the description with a [proof coverage](README.md#proof-coverage) label in italic parentheses, like `(*Memory safety*)`. Include the source for the classification in your PR. If the source differs from the coverage summary, link it in the entry and explain the scope it covers. Use **Unclassified** when the available documentation does not establish a proof scope, and add that label to the summary if needed.
