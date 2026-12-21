@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-55-0969da" alt="Libraries: 55"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-47_of_55-1a7f37" alt="Core behavior proved in 47 of 55 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-56-0969da" alt="Libraries: 56"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-47_of_56-1a7f37" alt="Core behavior proved in 47 of 56 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a></p>
@@ -66,15 +66,15 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - **Core behavior proved**\
-  **47 libraries (85%)** — The proofs show that each core function returns the result its specification defines.
+  **47 libraries (84%)** — The proofs show that each core function returns the result its specification defines.
 - **Some results proved**\
-  **5 libraries (9%)** — The proofs show that some core functions return the results their specifications define.
+  **6 libraries (11%)** — The proofs show that some core functions return the results their specifications define.
 - **Specific guarantees**\
   **1 library (2%)** — Proofs cover particular rules, such as avoiding data races.
 - **Memory safety**\
   **2 libraries (4%)** — Proofs cover safe memory access, such as staying within array bounds.
 
-Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs. The labels for these libraries come from their own proof notes: [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md), [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md), [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf#proofs-vs-unit-tests), [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md), [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle/blob/main/SOUNDNESS.md), [snap-rattle](https://github.com/jiayaoqijia/snap-rattle/blob/main/SOUNDNESS.md), [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle/blob/main/SOUNDNESS.md) and [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md).
+Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs. The labels for these libraries come from their own proof notes: [bls12_381-rattle](https://github.com/jiayaoqijia/bls12_381-rattle/blob/main/SOUNDNESS.md), [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md), [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md), [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf#proofs-vs-unit-tests), [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md), [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle/blob/main/SOUNDNESS.md), [snap-rattle](https://github.com/jiayaoqijia/snap-rattle/blob/main/SOUNDNESS.md), [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle/blob/main/SOUNDNESS.md) and [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md).
 
 ## Libraries
 
@@ -90,6 +90,7 @@ Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqt
 | Library | Details |
 | --- | --- |
 | [blake3-rattle](https://github.com/jiayaoqijia/blake3-rattle) | BLAKE3 digests and keyed hashing. (*Core behavior proved*) |
+| [bls12_381-rattle](https://github.com/jiayaoqijia/bls12_381-rattle) | BLS12-381 curve, pairing, and signatures for Ethereum, with proofs for the field arithmetic. Not constant-time. (*Some results proved*) |
 | [chacha20-rattle](https://github.com/jiayaoqijia/chacha20-rattle) | ChaCha20 and XChaCha20 stream ciphers. (*Core behavior proved*) |
 | [ed25519-dalek-rattle](https://github.com/jiayaoqijia/ed25519-dalek-rattle) | Ed25519 signing and verification with the Rust crate’s API. (*Core behavior proved*) |
 | [getrandom-rattle](https://github.com/jiayaoqijia/getrandom-rattle) | Fills byte buffers with randomness supplied by Linux. (*Core behavior proved*) |
