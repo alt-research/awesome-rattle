@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-47-0969da" alt="Libraries: 47"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-40_of_47-1a7f37" alt="Core behavior proved in 40 of 47 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-48-0969da" alt="Libraries: 48"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-41_of_48-1a7f37" alt="Core behavior proved in 41 of 48 libraries"></a>
 </p>
 
 <p align="center"><a href="https://alt-research.github.io/awesome-rattle/">Browse the website</a></p>
@@ -39,6 +39,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 
 ## Tools
 
+- [rattle-arm](https://github.com/jiayaoqijia/rattle-arm) — Port of Rattle to Apple silicon Macs and Linux on ARM. Its proofs stop at MIR, the compiler’s intermediate code, and don’t cover the ARM executable.
 - [rattle-lsp](https://github.com/Maokami/rattle-lsp) — Neovim integration for jumping from Rattle contracts to AnTT definitions and inspecting proof goals.
 - [Rattle Toolchain](https://github.com/ngomes82/rattle-toolchain) — Docker build recipe for Rattle and AnTT on Linux amd64.
 - [Sidewinder](https://github.com/MacHatter1/rattle-debug) — Local viewer for failed proof goals, compiler diagnostics, and the assumptions in scope.
@@ -47,7 +48,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 
 - [Expression compiler](https://github.com/anthropics/rattle/blob/main/rattle/examples/exprc/README.md) — A small official example that proves compilation to x86 preserves the meaning of source expressions.
 - [Zlib compression](https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/README.md) — An official example of proving compression and decompression against a format specification.
+- [eth-cl-rattle](https://github.com/jiayaoqijia/eth-cl-rattle) — Ethereum consensus rules, proved free of panics and undefined behavior. Agreement with Ethereum’s specification is tested, not proved.
 - [eth-rattle](https://github.com/jiayaoqijia/eth-rattle) — Ethereum execution prototype with proofs scoped to absence of undefined behavior.
+- [evm-rattle](https://github.com/jiayaoqijia/evm-rattle) — Ethereum Virtual Machine whose opcodes are proved to follow a written specification. Its pairing and BLS12-381 contracts are tested, not proved.
 - [Keratine](https://github.com/benelog/keratine) — Web framework written in Rattle, with routing, templates, and database adapters.
 - [llm.rattle](https://github.com/bruce3401/llm.rattle) — Small Llama inference engine with memory-safety proofs and a proved INT8 dot-product routine.
 - [Rattle Solana Client](https://github.com/RattleSolana/Rattle-Solana-Client) — Early Solana client prototype with cluster discovery and a published verification roadmap.
@@ -59,12 +62,12 @@ The **What’s proved** column tells you what the proofs cover for each library.
 
 | Label | Libraries | What it means |
 | --- | ---: | --- |
-| Core functions match their specs | 40 (85%) | The proofs show that each core function returns the result its specification defines. |
-| Some functions match their specs | 4 (9%) | The proofs establish that result for some core functions. |
+| Core functions match their specs | 41 (85%) | The proofs show that each core function returns the result its specification defines. |
+| Some functions match their specs | 4 (8%) | The proofs establish that result for some core functions. |
 | Specific guarantees | 1 (2%) | Proofs cover particular rules, such as avoiding data races. |
 | Memory safety | 2 (4%) | Proofs cover safe memory access, such as staying within array bounds. |
 
-Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs.
+Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs. The label for ripemd-rattle comes from its own [proof notes](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md).
 
 ## Libraries
 
@@ -85,6 +88,7 @@ Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqt
 | [getrandom-rattle](https://github.com/jiayaoqijia/getrandom-rattle) | Fills byte buffers with randomness supplied by Linux. | Core functions match their specs |
 | [md-5-rattle](https://github.com/jiayaoqijia/md-5-rattle) | MD5 digests for compatibility with legacy formats. | Core functions match their specs |
 | [openssl-rattle](https://github.com/jiayaoqijia/openssl-rattle) | OpenSSL primitives with result proofs for selected hashes, MACs, key derivation functions, and authenticated ciphers. | Some functions match their specs |
+| [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle) | RIPEMD-160 digests for Bitcoin addresses and other formats that need them. | Core functions match their specs |
 | [sha1-rattle](https://github.com/jiayaoqijia/sha1-rattle) | SHA-1 digests for compatibility with legacy formats. | Core functions match their specs |
 | [siphasher-rattle](https://github.com/jiayaoqijia/siphasher-rattle) | SipHash-1-3 and SipHash-2-4 for keyed hashing. | Core functions match their specs |
 | [zeroize-rattle](https://github.com/jiayaoqijia/zeroize-rattle) | In-place clearing of sensitive values, with tests for write retention. | Some functions match their specs |
