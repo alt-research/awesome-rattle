@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-51-0969da" alt="Libraries: 51"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-43_of_51-1a7f37" alt="Core behavior proved in 43 of 51 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-52-0969da" alt="Libraries: 52"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-44_of_52-1a7f37" alt="Core behavior proved in 44 of 52 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a></p>
@@ -67,12 +67,12 @@ The **What’s proved** column tells you what the proofs cover for each library.
 
 | Label | Libraries | What it means |
 | --- | ---: | --- |
-| Core functions match their specs | 43 (84%) | The proofs show that each core function returns the result its specification defines. |
+| Core functions match their specs | 44 (85%) | The proofs show that each core function returns the result its specification defines. |
 | Some functions match their specs | 5 (10%) | The proofs establish that result for some core functions. |
 | Specific guarantees | 1 (2%) | Proofs cover particular rules, such as avoiding data races. |
 | Memory safety | 2 (4%) | Proofs cover safe memory access, such as staying within array bounds. |
 
-Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs. The labels for these libraries come from their own proof notes: [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md), [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf#proofs-vs-unit-tests), [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md), and [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md).
+Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs. The labels for these libraries come from their own proof notes: [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md), [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md), [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf#proofs-vs-unit-tests), [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md) and [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md).
 
 ## Libraries
 
@@ -142,6 +142,7 @@ Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqt
 | Project | What it does | What’s proved |
 | --- | --- | --- |
 | [base64-rattle](https://github.com/jiayaoqijia/base64-rattle) | SIMD Base64 encoding and decoding. | Core functions match their specs |
+| [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle) | Base58 text for Bitcoin addresses, Solana keys, and similar formats, with checksums. | Core functions match their specs |
 | [byteorder-rattle](https://github.com/jiayaoqijia/byteorder-rattle) | Read and write integers in big-endian or little-endian byte order. | Core functions match their specs |
 | [form_urlencoded-rattle](https://github.com/jiayaoqijia/form_urlencoded-rattle) | Parse and serialize URL-encoded form fields. | Core functions match their specs |
 | [hex-rattle](https://github.com/jiayaoqijia/hex-rattle) | Hexadecimal encoding and decoding with SIMD support. | Core functions match their specs |
