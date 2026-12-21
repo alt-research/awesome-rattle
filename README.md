@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-61-0969da" alt="Libraries: 61"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-51_of_61-1a7f37" alt="Core behavior proved in 51 of 61 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-62-0969da" alt="Libraries: 62"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-52_of_62-1a7f37" alt="Core behavior proved in 52 of 62 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -66,7 +66,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core behavior proved**\
-  **51 libraries (84%)** — The proofs show that each core function returns the result its specification defines.
+  **52 libraries (84%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Some results proved**\
   **7 libraries (11%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific guarantees**\
@@ -74,7 +74,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🔴 **Memory safety**\
   **2 libraries (3%)** — Proofs cover safe memory access, such as staying within array bounds.
 
-Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs. The labels for these libraries come from their own proof notes: [alloy-rlp-rattle](https://github.com/jiayaoqijia/alloy-rlp-rattle/blob/main/SOUNDNESS.md), [blake2-rattle](https://github.com/jiayaoqijia/blake2-rattle/blob/main/SOUNDNESS.md), [bls12_381-rattle](https://github.com/jiayaoqijia/bls12_381-rattle/blob/main/SOUNDNESS.md), [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md), [c-kzg-rattle](https://github.com/jiayaoqijia/c-kzg-rattle/blob/main/SOUNDNESS.md), [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md), [murmur3-rattle](https://github.com/jiayaoqijia/murmur3-rattle/blob/main/SOUNDNESS.md), [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf#proofs-vs-unit-tests), [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md), [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle/blob/main/SOUNDNESS.md), [snap-rattle](https://github.com/jiayaoqijia/snap-rattle/blob/main/SOUNDNESS.md), [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle/blob/main/SOUNDNESS.md), [tinyvec-rattle](https://github.com/jiayaoqijia/tinyvec-rattle/blob/main/SOUNDNESS.md) and [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md).
+Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs. The labels for these libraries come from their own proof notes: [alloy-rlp-rattle](https://github.com/jiayaoqijia/alloy-rlp-rattle/blob/main/SOUNDNESS.md), [blake2-rattle](https://github.com/jiayaoqijia/blake2-rattle/blob/main/SOUNDNESS.md), [bls12_381-rattle](https://github.com/jiayaoqijia/bls12_381-rattle/blob/main/SOUNDNESS.md), [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md), [c-kzg-rattle](https://github.com/jiayaoqijia/c-kzg-rattle/blob/main/SOUNDNESS.md), [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md), [murmur3-rattle](https://github.com/jiayaoqijia/murmur3-rattle/blob/main/SOUNDNESS.md), [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf#proofs-vs-unit-tests), [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md), [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle/blob/main/SOUNDNESS.md), [shlex-rattle](https://github.com/jiayaoqijia/shlex-rattle/blob/main/SOUNDNESS.md), [snap-rattle](https://github.com/jiayaoqijia/snap-rattle/blob/main/SOUNDNESS.md), [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle/blob/main/SOUNDNESS.md), [tinyvec-rattle](https://github.com/jiayaoqijia/tinyvec-rattle/blob/main/SOUNDNESS.md) and [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md).
 
 ## Libraries
 
@@ -141,6 +141,7 @@ Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqt
 | [heck-rattle](https://github.com/jiayaoqijia/heck-rattle) | 🟢 Core behavior proved | Unicode-aware conversion between naming styles such as snake_case and CamelCase. |
 | [idna-rattle](https://github.com/jiayaoqijia/idna-rattle) | 🟠 Some results proved | Punycode conversion and DNS length checks. |
 | [memchr-rattle](https://github.com/jiayaoqijia/memchr-rattle) | 🟢 Core behavior proved | SIMD-accelerated search for bytes and substrings. |
+| [shlex-rattle](https://github.com/jiayaoqijia/shlex-rattle) | 🟢 Core behavior proved | Splits a command line into words as a shell does, and quotes words so that a shell reads them back. |
 | [strsim-rattle](https://github.com/jiayaoqijia/strsim-rattle) | 🟢 Core behavior proved | Levenshtein and Damerau–Levenshtein edit distances. |
 | [unicode-ident-rattle](https://github.com/jiayaoqijia/unicode-ident-rattle) | 🟢 Core behavior proved | Unicode rules for characters that begin or continue identifiers. |
 | [unicode-normalization-rattle](https://github.com/jiayaoqijia/unicode-normalization-rattle) | 🟢 Core behavior proved | Canonical and compatibility normalization for Unicode strings. |
