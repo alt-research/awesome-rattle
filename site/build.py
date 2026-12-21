@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from html import escape
+import json
 from pathlib import Path
 import re
 from shutil import copyfile
@@ -12,6 +13,12 @@ from markdown_it import MarkdownIt
 
 SITE = Path(__file__).resolve().parent
 REPO = "https://github.com/alt-research/awesome-rattle"
+CANONICAL = "https://rattle.to/"
+DESCRIPTION = (
+    "A curated directory of libraries, tools, guides, and examples for Anthropic’s Rattle programming language, "
+    "with proof coverage for each cataloged library."
+)
+IMAGE_ALT = "Awesome Rattle. Libraries, tools, and guides for the Rattle programming language."
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 
@@ -25,15 +32,39 @@ def slug(title):
 
 
 def render(text):
-    tokens = MARKDOWN.parse(text)
-    for token in tokens:
-        for child in token.children or []:
-            if child.type != "link_open":
-                continue
-            url = child.attrGet("href")
-            if url in ("CONTRIBUTING.md", "LICENSE"):
-                child.attrSet("href", f"{REPO}/blob/master/{url}")
-    return MARKDOWN.renderer.render(tokens, MARKDOWN.options, {})
+    return MARKDOWN.render(absolute_repo_links(text))
+
+
+def absolute_repo_links(text):
+    for path in ("CONTRIBUTING.md", "LICENSE"):
+        text = text.replace(f"]({path})", f"]({REPO}/blob/master/{path})")
+    return text
+
+
+def write_discovery_files(output, content):
+    robots = f"User-agent: *\nAllow: /\n\nSitemap: {CANONICAL}sitemap.xml\n"
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url><loc>{CANONICAL}</loc></url>\n"
+        '</urlset>\n'
+    )
+    llms = Template((SITE / "llms.txt").read_text(encoding="utf-8")).substitute(
+        canonical=CANONICAL, description=DESCRIPTION, repo=REPO,
+    )
+    catalog = f"# Awesome Rattle\n\n{DESCRIPTION}\n\n" + "".join(
+        f"## {title}\n{body}"
+        for title, body in content.items()
+        if title != "Contents"
+    )
+    for name, text in {
+        "robots.txt": robots,
+        "sitemap.xml": sitemap,
+        "llms.txt": llms,
+        "index.md": absolute_repo_links(catalog),
+    }.items():
+        (output / name).write_text(text, encoding="utf-8")
+
 
 
 def build(output):
@@ -54,7 +85,19 @@ def build(output):
         category_links.append(f'<a href="#{target}">{escape(title)}</a>')
 
     layout = Template((SITE / "index.html").read_text(encoding="utf-8"))
+    website_schema = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Awesome Rattle",
+        "url": CANONICAL,
+        "description": DESCRIPTION,
+        "inLanguage": "en",
+    })
     html = layout.substitute(
+        canonical=escape(CANONICAL),
+        description=escape(DESCRIPTION),
+        image_alt=escape(IMAGE_ALT),
+        website_schema=website_schema,
         library_count=len(rows),
         category_count=len(categories),
         proved_count=proved,
@@ -69,7 +112,8 @@ def build(output):
     )
     output.mkdir(parents=True, exist_ok=True)
     (output / "index.html").write_text(html, encoding="utf-8")
-    for name in ("styles.css", "catalog.js"):
+    write_discovery_files(output, content)
+    for name in ("styles.css", "catalog.js", "favicon.png", "social-card.png"):
         copyfile(SITE / name, output / name)
 
 

@@ -8,7 +8,7 @@
   <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-41_of_48-1a7f37" alt="Core behavior proved in 41 of 48 libraries"></a>
 </p>
 
-<p align="center"><a href="https://alt-research.github.io/awesome-rattle/">Browse the website</a></p>
+<p align="center"><a href="https://rattle.to/">Browse the website</a></p>
 
 ## Contents
 

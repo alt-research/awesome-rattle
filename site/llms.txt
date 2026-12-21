@@ -1,0 +1,17 @@
+# Awesome Rattle
+
+> $description
+
+The library catalog identifies what each project’s proofs cover. Proof classifications come from the sources credited in the catalog. For toolchain behavior and language semantics, consult the upstream documentation.
+
+## Catalog
+
+- [Full catalog in Markdown](${canonical}index.md): Getting-started resources, tools, examples, and the categorized library list.
+- [Proof coverage](${canonical}#proof-coverage): An explanation of the labels and the source of the classifications.
+- [GitHub repository]($repo): The editable catalog and contribution guide.
+
+## Upstream documentation
+
+- [Rattle guide](https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md): Writing contracts, invariants, and proofs.
+- [Rattle language reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md): Syntax and contract rules.
+- [AnTT primer](https://github.com/anthropics/rattle/blob/main/antt/docs/primer.md): The proof language used by Rattle.
