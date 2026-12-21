@@ -18,12 +18,13 @@ body:
     id: category
     attributes:
       label: Category
+      description: Choose the closest fit, or use Not sure.
       options:
+        - Not sure
         - Library
         - Tool
         - Example or application
         - Guide or learning resource
-        - Not sure
     validations:
       required: true
   - type: textarea
@@ -56,15 +57,10 @@ body:
         - Specific guarantees
         - Memory safety
         - Unclassified
-  - type: dropdown
+  - type: input
     id: affiliation
     attributes:
       label: Your relationship to the project
-      options:
-        - Maintainer or author
-        - Contributor
-        - User
-        - No affiliation
-        - Other
+      description: Say whether you maintain, contribute to, or use the project, or have no affiliation.
     validations:
       required: true
