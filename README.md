@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-48-0969da" alt="Libraries: 48"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-41_of_48-1a7f37" alt="Core behavior proved in 41 of 48 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-50-0969da" alt="Libraries: 50"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-43_of_50-1a7f37" alt="Core behavior proved in 43 of 50 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a></p>
@@ -62,12 +62,12 @@ The **What’s proved** column tells you what the proofs cover for each library.
 
 | Label | Libraries | What it means |
 | --- | ---: | --- |
-| Core functions match their specs | 41 (85%) | The proofs show that each core function returns the result its specification defines. |
+| Core functions match their specs | 43 (86%) | The proofs show that each core function returns the result its specification defines. |
 | Some functions match their specs | 4 (8%) | The proofs establish that result for some core functions. |
 | Specific guarantees | 1 (2%) | Proofs cover particular rules, such as avoiding data races. |
 | Memory safety | 2 (4%) | Proofs cover safe memory access, such as staying within array bounds. |
 
-Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs. The label for ripemd-rattle comes from its own [proof notes](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md).
+Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/rattle/) as of 21 Dec 2026. PQ Tracker compared the classifications with the repositories without rebuilding the proofs. The labels for these libraries come from their own proof notes: [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md), [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md) and [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md).
 
 ## Libraries
 
@@ -86,11 +86,13 @@ Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqt
 | [chacha20-rattle](https://github.com/jiayaoqijia/chacha20-rattle) | ChaCha20 and XChaCha20 stream ciphers. | Core functions match their specs |
 | [ed25519-dalek-rattle](https://github.com/jiayaoqijia/ed25519-dalek-rattle) | Ed25519 signing and verification with the Rust crate’s API. | Core functions match their specs |
 | [getrandom-rattle](https://github.com/jiayaoqijia/getrandom-rattle) | Fills byte buffers with randomness supplied by Linux. | Core functions match their specs |
+| [k256-rattle](https://github.com/jiayaoqijia/k256-rattle) | Keys, ECDSA signatures, key recovery, and ECDH on secp256k1, the curve of Bitcoin and Ethereum. Not constant-time. | Core functions match their specs |
 | [md-5-rattle](https://github.com/jiayaoqijia/md-5-rattle) | MD5 digests for compatibility with legacy formats. | Core functions match their specs |
 | [openssl-rattle](https://github.com/jiayaoqijia/openssl-rattle) | OpenSSL primitives with result proofs for selected hashes, MACs, key derivation functions, and authenticated ciphers. | Some functions match their specs |
 | [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle) | RIPEMD-160 digests for Bitcoin addresses and other formats that need them. | Core functions match their specs |
 | [sha1-rattle](https://github.com/jiayaoqijia/sha1-rattle) | SHA-1 digests for compatibility with legacy formats. | Core functions match their specs |
 | [siphasher-rattle](https://github.com/jiayaoqijia/siphasher-rattle) | SipHash-1-3 and SipHash-2-4 for keyed hashing. | Core functions match their specs |
+| [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle) | X25519 key exchange, with a proof that both sides get the same secret. Not known to be constant-time. | Core functions match their specs |
 | [zeroize-rattle](https://github.com/jiayaoqijia/zeroize-rattle) | In-place clearing of sensitive values, with tests for write retention. | Some functions match their specs |
 
 ### Checksums and fast hashes
