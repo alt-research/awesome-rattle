@@ -1,11 +1,14 @@
 ## Summary
 
-<!-- What changed? Link the issue if there is one.
+<!-- What changed? Name the README section for a catalog change. Link a related issue if there is one. -->
 
-Catalog changes: link the upstream project and name the README section.
-New repos: link the reviewed commit or tag and note your source-review findings (see CONTRIBUTING.md#review-a-new-repository).
-Proof changes: link the evidence and state what it proves.
--->
+## References
+
+<!-- Fill in what applies. Remove this section for changes without references. -->
+
+- **Upstream and reviewed revision** <!-- Link the project and the exact commit or release reviewed. -->
+- **Proof evidence and scope** <!-- For a proof label, link the notes or specification at that revision. State what is proved and what is covered by tests. -->
+- **Affiliation and source review** <!-- Disclose any role in the project. For a new repo, note the outcome of the source review in CONTRIBUTING.md. -->
 
 ## Checks
 
