@@ -71,8 +71,9 @@ def build(output):
     readme = (SITE.parent / "README.md").read_text(encoding="utf-8")
     content = sections(readme, 2)
     categories = sections(content["Libraries"], 3)
-    rows = [line for line in content["Libraries"].splitlines() if line.startswith("| [")]
-    proved = sum(line.endswith("| Core functions match their specs |") for line in rows)
+    library_lines = content["Libraries"].splitlines()
+    library_count = sum(line.startswith("- [") for line in library_lines)
+    proved = library_lines.count("  **What’s proved:** *Core functions match their specs*")
 
     group_html = []
     category_links = []
@@ -98,7 +99,7 @@ def build(output):
         description=escape(DESCRIPTION),
         image_alt=escape(IMAGE_ALT),
         website_schema=website_schema,
-        library_count=len(rows),
+        library_count=library_count,
         category_count=len(categories),
         proved_count=proved,
         categories="\n".join(category_links),

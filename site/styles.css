@@ -209,28 +209,33 @@ code { font-size: .93em; }
 }
 .category-links a:hover { background: var(--spruce); text-decoration: underline; }
 
-table {
-  width: 100%;
-  border-spacing: 0;
+.library-group > ul, .proof-coverage > ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 0;
+  padding: 0;
+}
+.library-group li, .proof-coverage li {
+  padding: .8rem .9rem;
   border: 1px solid var(--line);
   border-radius: .55rem;
   background: var(--white);
-  font-size: .91rem;
-}
-th, td {
-  padding: .62rem .75rem;
-  vertical-align: top;
-  text-align: left;
+  color: var(--muted);
+  font-size: .93rem;
   overflow-wrap: anywhere;
 }
-th { border-bottom: 1px solid var(--line); font-weight: 700; color: var(--forest); }
-tbody tr + tr td { border-top: 1px solid var(--line); }
-tbody tr:hover td { background: #f5f7f1; }
-.library-group th:first-child { width: 27%; }
-.library-group th:last-child { width: 26%; }
-.library-group td:first-child { font-weight: 660; }
-.library-group td:last-child { color: var(--muted); font-size: .85rem; }
-#proof-coverage + p + table { margin-bottom: 1rem; }
+.library-group li a { font-weight: 700; }
+.library-group li strong { color: var(--ink); font-size: .88em; }
+.library-group li em { font-size: .88em; font-style: normal; }
+.proof-coverage > ul { margin-bottom: 1rem; }
+.proof-coverage li strong:first-child { color: var(--ink); }
+.proof-coverage li strong:nth-of-type(2) {
+  color: var(--green);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
 
 .site-footer {
   display: grid;
@@ -248,11 +253,12 @@ tbody tr:hover td { background: #f5f7f1; }
   .page-layout { grid-template-columns: minmax(0, 1fr); }
   .sidebar { display: none; }
 }
+@media (max-width: 40rem) {
+  .library-group > ul, .proof-coverage > ul { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 34rem) {
   .filter-fields, .resources ul, .site-footer { grid-template-columns: minmax(0, 1fr); }
   .content-section { padding: 2.15rem 0; }
-  .library-group td, .library-group th { padding: .5rem .35rem; }
-  .library-group td, .library-group th, .library-group td:last-child { font-size: .77rem; }
 }
 @media (max-width: 27rem) {
   .header-links a:first-child { display: none; }

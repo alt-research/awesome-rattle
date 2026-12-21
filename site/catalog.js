@@ -6,16 +6,16 @@ const status = document.querySelector("#library-status");
 const groups = Array.from(document.querySelectorAll(".library-group"), (section) => {
   const heading = section.querySelector("h3");
   const shortcut = document.querySelector(`#category-links a[href="#${heading.id}"]`);
-  const rows = Array.from(section.querySelectorAll("tbody tr"), (row) => ({
-    row,
-    text: `${heading.textContent} ${row.textContent}`.toLowerCase(),
-    proof: row.cells[2].textContent.trim(),
+  const entries = Array.from(section.querySelectorAll(":scope > ul > li"), (item) => ({
+    item,
+    text: `${heading.textContent} ${item.textContent}`.toLowerCase(),
+    proof: item.querySelector(":scope > em:last-child").textContent.trim(),
   }));
-  return { section, shortcut, rows };
+  return { section, shortcut, entries };
 });
 
-const rows = groups.flatMap((group) => group.rows);
-for (const label of new Set(rows.map((row) => row.proof))) {
+const entries = groups.flatMap((group) => group.entries);
+for (const label of new Set(entries.map((entry) => entry.proof))) {
   proof.add(new Option(label, label));
 }
 
@@ -25,11 +25,11 @@ function filterLibraries() {
 
   for (const group of groups) {
     let matches = 0;
-    for (const entry of group.rows) {
+    for (const entry of group.entries) {
       const matchesQuery = terms.every((term) => entry.text.includes(term));
       const matchesProof = !proof.value || proof.value === entry.proof;
-      entry.row.hidden = !(matchesQuery && matchesProof);
-      if (!entry.row.hidden) matches += 1;
+      entry.item.hidden = !(matchesQuery && matchesProof);
+      if (!entry.item.hidden) matches += 1;
     }
 
     group.section.hidden = matches === 0;
@@ -39,7 +39,7 @@ function filterLibraries() {
 
   status.textContent = total === 0
     ? "No matching libraries. Try a different search or proof label."
-    : `Showing ${total} of ${rows.length} libraries`;
+    : `Showing ${total} of ${entries.length} libraries`;
 }
 
 query.addEventListener("input", filterLibraries);
