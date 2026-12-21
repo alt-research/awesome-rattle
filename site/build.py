@@ -1,6 +1,7 @@
 """Render the README catalog as a static GitHub Pages site."""
 
 from argparse import ArgumentParser
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
@@ -85,6 +86,8 @@ def build(output):
         )
         category_links.append(f'<a href="#{target}">{escape(title)}</a>')
 
+    app_assets = ("styles.css", "catalog.js")
+    asset_version = sha256(b"".join((SITE / name).read_bytes() for name in app_assets)).hexdigest()[:12]
     layout = Template((SITE / "index.html").read_text(encoding="utf-8"))
     website_schema = json.dumps({
         "@context": "https://schema.org",
@@ -95,6 +98,7 @@ def build(output):
         "inLanguage": "en",
     })
     html = layout.substitute(
+        asset_version=asset_version,
         canonical=escape(CANONICAL),
         description=escape(DESCRIPTION),
         image_alt=escape(IMAGE_ALT),
@@ -114,7 +118,7 @@ def build(output):
     output.mkdir(parents=True, exist_ok=True)
     (output / "index.html").write_text(html, encoding="utf-8")
     write_discovery_files(output, content)
-    for name in ("styles.css", "catalog.js", "favicon.png", "social-card.png"):
+    for name in (*app_assets, "favicon.png", "social-card.png"):
         copyfile(SITE / name, output / name)
 
 
