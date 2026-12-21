@@ -12,3 +12,7 @@
 ## Checking a change
 
 Run `python3 .github/scripts/check-readme.py` and `git diff --check` from the repository root. Preview the changed Markdown on GitHub and open any links you added or changed.
+
+## GitHub Pages
+
+The site builds its catalog from the README. When changing the site, install `site/requirements.txt` in a virtual environment and run `python site/build.py /tmp/awesome-rattle-site`. Serve the output directory with `python -m http.server --directory /tmp/awesome-rattle-site` and check the library filters.

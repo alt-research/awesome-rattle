@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse Rattle libraries by category and proof coverage, and find guides, examples, and tools for Anthropic’s research language.">
+  <meta name="theme-color" content="#16382c">
+  <title>Awesome Rattle</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./catalog.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <nav class="header-inner" aria-label="Main navigation">
+      <a class="wordmark" href="./">Awesome Rattle</a>
+      <div class="header-links">
+        <a href="#start-here">Start here</a>
+        <a href="#libraries">Libraries</a>
+        <a href="https://github.com/alt-research/awesome-rattle">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main id="content">
+    <section class="hero" aria-labelledby="site-title">
+      <div class="hero-inner">
+        <h1 id="site-title">Awesome Rattle</h1>
+        <p>Libraries, tools, and examples for Anthropic’s Rust-like language with machine-checked contracts.</p>
+        <div class="hero-actions">
+          <a class="button" href="#libraries">Browse libraries</a>
+          <a class="button button-secondary" href="#start-here">Try a first example <span aria-hidden="true">↓</span></a>
+        </div>
+        <dl class="metrics">
+          <div><dt>Libraries</dt><dd>$library_count</dd></div>
+          <div><dt>Library categories</dt><dd>$category_count</dd></div>
+          <div><dt><a href="#proof-coverage">Core behavior proved</a></dt><dd>$proved_count</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div class="page-layout">
+      <aside class="sidebar">
+        <nav aria-label="On this page">
+          <a href="#start-here">Start here</a>
+          <a href="#libraries">Libraries</a>
+          <a href="#tools">Tools</a>
+          <a href="#examples-and-applications">Examples and applications</a>
+          <a href="#proof-coverage">Proof coverage</a>
+        </nav>
+      </aside>
+      <div class="sections">
+        <section class="content-section" aria-labelledby="start-here">
+          <h2 id="start-here">Start here</h2>
+          <div class="resources start">$start</div>
+        </section>
+        <section class="content-section" aria-labelledby="libraries">
+          <h2 id="libraries">Libraries</h2>
+          <div id="catalog-controls" class="catalog-controls" hidden>
+            <div class="filter-fields">
+              <label>Search libraries
+                <input id="library-query" type="search" placeholder="Name, purpose, or category" autocomplete="off">
+              </label>
+              <label>What’s proved
+                <select id="proof-filter"><option value="">All proof labels</option></select>
+              </label>
+            </div>
+            <p id="library-status" class="result-count" role="status"></p>
+          </div>
+          <nav id="category-links" class="category-links" aria-label="Library categories">$categories</nav>
+          <div id="library-list">$libraries</div>
+        </section>
+        <section class="content-section" aria-labelledby="tools">
+          <h2 id="tools">Tools</h2>
+          <div class="resources">$tools</div>
+        </section>
+        <section class="content-section" aria-labelledby="examples-and-applications">
+          <h2 id="examples-and-applications">Examples and applications</h2>
+          <div class="resources">$examples</div>
+        </section>
+        <section class="content-section" aria-labelledby="proof-coverage">
+          <h2 id="proof-coverage">Proof coverage</h2>
+          $proofs
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div>
+      <h2 id="contributing">Contributing</h2>
+      $contributing
+    </div>
+    <div>
+      <h2 id="license">License</h2>
+      $license
+    </div>
+  </footer>
+</body>
+</html>
