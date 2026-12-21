@@ -363,6 +363,13 @@
     "target": "//percent_encoding:percent_encoding",
     "url": "https://github.com/jiayaoqijia/percent-encoding-rattle"
   },
+  "postcard-rattle": {
+    "module": "postcard_rattle",
+    "revision": "16256163ccbb9ddcc01bad9f442969215dd23cb8",
+    "skill_sha256": "4ce98d9762560e5df84f9181c1050f6ce7c53c155f2ca0b3b77e4310ab4165a5",
+    "target": "//postcard:postcard",
+    "url": "https://github.com/jiayaoqijia/postcard-rattle"
+  },
   "qoi-rattle": {
     "module": "qoi_rattle",
     "revision": "5ff7c8f7124692aec5105216597195a6b07c20cd",
@@ -404,6 +411,13 @@
     "skill_sha256": "bfa7a48f255372aee0beac979c91817b0805ec33eaaf86279e9592e777a43777",
     "target": "//ripemd:ripemd",
     "url": "https://github.com/jiayaoqijia/ripemd-rattle"
+  },
+  "rmp-rattle": {
+    "module": "rmp_rattle",
+    "revision": "a52ed3d022c40eed3dd9ad4674acf491b5d768fc",
+    "skill_sha256": "8803eb6483236f26c8f3eefbe4bbf25c93dcc732eb60b45675bc68b8672a70f2",
+    "target": "//rmp:rmp",
+    "url": "https://github.com/jiayaoqijia/rmp-rattle"
   },
   "roaring-rattle": {
     "module": "roaring_rattle",
@@ -530,6 +544,13 @@
     "skill_sha256": "47ae3756de191af9f99301f3db394a42ac9280ef2518466e5cdba511b64768cb",
     "target": "//tinyvec:tinyvec",
     "url": "https://github.com/jiayaoqijia/tinyvec-rattle"
+  },
+  "toml-rattle": {
+    "module": "toml_rattle",
+    "revision": "a8a9119186e57432dfd93b1ba7dcc79a83464f7c",
+    "skill_sha256": "e985fe3ae024cec5a4f53833daf2f8daf8e9c97658c5a4af84c4b4a1b339939e",
+    "target": "//toml:toml",
+    "url": "https://github.com/jiayaoqijia/toml-rattle"
   },
   "twox-hash-rattle": {
     "module": "twox_hash_rattle",
