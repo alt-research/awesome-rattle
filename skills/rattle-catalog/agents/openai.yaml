@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rattle Catalog"
+  short_description: "Review library evidence and refresh package pins"
+  default_prompt: "Use $rattle-catalog to check a proposed package against its source and proof notes."
