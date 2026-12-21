@@ -1,10 +1,12 @@
-# Awesome Rattle [![Awesome](https://awesome.re/badge-flat.svg)](https://awesome.re)
+<h1 align="center">Awesome Rattle</h1>
 
-A curated guide to Rattle, Anthropic’s Rust-like research language for programs with machine-checked contracts.
+<p align="center">A curated guide to Rattle, Anthropic’s Rust-like research language for programs with machine-checked contracts.</p>
 
-[![Libraries: 47](https://img.shields.io/badge/libraries-47-0969da)](#libraries)
-[![Main outputs proved in 40 of 47 libraries](https://img.shields.io/badge/main_outputs_proved-40_of_47-1a7f37)](#proof-coverage)
-[![Rattle GitHub stars](https://img.shields.io/github/stars/anthropics/rattle?label=Rattle%20stars)](https://github.com/anthropics/rattle)
+<p align="center">
+  <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-47-0969da" alt="Libraries: 47"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/main_outputs_proved-40_of_47-1a7f37" alt="Main outputs proved in 40 of 47 libraries"></a>
+</p>
 
 ## Contents
 
