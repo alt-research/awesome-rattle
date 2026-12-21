@@ -1,0 +1,22 @@
+name: Catalog correction
+description: Report a broken link, outdated listing, or incorrect proof label.
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Affected entry
+      description: Give the project name or paste the link to its section.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should change?
+      description: Describe the problem and the correction you suggest.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Supporting link
+      description: Share the replacement URL or relevant upstream documentation, if available.

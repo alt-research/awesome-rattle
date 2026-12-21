@@ -132,4 +132,4 @@ Counts reflect the classifications from [PQ Tracker (pqtracker.xyz)](https://pqt
 
 ## Contributing
 
-Open a pull request with the project link and one sentence explaining when someone would use it. For proof claims, link to the relevant specification or proof notes and name the property and implementation it covers.
+See the [contribution guide](CONTRIBUTING.md) to suggest a project or report a correction.

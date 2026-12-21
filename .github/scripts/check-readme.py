@@ -1,0 +1,51 @@
+"""Check that the catalog rows, coverage summary, and badges agree."""
+
+from collections import Counter
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+
+def check(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+readme = (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8")
+coverage, libraries = readme.split("\n## Proof coverage\n", 1)[1].split("\n## Libraries\n", 1)
+libraries = libraries.split("\n## ", 1)[0]
+
+proof_counts = Counter()
+project_links = set()
+for row in libraries.splitlines():
+    if not row.startswith("| ["):
+        continue
+    match = re.fullmatch(r"\| \[[^\]]+\]\((https://[^\s)]+)\) \| .+ \| (.+) \|", row)
+    check(match is not None, f"Invalid library row: {row}")
+    link, proof_label = match.groups()
+    url = urlsplit(link)
+    project = (url.netloc.lower(), url.path.rstrip("/").lower())
+    check(project not in project_links, f"Duplicate library link: {link}")
+    project_links.add(project)
+    proof_counts[proof_label] += 1
+
+library_count = len(project_links)
+check(library_count > 0, "No library entries found.")
+coverage_counts = {}
+for label, count, percentage in re.findall(r"^\| ([^|]+) \| (\d+) \((\d+)%\) \|", coverage, re.M):
+    count = int(count)
+    check(label not in coverage_counts, f"Duplicate coverage label: {label}")
+    check(f"{count / library_count:.0%}" == f"{percentage}%", f"Update the percentage for {label}.")
+    coverage_counts[label] = count
+
+# A category can stay in the legend even when no library currently uses it.
+check({label: count for label, count in coverage_counts.items() if count} == dict(proof_counts),
+      f"Update the coverage summary to match the library rows: {dict(proof_counts)}.")
+
+proved_count = proof_counts["Core functions match their specs"]
+for badge in (f"libraries-{library_count}-", f"core_behavior_proved-{proved_count}_of_{library_count}-"):
+    check(f"https://img.shields.io/badge/{badge}" in readme, f"Update the badge URL for {badge}.")
+for alt in (f"Libraries: {library_count}", f"Core behavior proved in {proved_count} of {library_count} libraries"):
+    check(f'alt="{alt}"' in readme, f"Update the badge description: {alt}.")
+
+print(f"Checked {library_count} library entries, {len(coverage_counts)} coverage counts, and both metrics badges.")
