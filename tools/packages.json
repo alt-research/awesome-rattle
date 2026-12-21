@@ -104,6 +104,13 @@
     "target": "//chacha20:chacha20",
     "url": "https://github.com/jiayaoqijia/chacha20-rattle"
   },
+  "ciborium-rattle": {
+    "module": "ciborium_ll_rattle",
+    "revision": "80fbe8e4799814ac7272e10a3a7666a6b892f202",
+    "skill_sha256": "c7334a3f9d47ef8c2dcab65e3ceca78f75b6c84711eb3812708bedcf207c2184",
+    "target": "//ciborium_ll:ciborium_ll",
+    "url": "https://github.com/jiayaoqijia/ciborium-rattle"
+  },
   "crc-rattle": {
     "module": "crc_rattle",
     "revision": "b111da2cc9439c70fa25141576f701008decfb51",
@@ -117,6 +124,13 @@
     "skill_sha256": "73a81ec9116edd3d7968b96ee40cb3525bb1b363ae7ecfe217cbd91bc53fcd70",
     "target": "//crc32fast:crc32fast",
     "url": "https://github.com/jiayaoqijia/crc32fast-rattle"
+  },
+  "csv-core-rattle": {
+    "module": "csv_core_rattle",
+    "revision": "09e4cdc1e8093f083c09c47147f7f8267ac80478",
+    "skill_sha256": "29ea2ec3d82d949aa57efc5afc274d632e2110edd0e4bcb2489822a269c418e9",
+    "target": "//csv_core:csv_core",
+    "url": "https://github.com/jiayaoqijia/csv-core-rattle"
   },
   "ed25519-dalek-rattle": {
     "module": "ed25519_dalek_rattle",
@@ -335,6 +349,13 @@
     "target": "//p256:p256",
     "url": "https://github.com/jiayaoqijia/p256-rattle"
   },
+  "pem-rattle": {
+    "module": "pem_rattle",
+    "revision": "e1ca4b1ba8b22eb4ecdad7e2d951690de9e0d231",
+    "skill_sha256": "6821bdc504bf614e9ba27489bbae6e0aff699a1418130e5f2497f732c8e04759",
+    "target": "//pem:pem",
+    "url": "https://github.com/jiayaoqijia/pem-rattle"
+  },
   "percent-encoding-rattle": {
     "module": "percent_encoding_rattle",
     "revision": "34b6df0f8349cf8b18faa7a63048a6ce5805ec79",
@@ -425,6 +446,13 @@
     "skill_sha256": "79b280a65ccedc7d0eb6696d3c733c6cba7a2e6584042049a7a451d2efceae00",
     "target": "//semver:semver",
     "url": "https://github.com/jiayaoqijia/semver-rattle"
+  },
+  "serde_json-rattle": {
+    "module": "serde_json_rattle",
+    "revision": "3596e3065d815e26395cdf3c8356ca4338528795",
+    "skill_sha256": "bd678fc93cde8cfef6474a5312397191ed56f10331310b103b473d945f531dba",
+    "target": "//serde_json:serde_json",
+    "url": "https://github.com/jiayaoqijia/serde_json-rattle"
   },
   "sfv-rattle": {
     "module": "sfv_rattle",
