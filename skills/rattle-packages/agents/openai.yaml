@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rattle Packages"
+  short_description: "Find Rattle libraries and pin Bazel dependencies"
+  default_prompt: "Use $rattle-packages to find a library, check its proof scope, and preview its Bazel dependencies."

@@ -1,0 +1,583 @@
+{
+  "adler2-rattle": {
+    "module": "adler2_rattle",
+    "revision": "fe9db6f26af497953b701f81bdb9873c903da884",
+    "skill_sha256": "7110bbfc588e13f359a1491d5027e62599177f3adb8ca19cfaa88ea63b8ae1e6",
+    "target": "//adler2:adler2",
+    "url": "https://github.com/jiayaoqijia/adler2-rattle"
+  },
+  "aho-corasick-rattle": {
+    "module": "aho_corasick_rattle",
+    "revision": "90a51feb51eeace143dba23c58cc13b60de6a4ab",
+    "skill_sha256": "3b1bdfaa39cc46adf718e7a47cdebde761c49f122b1309ca53eaad19b8d446ef",
+    "target": "//aho_corasick:aho_corasick",
+    "url": "https://github.com/jiayaoqijia/aho-corasick-rattle"
+  },
+  "alloy-rlp-rattle": {
+    "module": "alloy_rlp_rattle",
+    "revision": "193e020c09c78fb8b2d3b657ec659f1a15f0c120",
+    "skill_sha256": "56dd6e9a27d4f12c549c32228c36a321a2c0790e413884965e6c29b8049f2549",
+    "target": "//alloy_rlp:alloy_rlp",
+    "url": "https://github.com/jiayaoqijia/alloy-rlp-rattle"
+  },
+  "argon2-rattle": {
+    "module": "argon2_rattle",
+    "revision": "9b93cac8be0a0bc78bb30e6f7eec445f755ecd73",
+    "skill_sha256": "f875fc0e0883837c2d4a72cdf1cfc90b424eabcd205e919782b39a93de5677f2",
+    "target": "//argon2:argon2",
+    "url": "https://github.com/jiayaoqijia/argon2-rattle"
+  },
+  "arrayvec-rattle": {
+    "module": "arrayvec_rattle",
+    "revision": "ce173fe52c024ae70027b28c1ee3b5da9a064dd6",
+    "skill_sha256": "9368dda0d6752e3c564f859ae108467e100baf932861d85de394131351b8fbf9",
+    "target": "//arrayvec:arrayvec",
+    "url": "https://github.com/jiayaoqijia/arrayvec-rattle"
+  },
+  "base64-rattle": {
+    "module": "base64_rattle",
+    "revision": "8fe38d3e48001ee482b96c6ea157f1fe6d37cc20",
+    "skill_sha256": "d1d24aae51f6461e5f5c3752c27e4cf883410bb0afae9fad8f34098a6d8c890f",
+    "target": "//base64:base64",
+    "url": "https://github.com/jiayaoqijia/base64-rattle"
+  },
+  "bit-vec-rattle": {
+    "module": "bit_vec_rattle",
+    "revision": "9dddc912c58f7696be4bd6e4cf076cbaf9174313",
+    "skill_sha256": "616769cbdbfaf81973a4544a4bdcd691bfd28aedfd45e4ce0b7d6736200a486c",
+    "target": "//bit_vec:bit_vec",
+    "url": "https://github.com/jiayaoqijia/bit-vec-rattle"
+  },
+  "blake2-rattle": {
+    "module": "blake2_rattle",
+    "revision": "8aed0d069cdebb3c1d4a9890577327a42e7e9151",
+    "skill_sha256": "a720115bc46cec3f8044d1fc2be72132b58f22a703ba9be34b01f8f75fef37be",
+    "target": "//blake2:blake2",
+    "url": "https://github.com/jiayaoqijia/blake2-rattle"
+  },
+  "blake3-rattle": {
+    "module": "blake3_rattle",
+    "revision": "914329844e79c4cb918f4176ede1ab09b8a17188",
+    "skill_sha256": "3c8e62e07764c118c4489f6a54b5ea7050f20a4003ac5fdbb9b1240814450172",
+    "target": "//blake3:blake3",
+    "url": "https://github.com/jiayaoqijia/blake3-rattle"
+  },
+  "bls12_381-rattle": {
+    "module": "bls12_381_rattle",
+    "revision": "d0a2f0504a11a781b97c8e5f84163bd72ef5ca9e",
+    "skill_sha256": "5e7bfb3ef4875b246b90bafc0126901d25cbef224327c65c5c2363659e68b1d9",
+    "target": "//bls12_381:bls12_381",
+    "url": "https://github.com/jiayaoqijia/bls12_381-rattle"
+  },
+  "bs58-rattle": {
+    "module": "bs58_rattle",
+    "revision": "0d062e51cac48c3aa7c715f6b856bf10e7f70557",
+    "skill_sha256": "a42862bbb2b1c8c338d5cfd0e39720192d53b682a1a0a0d1ae6e6098a8170167",
+    "target": "//bs58:bs58",
+    "url": "https://github.com/jiayaoqijia/bs58-rattle"
+  },
+  "byteorder-rattle": {
+    "module": "byteorder_rattle",
+    "revision": "2d70b9827d943816cea0ca49905e09386d55a834",
+    "skill_sha256": "098e9ccd245f2727ddb21c319d1606b0bacf2b0d3d68f53ed7b1203e1688317c",
+    "target": "//byteorder:byteorder",
+    "url": "https://github.com/jiayaoqijia/byteorder-rattle"
+  },
+  "bytes-rattle": {
+    "module": "bytes_rattle",
+    "revision": "2fa237928b7f1392cb9adafd94cd7308de054e3b",
+    "skill_sha256": "217bb162aa5512ca26334ee2875cf7036cf3637aa146b05fb036e7798df7c8db",
+    "target": "//bytes:bytes",
+    "url": "https://github.com/jiayaoqijia/bytes-rattle"
+  },
+  "c-kzg-rattle": {
+    "module": "c_kzg_rattle",
+    "revision": "975a9844c375a53972a7b28ee39cd13f9981c0c7",
+    "skill_sha256": "2e9e65d16fc62ef7b5e2cd4136b466aefbfe6b3f04c208b5f847092274b52caf",
+    "target": "//c_kzg:c_kzg",
+    "url": "https://github.com/jiayaoqijia/c-kzg-rattle"
+  },
+  "chacha20-rattle": {
+    "module": "chacha20_rattle",
+    "revision": "288cc4bf2f41279cfc2f8fa718a7e54530a24894",
+    "skill_sha256": "cecb245283c554c89ceca9a43fdb8c6807dcecb9f3fee28cf0f10707a2aff05c",
+    "target": "//chacha20:chacha20",
+    "url": "https://github.com/jiayaoqijia/chacha20-rattle"
+  },
+  "crc-rattle": {
+    "module": "crc_rattle",
+    "revision": "b111da2cc9439c70fa25141576f701008decfb51",
+    "skill_sha256": "d4a757c4ed72d21f0a27579d4a14f9ef9b60eca37765f5a2510ad52f69bfd519",
+    "target": "//crc:crc",
+    "url": "https://github.com/jiayaoqijia/crc-rattle"
+  },
+  "crc32fast-rattle": {
+    "module": "crc32fast_rattle",
+    "revision": "4712b4990c027b1213c249c1908061274d2d80c1",
+    "skill_sha256": "73a81ec9116edd3d7968b96ee40cb3525bb1b363ae7ecfe217cbd91bc53fcd70",
+    "target": "//crc32fast:crc32fast",
+    "url": "https://github.com/jiayaoqijia/crc32fast-rattle"
+  },
+  "ed25519-dalek-rattle": {
+    "module": "ed25519_dalek_rattle",
+    "revision": "602484bb0d1e89a7610787eaef8ea68465e4aa1e",
+    "skill_sha256": "ea7dca4e69a050ce922021fc52969210861310d742b665f62e273fdd5c9d006e",
+    "target": "//ed25519_dalek:ed25519_dalek",
+    "url": "https://github.com/jiayaoqijia/ed25519-dalek-rattle"
+  },
+  "either-rattle": {
+    "module": "either_rattle",
+    "revision": "586e2da3999172e0bb649b7fc97fba2519e4fe66",
+    "skill_sha256": "028679c719ded775eebea45596596cd365cf7c1a428afe3d22f0069fa9a048a1",
+    "target": "//either:either",
+    "url": "https://github.com/jiayaoqijia/either-rattle"
+  },
+  "ethereum_ssz-rattle": {
+    "module": "ethereum_ssz_rattle",
+    "revision": "e68d729c59542f3cee72e8e069ba64dc98032cf7",
+    "skill_sha256": "7fd0a85aa9465de473bff8bc2183fa041fc45dfa5699acafdc945bcdc9a16058",
+    "target": "//ssz:ssz",
+    "url": "https://github.com/jiayaoqijia/ethereum_ssz-rattle"
+  },
+  "fdt-rattle": {
+    "module": "fdt_rattle",
+    "revision": "92b8603ff1d390f9ac0add8aae84e05c40912f19",
+    "skill_sha256": "ee3272b7e66aa5a9bcaead5aa7842c6f63fb94706c82b14e803d5ffd0f21c6c2",
+    "target": "//fdt:fdt",
+    "url": "https://github.com/jiayaoqijia/fdt-rattle"
+  },
+  "fixedbitset-rattle": {
+    "module": "fixedbitset_rattle",
+    "revision": "59e74573a99f2abd4d2cdb14620dd74f137413c6",
+    "skill_sha256": "40e713a07d69f8175e3ad9092852ec2094fc99fc9ee495e6df30a5e1afce22e5",
+    "target": "//fixedbitset:fixedbitset",
+    "url": "https://github.com/jiayaoqijia/fixedbitset-rattle"
+  },
+  "fnv-rattle": {
+    "module": "fnv_rattle",
+    "revision": "a7dd6dc99fb8e1ed2c97f70534a8e67dd42d35e4",
+    "skill_sha256": "fcef1db97411e6d9cafcba1277081bbff351e295d739c6c89131c0fcd930db50",
+    "target": "//fnv:fnv",
+    "url": "https://github.com/jiayaoqijia/fnv-rattle"
+  },
+  "foldhash-rattle": {
+    "module": "foldhash_rattle",
+    "revision": "5679473bdd61a8c8a088733424acf9c385eb7eca",
+    "skill_sha256": "766e8dfd6b84b5fe6ed227cd8557ee57b76bcca81dd7520798e8abfeaaf121a1",
+    "target": "//foldhash:foldhash",
+    "url": "https://github.com/jiayaoqijia/foldhash-rattle"
+  },
+  "form_urlencoded-rattle": {
+    "module": "form_urlencoded_rattle",
+    "revision": "2925f51356f091ff409e7b9b88b5c91abb3340c3",
+    "skill_sha256": "06385712427c837b29988a5c2129384d2027215f42422c357c570087cde55c05",
+    "target": "//form_urlencoded:form_urlencoded",
+    "url": "https://github.com/jiayaoqijia/form_urlencoded-rattle"
+  },
+  "getrandom-rattle": {
+    "module": "getrandom_rattle",
+    "revision": "5a11e8b94711c11a9ac114ee1e27a3f9c3dd82d0",
+    "skill_sha256": "7dd0c398ee39cc5b8c7c60e922fc896837d04720f2805c748231bd24d4e10ee0",
+    "target": "//getrandom:getrandom",
+    "url": "https://github.com/jiayaoqijia/getrandom-rattle"
+  },
+  "hdrhistogram-rattle": {
+    "module": "hdrhistogram_rattle",
+    "revision": "8b6e6b2edd92e7a854ddd9b3a88f1b0682877335",
+    "skill_sha256": "892adf2a3e020f4b51d6d77a10a726c4f5679ac415ff7011f760f95c234a3d13",
+    "target": "//hdrhistogram:hdrhistogram",
+    "url": "https://github.com/jiayaoqijia/hdrhistogram-rattle"
+  },
+  "heck-rattle": {
+    "module": "heck_rattle",
+    "revision": "765e72a578ee39c7e233d78a8afda3ad362638b8",
+    "skill_sha256": "272c3db09f055664a140546cf7b980c6d022418ff3ea59f122c178622e2860ec",
+    "target": "//heck:heck",
+    "url": "https://github.com/jiayaoqijia/heck-rattle"
+  },
+  "hex-rattle": {
+    "module": "hex_rattle",
+    "revision": "2d82edd420446598f90394ad5b278912b7ccc6f4",
+    "skill_sha256": "1a069068ae53d20f76a36306d3cb93fc19b9546511974787f1d1aad4a78ab857",
+    "target": "//hex:hex",
+    "url": "https://github.com/jiayaoqijia/hex-rattle"
+  },
+  "hkdf-rattle": {
+    "module": "hkdf_rattle",
+    "revision": "dcf5b603c1fd0a94376e9dcbb1ba67f425a61de5",
+    "skill_sha256": "7f4e8d64dad368a6ac7d3631a167d9aca1c320ee52c81fdd61cbbeb95eb8f9f0",
+    "target": "//hkdf:hkdf",
+    "url": "https://github.com/jiayaoqijia/hkdf-rattle"
+  },
+  "hpack-rattle": {
+    "module": "hpack_rattle",
+    "revision": "aa92eebd8c8d8959e9cce6997e58ae12db7597c9",
+    "skill_sha256": "61c9b61663658ac118b9f1aa86675d1e46f41560ad33e16e752311e70854560b",
+    "target": "//hpack:hpack",
+    "url": "https://github.com/jiayaoqijia/hpack-rattle"
+  },
+  "httpdate-rattle": {
+    "module": "httpdate_rattle",
+    "revision": "c23006680d438ac1b5ecc94674297a93e6c41572",
+    "skill_sha256": "399944abfcea50671356122213e93a2f1e2f9b26da0b4ecb2610e7511e45bc78",
+    "target": "//httpdate:httpdate",
+    "url": "https://github.com/jiayaoqijia/httpdate-rattle"
+  },
+  "idna-rattle": {
+    "module": "idna_rattle",
+    "revision": "33d190174a4bbcaad8b781eaaaf2e49c7b2da97c",
+    "skill_sha256": "298245cef05d650b69de0b7c9fe371ede2818ed75443463ab11b603121ec7ffd",
+    "target": "//idna:idna",
+    "url": "https://github.com/jiayaoqijia/idna-rattle"
+  },
+  "indexmap-rattle": {
+    "module": "indexmap_rattle",
+    "revision": "080bc433f690e83b175b4f39f12563bd1819e14d",
+    "skill_sha256": "a8559c8b277f04d9aabb3326872adcea0d6d95bf542f3944eceefed987fe8d05",
+    "target": "//indexmap:indexmap",
+    "url": "https://github.com/jiayaoqijia/indexmap-rattle"
+  },
+  "ipnet-rattle": {
+    "module": "ipnet_rattle",
+    "revision": "bf79dcfa18972bbee18286709b5b7c0ec8b9b056",
+    "skill_sha256": "8e77868172666c568905bd8eebd03ec19dca9de48277133323e05c0d94f51877",
+    "target": "//ipnet:ipnet",
+    "url": "https://github.com/jiayaoqijia/ipnet-rattle"
+  },
+  "itoa-rattle": {
+    "module": "itoa_rattle",
+    "revision": "f3ce8bd41659d1994adf3bd63f36d011f022c8d2",
+    "skill_sha256": "2a6eb6bb6fd27c85eb45b0e051b016e79fabdad28c6440a82ebda1519b5cc9f2",
+    "target": "//itoa:itoa",
+    "url": "https://github.com/jiayaoqijia/itoa-rattle"
+  },
+  "k256-rattle": {
+    "module": "k256_rattle",
+    "revision": "ee9b8ccbfd0856b18cc72f90080d3d16c2915864",
+    "skill_sha256": "16be64f04c35bf35cfee1ff721f6155591bac1f97e2a828500a13ff4d098d8f7",
+    "target": "//k256:k256",
+    "url": "https://github.com/jiayaoqijia/k256-rattle"
+  },
+  "leb128-rattle": {
+    "module": "leb128_rattle",
+    "revision": "6bc9b1ff9652f247ba8edd74f7b2a229f5b1965e",
+    "skill_sha256": "6dc4d214af3f2ccb642579f658682e582d31167a0bb8db3a4a21ca333133d14e",
+    "target": "//leb128:leb128",
+    "url": "https://github.com/jiayaoqijia/leb128-rattle"
+  },
+  "lru-rattle": {
+    "module": "lru_rattle",
+    "revision": "9986301821710c966c874cd82bd203a74ba1714e",
+    "skill_sha256": "1ac34b395573c694b283ea331b6e27fceff920e4ee8725976dfaa60ed74705dc",
+    "target": "//lru:lru",
+    "url": "https://github.com/jiayaoqijia/lru-rattle"
+  },
+  "lz4_flex-rattle": {
+    "module": "lz4_flex_rattle",
+    "revision": "b59afd2d25aca08ceadc765b8953502507c10a10",
+    "skill_sha256": "2d06b646b8a73e2734f7cc2489bf6f32f336f9635a0f4d59e7fa8c8e1c1620ac",
+    "target": "//lz4_flex:lz4_flex",
+    "url": "https://github.com/jiayaoqijia/lz4_flex-rattle"
+  },
+  "md-5-rattle": {
+    "module": "md5_rattle",
+    "revision": "508c4e815fabe7bae2c6841eb19646d07e24a083",
+    "skill_sha256": "65846b91cab3db28f1999211a3c10fa894f7fc19ed446e0bbf839e58593896c0",
+    "target": "//md5:md5",
+    "url": "https://github.com/jiayaoqijia/md-5-rattle"
+  },
+  "memchr-rattle": {
+    "module": "memchr_rattle",
+    "revision": "70a47f8bef258f4eae153a3c6f4dd6046ebe2cfa",
+    "skill_sha256": "9d3da90d2df9bed4abb6807a932ce54d689ca139518b2bce6041bb60ee21a683",
+    "target": "//memchr:memchr",
+    "url": "https://github.com/jiayaoqijia/memchr-rattle"
+  },
+  "modexp-rattle": {
+    "module": "modexp_rattle",
+    "revision": "011fdcc2bf5024f88e8c23ab23cf49e4d05f7400",
+    "skill_sha256": "722cc0a21c37ef5c437effd2beaf2dafd7bca2cba884c8b0740e48dc294f4e4a",
+    "target": "//modexp:modexp",
+    "url": "https://github.com/jiayaoqijia/modexp-rattle"
+  },
+  "murmur3-rattle": {
+    "module": "murmur3_rattle",
+    "revision": "e14dcb47f90362b73c47068a9945a3ad1f169361",
+    "skill_sha256": "4b676097e967d68ccc52fd1fa06736bc129552aecf4584cd200bf6e93c6286bc",
+    "target": "//murmur3:murmur3",
+    "url": "https://github.com/jiayaoqijia/murmur3-rattle"
+  },
+  "num-bigint-rattle": {
+    "module": "num_bigint_rattle",
+    "revision": "3e3c03df4f7bd8861b09ac89dc5d1764797c4ff8",
+    "skill_sha256": "ba8effb1472e44637094e4e9663d0186de683ffbc25094fe1142bbfa40d217fe",
+    "target": "//num_bigint:num_bigint",
+    "url": "https://github.com/jiayaoqijia/num-bigint-rattle"
+  },
+  "num-traits-rattle": {
+    "module": "num_traits_rattle",
+    "revision": "a5fde3a01be8c9fd695b779a59857d39540c82bf",
+    "skill_sha256": "216413e71dd7efb32bdc67d93182ce46294acb338eb123c71da7be1e80feb650",
+    "target": "//num_traits:num_traits",
+    "url": "https://github.com/jiayaoqijia/num-traits-rattle"
+  },
+  "once_cell-rattle": {
+    "module": "once_cell_rattle",
+    "revision": "0a4a9d7f75e70b15e7cf2eb9193dd1db1044a0b3",
+    "skill_sha256": "3c8697687818b0ad8f553e62bb169f6318752c2b8fd3a845a5389b3e850abbd6",
+    "target": "//once_cell:once_cell",
+    "url": "https://github.com/jiayaoqijia/once_cell-rattle"
+  },
+  "p256-rattle": {
+    "module": "p256_rattle",
+    "revision": "4e7228af839fcf79f6dfa78d1a72acbc0143d337",
+    "skill_sha256": "49d2febd1626432973800ad7fd45a5d8bce4b5681fff3320f3d93c866193cd00",
+    "target": "//p256:p256",
+    "url": "https://github.com/jiayaoqijia/p256-rattle"
+  },
+  "percent-encoding-rattle": {
+    "module": "percent_encoding_rattle",
+    "revision": "34b6df0f8349cf8b18faa7a63048a6ce5805ec79",
+    "skill_sha256": "9a0f15fab6350f5a65eec5f4c725ddaafcaee60cdf5b4fbfbf770f7f94acf78f",
+    "target": "//percent_encoding:percent_encoding",
+    "url": "https://github.com/jiayaoqijia/percent-encoding-rattle"
+  },
+  "qoi-rattle": {
+    "module": "qoi_rattle",
+    "revision": "5ff7c8f7124692aec5105216597195a6b07c20cd",
+    "skill_sha256": "f31c4ad92041a70444e113206e38276bd0ab239182b70d9a02bf5833f80ca392",
+    "target": "//qoi:qoi",
+    "url": "https://github.com/jiayaoqijia/qoi-rattle"
+  },
+  "qpack-rattle": {
+    "module": "qpack_rattle",
+    "revision": "94fe5dbb0592a087aa420041c127cb013542e47c",
+    "skill_sha256": "aade8640795d8ae7c87bb1ea7a23c1f2f825409c7b62c50bfd159c777ea416bf",
+    "target": "//qpack:qpack",
+    "url": "https://github.com/jiayaoqijia/qpack-rattle"
+  },
+  "rand_core-rattle": {
+    "module": "rand_core_rattle",
+    "revision": "74a3f5b05d9cadef9fad6bc65a4d03a07a1afc23",
+    "skill_sha256": "2b5204f3600e8ae119c2b4b289bc0faa8f73a1bdfcd082f972799b2f99101406",
+    "target": "//rand_core:rand_core",
+    "url": "https://github.com/jiayaoqijia/rand_core-rattle"
+  },
+  "rbtree-rattle": {
+    "module": "rbtree_rattle",
+    "revision": "317b83734cb48fa0fee6f60f3837fe50f118dc80",
+    "skill_sha256": "c0aee08f0aadaca7e7f47bc56a1b5dd19bd8a71bbb8214ada75e8b9c309ce999",
+    "target": "//rbtree:rbtree",
+    "url": "https://github.com/jiayaoqijia/rbtree-rattle"
+  },
+  "reed-solomon-erasure-rattle": {
+    "module": "reed_solomon_erasure_rattle",
+    "revision": "64f5594552a067b5c5839cff9ef35eb406b3dda0",
+    "skill_sha256": "fc688dbda535764bf77ef25cfec685a18372826d479ac7ae03e9b3c611ecec40",
+    "target": "//reed_solomon_erasure:reed_solomon_erasure",
+    "url": "https://github.com/jiayaoqijia/reed-solomon-erasure-rattle"
+  },
+  "ripemd-rattle": {
+    "module": "ripemd_rattle",
+    "revision": "4527abeec05a32c1e36158e20ae25006d27b0815",
+    "skill_sha256": "bfa7a48f255372aee0beac979c91817b0805ec33eaaf86279e9592e777a43777",
+    "target": "//ripemd:ripemd",
+    "url": "https://github.com/jiayaoqijia/ripemd-rattle"
+  },
+  "roaring-rattle": {
+    "module": "roaring_rattle",
+    "revision": "a0a2c6ed7d715ec2d57b3cf9004e297a60b6f975",
+    "skill_sha256": "bc7a4bf569a715237dbc8e37d11a1ab4902415377b1f96c2d7bdaa72ec56f338",
+    "target": "//roaring:roaring",
+    "url": "https://github.com/jiayaoqijia/roaring-rattle"
+  },
+  "ruint-rattle": {
+    "module": "ruint_rattle",
+    "revision": "cc566dc0b235065ec8672c9529049428289cec1b",
+    "skill_sha256": "474cfda367e70ec45544b108eae4dbe553fa7ba06eb48632de0998038856ef6f",
+    "target": "//ruint:ruint",
+    "url": "https://github.com/jiayaoqijia/ruint-rattle"
+  },
+  "rustc-hash-rattle": {
+    "module": "rustc_hash_rattle",
+    "revision": "c048b9060eb6007376c8e7d7cab09b30a520abf4",
+    "skill_sha256": "6fbb2b17433afd76da48bbebced5330d824555ee574b3f7dd00ad46b3c7ed715",
+    "target": "//rustc_hash:rustc_hash",
+    "url": "https://github.com/jiayaoqijia/rustc-hash-rattle"
+  },
+  "rustls-webpki-rattle": {
+    "module": "rustls_webpki_rattle",
+    "revision": "6ccaa00bc49ca2d581a38e82caa0a764d210184d",
+    "skill_sha256": "e55d8b2bed2fd0aa30a0b86bcbbc9d801fef2c12f24257882126c5bc4b2f2fe9",
+    "target": "//webpki:webpki",
+    "url": "https://github.com/jiayaoqijia/rustls-webpki-rattle"
+  },
+  "scrypt-rattle": {
+    "module": "scrypt_rattle",
+    "revision": "dae58aa49f17921f9f603ea529bc283a8d332582",
+    "skill_sha256": "e237cbcd77ca4c3a4589b024d268b7786d22a05c2bd50bfe55c2ed09d2cfafa8",
+    "target": "//scrypt:scrypt",
+    "url": "https://github.com/jiayaoqijia/scrypt-rattle"
+  },
+  "semver-rattle": {
+    "module": "semver_rattle",
+    "revision": "6e62d4ba47179a65aa09434af7adc266b5f03dc6",
+    "skill_sha256": "79b280a65ccedc7d0eb6696d3c733c6cba7a2e6584042049a7a451d2efceae00",
+    "target": "//semver:semver",
+    "url": "https://github.com/jiayaoqijia/semver-rattle"
+  },
+  "sfv-rattle": {
+    "module": "sfv_rattle",
+    "revision": "1e699c49c5fd8994903c507f70183e0fdb91d627",
+    "skill_sha256": "77dce70d84a64b125e2c423d70bd903d3552b4e16a16b0d5eb87804a35a9200b",
+    "target": "//sfv:sfv",
+    "url": "https://github.com/jiayaoqijia/sfv-rattle"
+  },
+  "sha1-rattle": {
+    "module": "sha1_rattle",
+    "revision": "d23acdce10edf92ad27954ca85fd4c40cbd6daed",
+    "skill_sha256": "00cc31e692cf7f9db8688a2aaf5e5b69c3f3448f8cbdb7ccb09a47f085e64b64",
+    "target": "//sha1:sha1",
+    "url": "https://github.com/jiayaoqijia/sha1-rattle"
+  },
+  "shlex-rattle": {
+    "module": "shlex_rattle",
+    "revision": "55fb63eec108f0f018d0faf95c716211c883ecdf",
+    "skill_sha256": "3ae861ea2e4845111327f2d9530697cdd328fe4e6b505ead7073de9d07896e43",
+    "target": "//shlex:shlex",
+    "url": "https://github.com/jiayaoqijia/shlex-rattle"
+  },
+  "siphasher-rattle": {
+    "module": "siphasher_rattle",
+    "revision": "0342246a42e5133f481375a6981efe2ab8ceedb1",
+    "skill_sha256": "46ed1fdd3bf11dcae10e2d77091ffa39da102bfb7110efb74d44d2cfa1ad264f",
+    "target": "//siphasher:siphasher",
+    "url": "https://github.com/jiayaoqijia/siphasher-rattle"
+  },
+  "slab-rattle": {
+    "module": "slab_rattle",
+    "revision": "fb8263cbc61ec81ad921643b79d68961a70e91d5",
+    "skill_sha256": "14d7b586574c49e2c8f6a91ab4336916b205a63870771e5553dddc0aee7882fc",
+    "target": "//slab:slab",
+    "url": "https://github.com/jiayaoqijia/slab-rattle"
+  },
+  "smallvec-rattle": {
+    "module": "smallvec_rattle",
+    "revision": "e98caa3e374ebb8bd132dcb5a2162407c1f32510",
+    "skill_sha256": "e714f2d2080001e6e948c7db8fa6a529313b0869eadb811fd24892c1afa32173",
+    "target": "//smallvec:smallvec",
+    "url": "https://github.com/jiayaoqijia/smallvec-rattle"
+  },
+  "snap-rattle": {
+    "module": "snap_rattle",
+    "revision": "a366f9a111a348e93a9a701949a470c2b1db3fed",
+    "skill_sha256": "fb4007496e17f179cb45e178478cd79a2b1cf1afbf82c2d19583a412d1e0cf52",
+    "target": "//snap:snap",
+    "url": "https://github.com/jiayaoqijia/snap-rattle"
+  },
+  "strsim-rattle": {
+    "module": "strsim_rattle",
+    "revision": "953c74373cb709ef136631bf5bdc5602d67ba9ad",
+    "skill_sha256": "b1b2fe7e41211b05b975ae82f79d15e07f8803715e054dfe5a25f9d02dfbf5b8",
+    "target": "//strsim:strsim",
+    "url": "https://github.com/jiayaoqijia/strsim-rattle"
+  },
+  "substrate-bn-rattle": {
+    "module": "substrate_bn_rattle",
+    "revision": "e1d028a3b131c02b6b173a59bf74c3a61e1a3aa9",
+    "skill_sha256": "e79437892dbedd2b993571eaad6c5e79cd2e719bf2cf7d187a220cf5dd7044d2",
+    "target": "//substrate_bn:substrate_bn",
+    "url": "https://github.com/jiayaoqijia/substrate-bn-rattle"
+  },
+  "tiny-keccak-rattle": {
+    "module": "tiny_keccak_rattle",
+    "revision": "bfb519718dae3649ae2c16e3d5e1bc7d95560377",
+    "skill_sha256": "f1b151020c699a2230a263f2266d7bf8bdccdab292f8193b51697639d655c472",
+    "target": "//tiny_keccak:tiny_keccak",
+    "url": "https://github.com/jiayaoqijia/tiny-keccak-rattle"
+  },
+  "tinyvec-rattle": {
+    "module": "tinyvec_rattle",
+    "revision": "9bd1386539536f6217a73876858f7fd826f9c72b",
+    "skill_sha256": "47ae3756de191af9f99301f3db394a42ac9280ef2518466e5cdba511b64768cb",
+    "target": "//tinyvec:tinyvec",
+    "url": "https://github.com/jiayaoqijia/tinyvec-rattle"
+  },
+  "twox-hash-rattle": {
+    "module": "twox_hash_rattle",
+    "revision": "5a97e59291ed872cb72e01a6757ee11758f5b83c",
+    "skill_sha256": "e2017dc84608e6e3ea1b15b35b1ed3c66bf31e8bc01d5bd8a3597417ad5bef4c",
+    "target": "//twox_hash:twox_hash",
+    "url": "https://github.com/jiayaoqijia/twox-hash-rattle"
+  },
+  "unicode-bidi-rattle": {
+    "module": "unicode_bidi_rattle",
+    "revision": "e0d15a59821139ef4ce48a209f882e0bab4a9a1f",
+    "skill_sha256": "65e4d3e16b991fed9b82741433a6356f98cfae39179dc6edb732e941e744cde5",
+    "target": "//unicode_bidi:unicode_bidi",
+    "url": "https://github.com/jiayaoqijia/unicode-bidi-rattle"
+  },
+  "unicode-ident-rattle": {
+    "module": "unicode_ident_rattle",
+    "revision": "12622846860ecbbdba3ee797af2296c37490ea9b",
+    "skill_sha256": "a583d77f0b804d869ed99cf4bc04ef43a2c77a1214fe254bbcafe5a483931abf",
+    "target": "//unicode_ident:unicode_ident",
+    "url": "https://github.com/jiayaoqijia/unicode-ident-rattle"
+  },
+  "unicode-normalization-rattle": {
+    "module": "unicode_normalization_rattle",
+    "revision": "c33b87b913a78f1831b39bc84ce0ec82ee801454",
+    "skill_sha256": "fee6df0d6d256fb6b897c806525034c80c6bc7e7ff0cc46738e16f4600f4eca6",
+    "target": "//unicode_normalization:unicode_normalization",
+    "url": "https://github.com/jiayaoqijia/unicode-normalization-rattle"
+  },
+  "unicode-segmentation-rattle": {
+    "module": "unicode_segmentation_rattle",
+    "revision": "b73d374bebba7d4337ad1cd435cf941441872e16",
+    "skill_sha256": "38ba93b00328b7f1748f5b0c33c57067e07dd4dd33f1caaf6fe4e988d92d9a17",
+    "target": "//unicode_segmentation:unicode_segmentation",
+    "url": "https://github.com/jiayaoqijia/unicode-segmentation-rattle"
+  },
+  "url-rattle": {
+    "module": "url_rattle",
+    "revision": "7078a77e501a18add2a8512df06ef226b4eea200",
+    "skill_sha256": "dbfb8d1c0faf3e303ba7adae607f49ee43d7e33ea3e73fe44a7a4ebd3ca974c4",
+    "target": "//url:url",
+    "url": "https://github.com/jiayaoqijia/url-rattle"
+  },
+  "utf8parse-rattle": {
+    "module": "utf8parse_rattle",
+    "revision": "990b8285265e6309b765de0b4d6a88faa33a73d4",
+    "skill_sha256": "6c53c6190094841a9de67b4bed98f6512106778b6ddd66ad070325e24e5794f8",
+    "target": "//utf8parse:utf8parse",
+    "url": "https://github.com/jiayaoqijia/utf8parse-rattle"
+  },
+  "uuid-rattle": {
+    "module": "uuid_rattle",
+    "revision": "13b7ea7168b1ce84eb322bfbef8df5ee770d2b24",
+    "skill_sha256": "67035755071784fc551d57632513792351ba08b1e7b567698d5ce4f01607a5c0",
+    "target": "//uuid:uuid",
+    "url": "https://github.com/jiayaoqijia/uuid-rattle"
+  },
+  "x25519-dalek-rattle": {
+    "module": "x25519_dalek_rattle",
+    "revision": "dfebfe20910df773034c4a8795cb7296be8b1f21",
+    "skill_sha256": "33730136c5bdeee02d4f428c8161c45d5981640bc9bfa9cc90d5d5adeb7fc529",
+    "target": "//x25519_dalek:x25519_dalek",
+    "url": "https://github.com/jiayaoqijia/x25519-dalek-rattle"
+  },
+  "zeroize-rattle": {
+    "module": "zeroize_rattle",
+    "revision": "ae55448f75c07d8d4d4e1cf1648b8d42acecae8e",
+    "skill_sha256": "f61379414d5217bd547eeb08b1bf50c6e5161ac076a62036e91de3fdc18c689f",
+    "target": "//zeroize:zeroize",
+    "url": "https://github.com/jiayaoqijia/zeroize-rattle"
+  },
+  "zmij-rattle": {
+    "module": "zmij_rattle",
+    "revision": "f1c0efa22198815cefb460c35a7b3c894987ce55",
+    "skill_sha256": "915fad29c7e5bf8986cb2897f6621c844f5ab68e3a8df5916f57f088e7f827fa",
+    "target": "//zmij:zmij",
+    "url": "https://github.com/jiayaoqijia/zmij-rattle"
+  }
+}
