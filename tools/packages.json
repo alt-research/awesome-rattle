@@ -405,6 +405,13 @@
     "target": "//hpack:hpack",
     "url": "https://github.com/jiayaoqijia/hpack-rattle"
   },
+  "hpke-rattle": {
+    "module": "hpke_rattle",
+    "revision": "8eec31834489c7cc5d9fb300954b162c8628a81a",
+    "skill_sha256": "e0af064b6050d70950a7481bcb94f1a73aca98166e34f8995c1c2550c58268e1",
+    "target": "//hpke:hpke",
+    "url": "https://github.com/jiayaoqijia/hpke-rattle"
+  },
   "httpdate-rattle": {
     "module": "httpdate_rattle",
     "revision": "c23006680d438ac1b5ecc94674297a93e6c41572",
