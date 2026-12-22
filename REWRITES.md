@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **36 listed · 19 in progress · 38 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **36 listed · 21 in progress · 36 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -59,7 +59,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 27 | `rand_chacha` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec, next in its lane. Main use: the ChaCha8, ChaCha12 and ChaCha20 generators. |
 | 28 | [aes-gcm-siv-rattle](https://github.com/jiayaoqijia/aes-gcm-siv-rattle) | Listed | jiayaoqijia | Sealing, opening and refusing proved against RFC 8452 for all keys and messages. No aead traits, no AES instructions. |
 | 29 | `p384` | Open | — | — |
-| 30 | `subtle` | Open | — | Value semantics only. No timing claim. |
+| 30 | `subtle` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, next in its lane. Main use: choices and comparisons by masks. Values are proved, and there is no claim about timing. |
 | 31 | [bcrypt-rattle](https://github.com/jiayaoqijia/bcrypt-rattle) | Listed | jiayaoqijia | Hash, text format and password check proved. Random salts tested. Timing depends on the password. |
 | 32 | [sm3-rattle](https://github.com/jiayaoqijia/sm3-rattle) | Listed | jiayaoqijia | Digest and streaming proved against GB/T 32905-2016. HMAC and state serialization are missing. |
 | 33 | [sm4-rattle](https://github.com/jiayaoqijia/sm4-rattle) | Listed | jiayaoqijia | Key expansion, encryption and decryption proved against GB/T 32907-2016. The round trip is tested. No modes of operation. |
@@ -122,7 +122,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | ---: | --- | --- | --- | --- |
 | 71 | [wyhash-rattle](https://github.com/jiayaoqijia/wyhash-rattle) | Listed | jiayaoqijia | Hash, hasher and random numbers of version 1 proved against the definition. The variant final3 is missing. |
 | 72 | `highway` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, next in its lane. Main use: HighwayHash with 64, 128 and 256 bits, keyed and streamed. |
-| 73 | `ahash` | Open | — | — |
+| 73 | `ahash` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, after subtle. Main use: the fallback hasher that needs no AES instructions, and its RandomState. |
 | 74 | `qrcode` | Open | — | — |
 | 75 | `raptorq` | Open | — | — |
 
