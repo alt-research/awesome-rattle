@@ -2,6 +2,8 @@
 
 Add a Rattle library, tool, example, or learning resource that someone can inspect and use. Corrections to descriptions, links, and proof classifications are welcome.
 
+Planning a port? [Find an open library and claim it](REWRITES.md) before starting. Keep the row up to date so another contributor can pick up a different library.
+
 ## Request project inclusion
 
 1. Check the [catalog](README.md) and [open inclusion requests](https://github.com/alt-research/awesome-rattle/issues?q=is%3Aissue+is%3Aopen+label%3Ainclusion) for the project.
