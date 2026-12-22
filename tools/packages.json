@@ -356,6 +356,13 @@
     "target": "//num_traits:num_traits",
     "url": "https://github.com/jiayaoqijia/num-traits-rattle"
   },
+  "object-rattle": {
+    "module": "object_rattle",
+    "revision": "4fbb26ad3f2336abfe82b36d6ece7e59375cbd81",
+    "skill_sha256": "79387930aad555437c13e0a87714139ef5fc5f4c198a8d2adf1a82025cb4ce3c",
+    "target": "//object:object",
+    "url": "https://github.com/jiayaoqijia/object-rattle"
+  },
   "once_cell-rattle": {
     "module": "once_cell_rattle",
     "revision": "0a4a9d7f75e70b15e7cf2eb9193dd1db1044a0b3",
