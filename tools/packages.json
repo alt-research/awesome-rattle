@@ -111,6 +111,13 @@
     "target": "//ciborium_ll:ciborium_ll",
     "url": "https://github.com/jiayaoqijia/ciborium-rattle"
   },
+  "cookie-rattle": {
+    "module": "cookie_rattle",
+    "revision": "28ee1c4d1d19850679b6829b2c6f85bb6e436890",
+    "skill_sha256": "44e17809b5d64ab8a42ce2d504dea29bb33f0813d60fdf7d5a322023287b50b8",
+    "target": "//cookie:cookie",
+    "url": "https://github.com/jiayaoqijia/cookie-rattle"
+  },
   "crc-rattle": {
     "module": "crc_rattle",
     "revision": "b111da2cc9439c70fa25141576f701008decfb51",
@@ -216,6 +223,13 @@
     "target": "//hex:hex",
     "url": "https://github.com/jiayaoqijia/hex-rattle"
   },
+  "hickory-proto-rattle": {
+    "module": "hickory_proto_rattle",
+    "revision": "b4b391e9f71a3648e6929e2a4a81fe4de8c933ce",
+    "skill_sha256": "f05dc43b079c1334c15b7253478d601f3b1ebcef90c987cdf8b9b974b0701ff1",
+    "target": "//hickory_proto:hickory_proto",
+    "url": "https://github.com/jiayaoqijia/hickory-proto-rattle"
+  },
   "hkdf-rattle": {
     "module": "hkdf_rattle",
     "revision": "dcf5b603c1fd0a94376e9dcbb1ba67f425a61de5",
@@ -306,6 +320,13 @@
     "skill_sha256": "9d3da90d2df9bed4abb6807a932ce54d689ca139518b2bce6041bb60ee21a683",
     "target": "//memchr:memchr",
     "url": "https://github.com/jiayaoqijia/memchr-rattle"
+  },
+  "mime-rattle": {
+    "module": "mime_rattle",
+    "revision": "fff55d2ec72ef70a8f3523956e23ac924ef7011c",
+    "skill_sha256": "e909a8f2e15173f518c5348a891ff3476d52b2142d56cc250821fb75f39c9a87",
+    "target": "//mime:mime",
+    "url": "https://github.com/jiayaoqijia/mime-rattle"
   },
   "modexp-rattle": {
     "module": "modexp_rattle",

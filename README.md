@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-97-0969da" alt="Libraries: 97"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-84_of_97-1a7f37" alt="Core behavior proved in 84 of 97 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-100-0969da" alt="Libraries: 100"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-87_of_100-1a7f37" alt="Core behavior proved in 87 of 100 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -70,7 +70,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **84 libraries (87%)** — The proofs show that each core function returns the result its specification defines.
+  **87 libraries (87%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **8 libraries (8%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -158,9 +158,11 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | Library | Proof | Details |
 | --- | --- | --- |
 | [aho-corasick-rattle](https://github.com/jiayaoqijia/aho-corasick-rattle) | 🟢&nbsp;Core | Search for multiple patterns in a single pass. |
+| [cookie-rattle](https://github.com/jiayaoqijia/cookie-rattle) | 🟢&nbsp;Core | Parse and write a single strict HTTP cookie pair, preserving quotes and embedded equals signs. |
 | [heck-rattle](https://github.com/jiayaoqijia/heck-rattle) | 🟢&nbsp;Core | Unicode-aware conversion between naming styles such as snake_case and CamelCase. |
 | [idna-rattle](https://github.com/jiayaoqijia/idna-rattle) | 🟠&nbsp;Partial | Punycode conversion and DNS length checks. <!-- site-details: Punycode conversion and DNS length checks. The rest of the crate, such as `domain_to_ascii`, is missing. --> |
 | [memchr-rattle](https://github.com/jiayaoqijia/memchr-rattle) | 🟢&nbsp;Core | SIMD-accelerated search for bytes and substrings. |
+| [mime-rattle](https://github.com/jiayaoqijia/mime-rattle) | 🟢&nbsp;Core | Normalize a parameter-free media type with an optional single suffix to lowercase ASCII. |
 | [shlex-rattle](https://github.com/jiayaoqijia/shlex-rattle) | 🟢&nbsp;Core | Splits a command line into words as a shell does, and quotes words so that a shell reads them back. |
 | [strsim-rattle](https://github.com/jiayaoqijia/strsim-rattle) | 🟢&nbsp;Core | Levenshtein and Damerau–Levenshtein edit distances. |
 | [unicode-bidi-rattle](https://github.com/jiayaoqijia/unicode-bidi-rattle) | 🟢&nbsp;Core | Unicode 16 bidirectional text layout through line reordering, with a UTF-8 interface. |
@@ -184,6 +186,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [fdt-rattle](https://github.com/jiayaoqijia/fdt-rattle) | 🟢&nbsp;Core | Flattened device tree reader for x86-64 Linux. <!-- site-details: Reads flattened device trees, which tell a kernel or hypervisor which hardware there is. It runs on x86-64 Linux only. --> |
 | [form_urlencoded-rattle](https://github.com/jiayaoqijia/form_urlencoded-rattle) | 🟢&nbsp;Core | Parse and serialize URL-encoded form fields. |
 | [hex-rattle](https://github.com/jiayaoqijia/hex-rattle) | 🟢&nbsp;Core | Hexadecimal encoding and decoding with SIMD support. |
+| [hickory-proto-rattle](https://github.com/jiayaoqijia/hickory-proto-rattle) | 🟢&nbsp;Core | Read and write the 12-byte DNS header and check whether the packet could hold the declared record counts. |
 | [hpack-rattle](https://github.com/jiayaoqijia/hpack-rattle) | 🟢&nbsp;Core | Header compression of HTTP/2 (RFC 7541), with the Huffman code in both directions. |
 | [httpdate-rattle](https://github.com/jiayaoqijia/httpdate-rattle) | 🟢&nbsp;Core | Parse and format timestamps used in HTTP headers. |
 | [ipnet-rattle](https://github.com/jiayaoqijia/ipnet-rattle) | 🟢&nbsp;Core | IPv4 and IPv6 prefix, host, and subnet operations. <!-- site-details: IPv4 and IPv6 networks such as 10.0.0.0/8: which addresses they have, their hosts and subnets, and merging lists of them. --> |
