@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **10 listed · 5 in progress · 81 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **10 listed · 6 in progress · 80 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -43,7 +43,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 19 | `hound` | Open | — | — |
+| 19 | `hound` | In progress | jiayaoqijia / wave-io | Read and write WAV samples incrementally. Check PCM conversion, IEEE float bits, channel alignment and RIFF chunk sizes. |
 | 20 | `gif` | Open | — | — |
 | 21 | `png` | Open | — | — |
 | 22 | `claxon` | Open | — | — |
