@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **40 listed · 20 in progress · 33 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **40 listed · 22 in progress · 31 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -92,7 +92,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 50 | [slotmap-rattle](https://github.com/jiayaoqijia/slotmap-rattle) | Listed | jiayaoqijia | SlotMap with the default key: removed keys never find a value again, and no key is given twice. Other maps are missing. |
 | 51 | `priority-queue` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: a priority queue whose priorities can change. |
 | 52 | `heapless` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec, next in its lane. Main use: collections of fixed capacity without a heap. |
-| 53 | `ringbuf` | Open | — | — |
+| 53 | `ringbuf` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: a ring buffer with a fixed capacity. |
 | 54 | `bitvec` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: slices and vectors of bits. |
 | 55 | `radix_trie` | In progress | jiayaoqijia / claude-trees | A first version proves insertion, lookup, removal and prefix queries over a sorted map. The radix tree itself is being written. |
 | 56 | `fst` | Open | — | — |
@@ -148,7 +148,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 86 | [virtio-queue-rattle](https://github.com/jiayaoqijia/virtio-queue-rattle) | Listed | jiayaoqijia | Every function proved against virtio 1.2 for any guest memory. Flat memory only: no atomics, no packed queues. |
 | 87 | `write-ahead log` | Check first | — | Choose a maintained write-ahead log crate. |
 | 88 | `redb` | Open | — | — |
-| 89 | `smoltcp` | Open | — | — |
+| 89 | `smoltcp` | In progress | jiayaoqijia / claude-finish | Claimed 23 Dec. Main use: Ethernet, IPv4, ARP, ICMP, UDP and TCP packets and sockets. |
 | 90 | `raft` | Open | — | — |
 
 ## Additional candidates
