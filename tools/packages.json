@@ -594,6 +594,13 @@
     "target": "//shlex:shlex",
     "url": "https://github.com/jiayaoqijia/shlex-rattle"
   },
+  "similar-rattle": {
+    "module": "similar_rattle",
+    "revision": "7121dc92b5e257876153ce086c425db8b5832bf6",
+    "skill_sha256": "502484bb66adafc91eeac4688172acc3055ef3f7ecd92242abb1a9849afe6e2f",
+    "target": "//similar:similar",
+    "url": "https://github.com/jiayaoqijia/similar-rattle"
+  },
   "siphasher-rattle": {
     "module": "siphasher_rattle",
     "revision": "0342246a42e5133f481375a6981efe2ab8ceedb1",
