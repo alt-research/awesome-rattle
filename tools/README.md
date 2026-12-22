@@ -26,6 +26,18 @@ Repeat the install command to refresh the installed snapshot. Use `@master` for 
 
 The standalone Linux x86-64 build includes Python and the catalog. It runs without Go or a system Python. For MCP use the Go launcher with an activated environment containing the SDK, or use the checkout below. Neither distribution bundles the Rattle compiler or Bazel.
 
+## Search the catalog
+
+Run `rattle-pkg` for a quick start or `rattle-pkg search --help` for search examples.
+Search matches all terms across names, descriptions, categories and proof labels.
+Exact names and name prefixes rank first. A search with no terms lists entries in catalog order.
+
+```sh
+rattle-pkg search http
+rattle-pkg search --kind library http headers
+rattle-pkg --json search --kind skill checksum
+```
+
 ## Install a Rattle program
 
 On x86-64 Linux with Bazel and a bootstrapped Rattle checkout, set `RATTLE_HOME` once to the absolute path of its inner module. The starter records this path. Use `--rattle` for a project-specific path, including a relative path for a shared project.

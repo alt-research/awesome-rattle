@@ -15,6 +15,7 @@ ROW = re.compile(r"\| \[([^]]+)\]\((https://github\.com/[\w.-]+/([\w.-]+))\) \| 
 LEGEND = re.compile(r"- ([🟢🟠🔴⚪]) \*\*([\w-]+)\*\* — ([^\\]+)\\")
 DETAILS = re.compile(r" <!-- site-details: .*? -->$")
 LINK = re.compile(r"- \[([^]]+)\]\((https://[^)]+)\) — (.+)")
+DESCRIPTION_URL = re.compile(r"https?://[^\s)]+", re.IGNORECASE)
 
 
 def validate_pin(record):
@@ -83,11 +84,34 @@ class Catalog:
             raise ValueError(f"Check README and package index consistency {list(pins)}")
 
     def search(self, query="", kind="all"):
-        return [entry for entry in self.items
-                if (kind == "all" or entry["kind"] == kind or
-                    (kind == "skill" and "skill" in entry))
-                and all(word in " ".join(map(str, entry.values())).casefold()
-                        for word in query.casefold().split())]
+        entries = [
+            entry for entry in self.items
+            if kind == "all" or entry["kind"] == kind or (kind == "skill" and "skill" in entry)
+        ]
+        terms = query.casefold().replace("_", "-").split()
+        if not terms:
+            return entries
+
+        phrase = " ".join(terms)
+        matches = []
+        for entry in entries:
+            name = entry["name"].casefold().replace("_", "-")
+            description = DESCRIPTION_URL.sub("", entry["description"]).casefold().replace("_", "-")
+            labels = (entry.get("category", "") + " " + entry.get("proof", "")).casefold()
+            if not all(term in name or term in description or term in labels for term in terms):
+                continue
+
+            # Prefer exact package names (including the short form), then name
+            # matches and descriptions. Stable ties keep the catalog's order.
+            rank = (
+                phrase in (name, key(name)),
+                name.startswith(phrase),
+                sum(term in name for term in terms),
+                sum(term in description for term in terms),
+            )
+            matches.append((rank, entry))
+        matches.sort(key=lambda match: match[0], reverse=True)
+        return [entry for _, entry in matches]
 
     def get(self, name, install=False):
         item = self.libraries.get(key(name))

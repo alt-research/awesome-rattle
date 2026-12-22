@@ -29,6 +29,15 @@ class Workflow(unittest.TestCase):
     def snapshot(self):
         return {p.name: (p.stat().st_mtime_ns, p.read_bytes()) for p in self.root.iterdir() if p.is_file()}
 
+    def test_first_run_help(self):
+        help_text = self.call()
+        self.assertEqual(help_text, self.call("--help"))
+        self.assertIn("rattle-pkg search http", help_text)
+        self.assertIn("rattle-pkg --json plan adler2", help_text)
+        self.assertIn("usage: rattle-pkg search ", self.call("search", "--help"))
+        self.assertIn("rattle-pkg add NAME", self.call("install", "--help"))
+        self.assertIn("invalid choice", self.call("unknown-command", code=2))
+
     def test_new_templates(self):
         self.assertIn("rattle_binary(", (self.root / "BUILD.bazel").read_text())
         self.assertIn("ensures", (self.root / "src/main.rt").read_text())

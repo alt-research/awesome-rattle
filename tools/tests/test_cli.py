@@ -41,6 +41,34 @@ class TestPackages(unittest.TestCase):
         self.assertEqual(bazel(self.catalog.plan(names)).count("git_override("), len(skills))
         self.assertFalse(list(self.root.iterdir()))
 
+    def test_search_relevance(self):
+        rows = self.cli("search", "HTTP")
+        names = [row["name"] for row in rows]
+        self.assertIn("httpdate-rattle", names)
+        self.assertIn("cookie-rattle", names)
+        self.assertLess(names.index("httpdate-rattle"), names.index("cookie-rattle"))
+        self.assertNotIn("adler2-rattle", names)
+        self.assertNotIn("Maraca", names)
+        self.assertEqual(self.cli("search", "serde-json")[0]["name"], "serde_json-rattle")
+        self.assertEqual(self.cli("search", "url")[0]["name"], "url-rattle")
+        self.assertEqual(self.cli("search", self.catalog.get("url")["revision"]), [])
+
+    def test_search_fields_and_ties(self):
+        self.catalog.items = [
+            dict(name="alpha", kind="library", category="HTTP", proof="Memory safety",
+                 description="Read the [guide](https://example.org/docs)."),
+            dict(name="beta", kind="library", description="HTTP server"),
+            dict(name="gamma", kind="library", description="HTTP client"),
+            dict(name="HTTP", kind="tool", description="Client"),
+        ]
+        search = self.catalog.search
+        self.assertEqual([row["name"] for row in search("http")], ["HTTP", "beta", "gamma", "alpha"])
+        self.assertEqual(search("HTTP safety"), self.catalog.items[:1])
+        self.assertEqual(search("http client", "library"), self.catalog.items[2:3])
+        self.assertEqual(search("guide"), self.catalog.items[:1])
+        self.assertEqual(search("example.org"), [])
+        self.assertEqual(search("  "), self.catalog.items)
+
     def test_plan(self):
         self.assertEqual(self.cli("plan", "url", "adler2"), self.cli("plan", "adler2", "url-rattle", "url"))
         self.assertIn("Unknown library", self.cli("plan", "../file", success=False))
