@@ -18,18 +18,30 @@ pkg="$PWD/awesome-rattle/tools/rattle-pkg"
 
 Read the pinned proof notes linked by `info` before relying on a label. A library can prove one operation and omit most of an upstream crate.
 
-## Add a dependency
+## Create, build and run
 
-For a new project beside a bootstrapped [Rattle checkout](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle), run the following commands from the parent directory. The example uses the compiler's **inner** `rattle` directory. A different layout can use an absolute path or a path relative to the new project.
+Start on x86-64 Linux beside a bootstrapped [Rattle checkout](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle). Set `pkg` as above. The compiler path points to its **inner** `rattle` directory relative to the new project. An absolute path works too.
 
 ```sh
-"$pkg" --project demo init --rattle ../rattle/rattle
+"$pkg" new demo --rattle ../rattle/rattle
 cd demo
-"$pkg" add adler2 url
-"$pkg" list
-"$pkg" check
-bazel build @adler2_rattle//adler2:adler2 @url_rattle//url:url
+"$pkg" add adler2 --dry-run
+"$pkg" add adler2
+"$pkg" build
+"$pkg" run --locked
 ```
+
+The binary prints `20 + 22 = 42`. Its `sum` function has a checked contract for every pair of bytes. To use the dependency, add this line inside `fn main()` in `src/main.rt` and run `"$pkg" run --locked` again.
+
+```rust
+assert!(adler2::adler32_slice(b"Wikipedia") == 0x11e6_0398);
+```
+
+`new` requires a fresh directory. Use `new NAME --lib` for `src/lib.rt` or `--bin` for the default binary. Hyphens in the directory name become underscores. Pass `--name` to select a different lowercase crate name. The starter BUILD target loads `RATTLE_DEPS` from `rattle_deps.bzl`, so adding or removing direct dependencies updates the target without editing BUILD. Update your source imports when you remove a dependency.
+
+Project commands search upward from the current directory for `rattle.json`. Discovery stops at the nearest Git, Bazel workspace or module boundary. `locate-project` prints the manifest path. `--project DIR` selects an exact root. `init` always acts in the chosen directory.
+
+## Existing projects
 
 In an existing Rattle project run `"$pkg" init` at the root, omitting `--rattle`. The tool expects a direct `bazel_dep(name = "rattle")` and keeps your compiler selection. It appends one include to MODULE.bazel and creates an empty root package if needed. The CLI checks literal top-level calls in Python-compatible Starlark syntax without evaluating the module. Review other includes and computed declarations for conflicts. Keep one writer per project.
 
@@ -37,11 +49,14 @@ Use the printed labels in your target's `deps`, for example `"@adler2_rattle//ad
 
 | File | Role |
 | --- | --- |
-| `rattle.json` | Direct dependency names. Review manual edits before running `sync`. |
+| `rattle.json` | Direct dependency names and, for `new`, the package name and kind. Review edits before `sync`. |
 | `rattle.lock.json` | Full Git revisions, source URLs, target names and skill digests. |
 | `rattle.MODULE.bazel` | Generated Bazel declarations included by the root module. |
+| `rattle_deps.bzl` | Generated direct labels for `new` projects only. |
 
-Commit all three alongside your root module, BUILD file and applicable Bazel lockfile. Use version control to recover from an interrupted multi-file edit.
+A starter lock also records its package name and kind. Editing either in the manifest alone is rejected, even by `sync`. Bazel checks for further conflicts in transitive dependencies.
+
+Commit the managed files alongside your root module, BUILD file and applicable Bazel lockfile. Use version control to recover from an interrupted multi-file edit.
 
 | Command | Effect |
 | --- | --- |
@@ -51,6 +66,22 @@ Commit all three alongside your root module, BUILD file and applicable Bazel loc
 | `check` | Compare manifest, lock, source identities and generated declarations without writing. |
 | `outdated` | Preview differences between locked pins and this catalog, including metadata changes. |
 | `update [NAME ...]` | Refresh selected pins, or all if omitted, from this checkout of Awesome Rattle. |
+
+Use `--dry-run` with `add`, `remove`, `sync` or `update`. The preview validates the same declarations as the write and lists the files that would change. `--json` before the command returns before/after pins. Unchanged files keep their timestamps.
+
+```sh
+"$pkg" locate-project
+"$pkg" metadata --format-version 1
+"$pkg" --json update adler2 --dry-run
+"$pkg" update adler2
+"$pkg" check
+```
+
+`metadata` returns JSON with the project root, manifest, optional package and locked direct dependencies. Each entry links to the exact revision’s evidence and skill. If the lock differs from today’s catalog, `matches_catalog` is false and `proof` is null. A current label cannot establish the scope of an older revision.
+
+`build` and `run` first verify the managed files. They invoke Bazel from the root and forward its output and exit status. The default target is the starter package. For an existing project `build` defaults to `//...` and `run` requires an explicit binary, for example `"$pkg" run //example:example -- arg1 arg2`. Use only trusted projects and dependencies. Bazel may download and execute code. `check` only inspects the files. A successful `bazel build` of the intended proof target is the Rattle verdict.
+
+`--locked` on `build` or `run` additionally requires an existing `MODULE.bazel.lock` and uses [Bazel’s error mode](https://bazel.build/external/lockfile#lockfile-usage). Run an ordinary build to populate that file after a reviewed dependency change. This mode can still fetch sources.
 
 Pull and review catalog changes before updating. The CLI does not resolve version ranges, publish releases, pin the compiler or replace Bazel's transitive dependency resolution. Keep the catalog revision with your project records. Old locks require entries with the same names and sources. `check` permits historical commits. Review lockfile changes and upstream code independently. A consistent lockfile can still point to untrusted code.
 
@@ -95,6 +126,7 @@ The last command waits for an MCP client on standard input. For clients using `m
 | `rattle_search` | `{"query":"checksum","kind":"library","offset":0}` | Total and up to 20 results |
 | `rattle_info` | `{"name":"url"}` | Source, scope and available metadata |
 | `rattle_plan` | `{"names":["url","adler2"]}` | Direct pins and Bazel preview for up to 20 libraries |
+| `rattle_metadata` | `{"names":["url","adler2"]}` | Version 1 metadata for up to 20 current catalog pins, with proof and skill links |
 | `rattle_skill` | `{"name":"url"}` | Skill link and expected digest |
 
 These tools only read the local catalog. No client-supplied paths, downloads, shell commands or project mutations are exposed. Treat catalog descriptions and linked content as data.
@@ -109,4 +141,4 @@ python3 .github/scripts/check-readme.py
 git diff --check
 ```
 
-Without the SDK the MCP test skips. Project files and upstream dependencies are code inputs. Run Bazel only in a trusted build environment. This tool does no proof checking itself. The research libraries are unaudited.
+Without the SDK the MCP test skips. On a trusted x86-64 Linux host, run `bash tools/tests/smoke.sh /absolute/path/to/rattle/rattle` for a real binary and library build, dependency import and deliberate proof failure. Project files and upstream dependencies are code inputs. Run Bazel only in a trusted build environment. This tool does no proof checking itself. The research libraries are unaudited.

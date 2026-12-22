@@ -3,7 +3,7 @@ from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 from typing import Any, Literal
 
-from .catalog import Catalog, bazel
+from .catalog import Catalog, bazel, metadata
 
 
 def serve():
@@ -38,5 +38,12 @@ def serve():
         """Return the library's skill URL and expected SHA-256. No download."""
         item = catalog.get(name, install=True)
         return {k: item[k] for k in ("name", "skill", "skill_sha256", "revision")}
+
+    @server.tool(annotations=hints, structured_output=True)
+    def rattle_metadata(names: list[str]) -> dict[str, Any]:
+        """Return versioned metadata for current direct catalog pins. No project access."""
+        if not 1 <= len(names) <= 20:
+            raise ValueError("Supply 1 to 20 package names")
+        return metadata(catalog, catalog.plan(names))
 
     server.run(transport="stdio")

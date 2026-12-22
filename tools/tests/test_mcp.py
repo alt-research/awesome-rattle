@@ -18,7 +18,7 @@ class TestMCP(unittest.IsolatedAsyncioTestCase):
             async with ClientSession(reader, writer) as session:
                 await session.initialize()
                 listing = await session.list_tools()
-                calls = {"rattle_search": {"kind": "library"}, "rattle_info": {"name": "adler2"},
+                calls = {"rattle_metadata": {"names": ["adler2"]}, "rattle_search": {"kind": "library"}, "rattle_info": {"name": "adler2"},
                          "rattle_skill": {"name": "url"}, "rattle_plan": {"names": ["url"]}}
                 self.assertEqual({t.name for t in listing.tools}, set(calls))
                 for tool in listing.tools:
@@ -26,5 +26,15 @@ class TestMCP(unittest.IsolatedAsyncioTestCase):
                     result = await session.call_tool(tool.name, calls[tool.name])
                     self.assertFalse(result.isError, result.content)
                     self.assertTrue(result.structuredContent)
+                    if tool.name == "rattle_metadata":
+                        data = result.structuredContent
+                        self.assertEqual(data["format_version"], 1)
+                        row, = data["packages"]
+                        self.assertEqual(row["label"], "@adler2_rattle//adler2:adler2")
+                        self.assertIn(row["revision"], row["evidence"])
+                        self.assertNotIn("root", data)
+                for names in ([], ["url"] * 21, ["../invalid"]):
+                    result = await session.call_tool("rattle_metadata", {"names": names})
+                    self.assertTrue(result.isError)
                 bad = await session.call_tool("rattle_plan", {"names": ["../unknown"]})
                 self.assertTrue(bad.isError)
