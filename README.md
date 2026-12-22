@@ -66,6 +66,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 - [Rattle Solana Client](https://github.com/RattleSolana/Rattle-Solana-Client) — Early Solana client prototype with cluster discovery and a published verification roadmap.
 - [RattleSQL](https://github.com/RattleSQL/RattleSQL) — Database prototype that reads SQLite snapshots and runs a subset of `SELECT` queries.
 - [Sculta](https://github.com/ShuaixinHuang/sculta-rattle) — Parametric 3D modeling toolkit with Rattle geometry code and an offline model viewer.
+- [Sinapsi SSH benchmark](https://github.com/insalata-fresca/sinapsi-sshgw/tree/ac95a14eff6df8124658d88e15b5bbdd374cd9e0/benchmarks/rattle-stage1) — Compares six Rust and Rattle implementations of an SSH policy filter, including verification costs and limitations of AI-written contracts.
 
 ## Proof coverage
 
