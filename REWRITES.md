@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **50 listed · 28 in progress · 14 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **51 listed · 27 in progress · 14 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -155,7 +155,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 91 | `data-encoding` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, next in its lane. Main use: base 2 to 64 with alphabets, padding and rules of your own. |
+| 91 | [data-encoding-rattle](https://github.com/jiayaoqijia/data-encoding-rattle) | Listed | jiayaoqijia | Text, bytes, first error and round trip proved for every alphabet of 1 to 6 bits. No line wrapping. 2.6 to 14 times slower. |
 | 92 | [base32-rattle](https://github.com/jiayaoqijia/base32-rattle) | Listed | jiayaoqijia | Exact text, bytes and errors proved for all alphabets. The round trip for every input is tested. |
 | 93 | `base62` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, after data-encoding. Main use: numbers and bytes in base 62. |
 | 94 | [base16ct-rattle](https://github.com/jiayaoqijia/base16ct-rattle) | Listed | jiayaoqijia | All functions proved, with the exact error for every refused text. Timing is not proved. |
