@@ -115,4 +115,5 @@ These upstream references document the scope of the proofs reported by each proj
 - [weezl-rattle](https://github.com/jiayaoqijia/weezl-rattle/blob/27ef6d3fde43fc1481841620fa43e00e3c0ed7b5/SOUNDNESS.md)
 - [wyhash-rattle](https://github.com/jiayaoqijia/wyhash-rattle/blob/a6df83d0915fc09e779ba51ff8ab6596037f9546/SOUNDNESS.md)
 - [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md)
+- [x448-rattle](https://github.com/jiayaoqijia/x448-rattle/blob/1cc0012ff97dc5c8cb2d926575190cf25b2cf0cd/SOUNDNESS.md)
 - [zip-rattle](https://github.com/jiayaoqijia/zip-rattle/blob/5e04766ce27d473e6503223f52e368d13d121ecc/SOUNDNESS.md)

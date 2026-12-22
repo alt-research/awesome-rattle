@@ -1049,6 +1049,13 @@
     "target": "//x25519_dalek:x25519_dalek",
     "url": "https://github.com/jiayaoqijia/x25519-dalek-rattle"
   },
+  "x448-rattle": {
+    "module": "x448_rattle",
+    "revision": "1cc0012ff97dc5c8cb2d926575190cf25b2cf0cd",
+    "skill_sha256": "b5be682c3b83d445e07c0164a625fd86f0e8498a52b53de0636b98a0e6679092",
+    "target": "//x448:x448",
+    "url": "https://github.com/jiayaoqijia/x448-rattle"
+  },
   "zeroize-rattle": {
     "module": "zeroize_rattle",
     "revision": "ae55448f75c07d8d4d4e1cf1648b8d42acecae8e",
