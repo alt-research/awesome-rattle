@@ -18,11 +18,11 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 1 | [cookie](https://github.com/jiayaoqijia/cookie-rattle) | Listed | jiayaoqijia | Single strict cookie pair. |
 | 2 | [mime](https://github.com/jiayaoqijia/mime-rattle) | Listed | jiayaoqijia | Parameter-free media type. |
 | 3 | [hickory-proto](https://github.com/jiayaoqijia/hickory-proto-rattle) | Listed | jiayaoqijia | DNS header only. |
-| 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Proved server amplification accounting, confirmation and client PING probes with caller-supplied deadlines. Tested 15 protected QUIC v1 exchanges in both roles against quinn-proto. Shared recovery, pacing and resource limits remain. |
+| 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Proved shared congestion, pacing, probe selection and exchange budgets. Tested 15 protected QUIC v1 exchanges with quinn-proto. A unified retry scheduler and endpoint integration remain. |
 | 5 | `h2` | Check first | — | Compare the Rust crate’s API with the existing [HTTP/2 client and server](https://github.com/by77er/rattle-h2) before claiming. |
-| 6 | `tungstenite` | In progress | jiayaoqijia / ws-stream | Proved WebSocket frame and message handling for a profile without extensions. Compared 2,562 streams with tungstenite and tested partial I/O. HTTP upgrades and provider integration remain. |
-| 7 | `quick-xml` | In progress | jiayaoqijia / xml-events | Proved pull events over slices and chunks, namespace lookup and raw event writing. Compared 2,892 inputs with quick-xml. Escaping, broader error handling and independent review remain. |
-| 8 | `wasmparser` | In progress | jiayaoqijia / wasm-reader | Proved incremental core framing, selected operators and validation for a restricted i32 profile. Compared 9,628 cases with wasmparser. Broader sections, types and control flow remain. |
+| 6 | `tungstenite` | In progress | jiayaoqijia / ws-stream | Proved frame and message handling without extensions. Tested both HTTP upgrades, fragmented text, automatic replies and closing in four loopback exchanges with tungstenite. Interoperability review continues. |
+| 7 | `quick-xml` | In progress | jiayaoqijia / xml-events | Proved namespace scope handling, bounded output and escaping in a UTF-8 pull reader and writer. Compared 2,905 documents and fragments across 11,620 chunk schedules with quick-xml. Reviewing declarations and error behavior. |
+| 8 | `wasmparser` | In progress | jiayaoqijia / wasm-reader | Proved incremental framing, selected section readers and structured control for an i32 validator. Ran 36,443 comparison records against wasmparser. More value types, sections and instructions remain. |
 | 9 | `object` | Open | — | Object file reading and writing. |
 | 10 | `goblin` | Open | — | Binary format parsing. |
 | 11 | `gimli` | Open | — | DWARF data. |
