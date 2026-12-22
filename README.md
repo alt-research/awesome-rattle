@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-106-0969da" alt="Libraries: 106"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-87_of_106-1a7f37" alt="Core behavior proved in 87 of 106 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-107-0969da" alt="Libraries: 107"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-88_of_107-1a7f37" alt="Core behavior proved in 88 of 107 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -72,7 +72,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **87 libraries (82%)** — The proofs show that each core function returns the result its specification defines.
+  **88 libraries (82%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **14 libraries (13%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -219,6 +219,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [toml-rattle](https://github.com/jiayaoqijia/toml-rattle) | 🟠&nbsp;Partial | TOML 1.0 document reader. Proofs cover token and table operations. Whole documents are tested. <!-- site-details: TOML 1.0 document reader with proofs for string decoding, scalar syntax, integer readback and table operations. The full reader passed 679 toml-test cases. Paths are limited to 256 edges. No document writer or Serde. --> |
 | [tungstenite-rattle](https://github.com/jiayaoqijia/tungstenite-rattle) | 🟠&nbsp;Partial | WebSocket client and server. Frame and message transitions are proved. HTTP upgrades and stream I/O are tested. No TLS or extensions. |
 | [uuid-rattle](https://github.com/jiayaoqijia/uuid-rattle) | 🟢&nbsp;Core | UUID handling based on RFC 9562. |
+| [wasmparser-rattle](https://github.com/jiayaoqijia/wasmparser-rattle) | 🟢&nbsp;Core | Incremental WebAssembly core reader. Parser transitions and bounded scalar validation with memories, tables and indirect calls proved. No components, SIMD or general reference signatures. |
 | [weezl-rattle](https://github.com/jiayaoqijia/weezl-rattle) | 🟠&nbsp;Partial | Incremental LZW encoding and decoding. Dictionary steps, width changes and bit packing proved. Rust buffer handling tested. No image containers. |
 | [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle) | 🟢&nbsp;Core | Format floating-point numbers as the shortest decimal strings that round-trip. |
 
