@@ -13,7 +13,7 @@ Add a Rattle library, tool, example, or learning resource that someone can inspe
 1. Link the inclusion issue if one exists. For a new repository, record the [source review](#review-a-new-repository) before merging.
 2. Link to the upstream repository or official documentation and place the entry in the closest section. Keep each library table alphabetical by project name.
 3. Write one sentence that explains what the project does or when someone would use it.
-4. For a library, fill the **Proof** column with the indicator and label from [Proof coverage](README.md#proof-coverage), such as `🟢 Core behavior proved`. Include the source for the classification in your PR. If the source differs from the coverage summary, link it in the entry and explain the scope it covers. Use **⚪ Unclassified** when the available documentation does not establish a proof scope, and add that label to the summary if needed.
+4. For a library, fill the **Proof** column with the indicator and short label from [Proof coverage](README.md#proof-coverage), such as `🟢&nbsp;Core`. Include the source for the classification in your PR. If the source differs from the coverage summary, link it in the entry and explain the scope it covers. Use **⚪ Unclassified** when the available documentation does not establish a proof scope, and add that label to the summary if needed.
 5. Before opening the PR, open the links you changed, preview the README, and run `python3 .github/scripts/check-readme.py`. Update the summary and badge counts when library entries change.
 
 ## Review a new repository

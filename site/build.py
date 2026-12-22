@@ -70,18 +70,21 @@ def write_discovery_files(output, content):
 
 def apply_site_library_layout(content):
     # GitHub has a standalone Proof column. Keep the website’s compact layout.
+    coverage = content["Proof coverage"]
+    legend = r"(?m)^- [🟢🟠🔴⚪] \*\*([\w-]+)\*\* — ([^\\\n]+)(?=\\$)"
+    full_labels = dict(re.findall(legend, coverage))
     libraries = content["Libraries"]
-    entry = r"(?m)^(\| \[[^\]]+\]\([^)]+\) \|) [🟢🟠🔴⚪] ([^|]+) \| (.+) \|$"
-    normalized, count = re.subn(entry, r"\1 \3 (*\2*) |", libraries)
+    entry = r"(?m)^(\| \[[^\]]+\]\([^)]+\) \|) [🟢🟠🔴⚪]&nbsp;([\w-]+) \| (.+) \|$"
+    normalized, count = re.subn(
+        entry, lambda match: f"{match[1]} {match[3]} (*{full_labels[match[2]]}*) |", libraries
+    )
     if count != sum(line.startswith("| [") for line in libraries.splitlines()):
         raise ValueError("A library row does not match the GitHub catalog format.")
     content["Libraries"] = (
         normalized.replace("| Library | Proof | Details |", "| Library | Details |")
         .replace("| --- | --- | --- |", "| --- | --- |")
     )
-    content["Proof coverage"] = re.sub(
-        r"(?m)^- [🟢🟠🔴⚪] (?=\*\*)", "- ", content["Proof coverage"]
-    )
+    content["Proof coverage"] = re.sub(legend, r"- **\2**", coverage)
 
 
 def build(output):
