@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **42 listed · 21 in progress · 29 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **42 listed · 22 in progress · 28 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -112,7 +112,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 65 | [encoding_rs-rattle](https://github.com/jiayaoqijia/encoding_rs-rattle) | Listed | jiayaoqijia | Decoding, encoding and labels proved for 33 of 40 encodings. The seven East Asian ones and streaming are missing. |
 | 66 | [similar-rattle](https://github.com/jiayaoqijia/similar-rattle) | Listed | jiayaoqijia | That every diff rebuilds both sides is proved. Text cutting, ratios and unified output tested. One algorithm, RawMyers. |
 | 67 | `globset` | In progress | jiayaoqijia / claude-text | Claimed 23 Dec, next in its lane. Main use: glob patterns and sets of them, matched against paths. |
-| 68 | `textwrap` | Open | — | — |
+| 68 | `textwrap` | In progress | jiayaoqijia / claude-text | Claimed 23 Dec, after globset. Main use: wrapping text to a width, with indents. |
 | 69 | `regex-automata` | Open | — | Start with matching. |
 | 70 | `pulldown-cmark` | Open | — | — |
 
