@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **47 listed · 27 in progress · 18 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **48 listed · 26 in progress · 18 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -46,7 +46,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 19 | [hound-rattle](https://github.com/jiayaoqijia/hound-rattle) | Listed | jiayaoqijia | PCM and float WAVE streams. Integer conversion, RIFF sizes and frame offsets proved. Stream I/O tested in both directions. No compression or RF64. |
 | 20 | [gif-rattle](https://github.com/jiayaoqijia/gif-rattle) | Listed | jiayaoqijia | Indexed GIF frames in both directions. Interlace order, rectangles, color tables and control fields proved. Stream handling tested. No RGBA output or compositing. |
 | 21 | [png-rattle](https://github.com/jiayaoqijia/png-rattle) | Listed | jiayaoqijia | Filters, sizes, samples, palettes, transparency and Adam7 merging proved. Chunk code tested. No APNG or interlaced writing. |
-| 22 | `claxon` | In progress | jiayaoqijia / claude-media | Claimed 23 Dec. Main use: FLAC decoding. |
+| 22 | [claxon-rattle](https://github.com/jiayaoqijia/claxon-rattle) | Listed | jiayaoqijia | Checksums, Rice values, predictors and stereo proved. Stream reading tested: 3,000 of 3,000 files as the crate. Whole file in memory. |
 | 23 | `zune-jpeg` | In progress | jiayaoqijia / claude-media | Claimed 23 Dec, after image-webp. Main use: JPEG decoding, baseline and progressive. |
 | 24 | `image-webp` | In progress | jiayaoqijia / claude-media | Claimed 23 Dec, next in its lane. Main use: WebP decoding, lossless first. |
 

@@ -22,6 +22,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [c-kzg-rattle](https://github.com/jiayaoqijia/c-kzg-rattle/blob/main/SOUNDNESS.md)
 - [chacha20poly1305-rattle](https://github.com/jiayaoqijia/chacha20poly1305-rattle/blob/8ac7e7dd9504db7da3fac5a20b95cfbfd4f9a975/SOUNDNESS.md)
 - [ciborium-rattle](https://github.com/jiayaoqijia/ciborium-rattle/blob/main/SOUNDNESS.md)
+- [claxon-rattle](https://github.com/jiayaoqijia/claxon-rattle/blob/94c3960dc4ac1d2e728115a65ddf568189588eff/SOUNDNESS.md)
 - [cookie-rattle](https://github.com/jiayaoqijia/cookie-rattle/blob/main/SOUNDNESS.md)
 - [crc-rattle](https://github.com/jiayaoqijia/crc-rattle/blob/main/SOUNDNESS.md)
 - [csv-core-rattle](https://github.com/jiayaoqijia/csv-core-rattle/blob/main/SOUNDNESS.md)
