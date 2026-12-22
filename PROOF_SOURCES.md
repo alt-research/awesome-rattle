@@ -52,6 +52,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle/blob/main/SOUNDNESS.md)
 - [tinyvec-rattle](https://github.com/jiayaoqijia/tinyvec-rattle/blob/main/SOUNDNESS.md)
 - [toml-rattle](https://github.com/jiayaoqijia/toml-rattle/blob/22d9bf3168cff90750985a0d6bc59c0f3d0cce2d/SOUNDNESS.md)
+- [tungstenite-rattle](https://github.com/jiayaoqijia/tungstenite-rattle/blob/0b27019629b5804c815b59cc551cd9f3de731069/SOUNDNESS.md)
 - [twox-hash-rattle](https://github.com/jiayaoqijia/twox-hash-rattle/blob/main/SOUNDNESS.md)
 - [unicode-bidi-rattle](https://github.com/jiayaoqijia/unicode-bidi-rattle/blob/main/SOUNDNESS.md)
 - [unicode-segmentation-rattle](https://github.com/jiayaoqijia/unicode-segmentation-rattle/blob/main/SOUNDNESS.md)
