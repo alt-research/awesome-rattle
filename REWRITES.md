@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **52 listed · 26 in progress · 14 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **53 listed · 25 in progress · 14 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -123,7 +123,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 71 | [wyhash-rattle](https://github.com/jiayaoqijia/wyhash-rattle) | Listed | jiayaoqijia | Hash, hasher and random numbers of version 1 proved against the definition. The variant final3 is missing. |
 | 72 | [highway-rattle](https://github.com/jiayaoqijia/highway-rattle) | Listed | jiayaoqijia | All three hash sizes, streaming and Hasher proved for every key and message, on AVX2 vectors. No claim about timing. |
 | 73 | `ahash` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, after subtle. Main use: the fallback hasher that needs no AES instructions, and its RandomState. |
-| 74 | `qrcode` | In progress | jiayaoqijia / claude-time | Claimed 23 Dec, in review. Main use: QR codes of versions 1 to 40, as text and SVG. |
+| 74 | [qrcode-rattle](https://github.com/jiayaoqijia/qrcode-rattle) | Listed | jiayaoqijia | Reed-Solomon bytes and data bits proved. Version choice, placement, masks and drawing tested. No Micro QR. |
 | 75 | `raptorq` | Open | — | — |
 
 ## Blockchain
