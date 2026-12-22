@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **3 listed · 5 in progress · 89 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **5 listed · 3 in progress · 89 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -20,10 +20,10 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 3 | [hickory-proto](https://github.com/jiayaoqijia/hickory-proto-rattle) | Listed | jiayaoqijia | DNS header only. |
 | 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Proved shared congestion, pacing, probe selection and exchange budgets. Tested 15 protected QUIC v1 exchanges with quinn-proto. A unified retry scheduler and endpoint integration remain. |
 | 5 | `h2` | Check first | — | Compare the Rust crate’s API with the existing [HTTP/2 client and server](https://github.com/by77er/rattle-h2) before claiming. |
-| 6 | `tungstenite` | In progress | jiayaoqijia / ws-stream | Proved frame and message handling without extensions. Tested both HTTP upgrades, fragmented text, automatic replies and closing in four loopback exchanges with tungstenite. Interoperability review continues. |
-| 7 | `quick-xml` | In progress | jiayaoqijia / xml-events | Proved namespace scope handling, bounded output and escaping in a UTF-8 pull reader and writer. Compared 2,905 documents and fragments across 11,620 chunk schedules with quick-xml. Reviewing declarations and error behavior. |
-| 8 | `wasmparser` | In progress | jiayaoqijia / wasm-reader | Proved incremental framing, selected section readers and structured control for an i32 validator. Ran 36,443 comparison records against wasmparser. More value types, sections and instructions remain. |
-| 9 | `object` | In progress | jiayaoqijia / obj-files | Read sections, symbols and relocations across object formats and write relocatable objects. Compare with object 0.41.1. |
+| 6 | [tungstenite-rattle](https://github.com/jiayaoqijia/tungstenite-rattle) | Listed | jiayaoqijia | WebSocket client and server. Frame and message transitions proved. HTTP upgrades and partial I/O tested, without TLS or extensions. |
+| 7 | [quick-xml-rattle](https://github.com/jiayaoqijia/quick-xml-rattle) | Listed | jiayaoqijia | UTF-8 XML pull reader and bounded writer. Namespace and event transitions proved. Chunk partitions tested. No full document validation. |
+| 8 | `wasmparser` | In progress | jiayaoqijia / wasm-reader | Proved scalar stack and control transitions for i32, i64, f32 and f64, including indexed block signatures. Ran 52,284 comparison records against wasmparser. More module sections and proposals remain. |
+| 9 | `object` | In progress | jiayaoqijia / obj-files | Proved byte access, selected header, section and symbol decoders, and a single-section COFF writer. Tested 170 files and 18 COFF outputs with object. Relocation handling, symbol identity and broader writing remain. |
 | 10 | `goblin` | Open | — | Binary format parsing. |
 | 11 | `gimli` | Open | — | DWARF data. |
 
