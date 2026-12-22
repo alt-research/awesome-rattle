@@ -18,6 +18,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [csv-core-rattle](https://github.com/jiayaoqijia/csv-core-rattle/blob/main/SOUNDNESS.md)
 - [ethereum_ssz-rattle](https://github.com/jiayaoqijia/ethereum_ssz-rattle/blob/main/SOUNDNESS.md)
 - [fdt-rattle](https://github.com/jiayaoqijia/fdt-rattle/blob/main/SOUNDNESS.md)
+- [gif-rattle](https://github.com/jiayaoqijia/gif-rattle/blob/78605e321908322970c41c162f9b32ffeb7d2787/SOUNDNESS.md)
 - [gimli-rattle](https://github.com/jiayaoqijia/gimli-rattle/blob/aba1e4277f87eaacec87cd204f24d05ea2bffea4/SOUNDNESS.md)
 - [goblin-rattle](https://github.com/jiayaoqijia/goblin-rattle/blob/c9e58ba3a0f1ac6055ab577e518cd90c66a6a18c/SOUNDNESS.md)
 - [hdrhistogram-rattle](https://github.com/jiayaoqijia/hdrhistogram-rattle/blob/main/SOUNDNESS.md)

@@ -209,6 +209,13 @@
     "target": "//getrandom:getrandom",
     "url": "https://github.com/jiayaoqijia/getrandom-rattle"
   },
+  "gif-rattle": {
+    "module": "gif_rattle",
+    "revision": "78605e321908322970c41c162f9b32ffeb7d2787",
+    "skill_sha256": "51438e53790d5f31815a20e3fdefa910c263d8c2d9092806512bc4dbce77dfb1",
+    "target": "//gif:gif",
+    "url": "https://github.com/jiayaoqijia/gif-rattle"
+  },
   "gimli-rattle": {
     "module": "gimli_rattle",
     "revision": "aba1e4277f87eaacec87cd204f24d05ea2bffea4",

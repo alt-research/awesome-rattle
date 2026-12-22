@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-113-0969da" alt="Libraries: 113"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-90_of_113-1a7f37" alt="Core behavior proved in 90 of 113 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-114-0969da" alt="Libraries: 114"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-90_of_114-1a7f37" alt="Core behavior proved in 90 of 114 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -72,9 +72,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **90 libraries (80%)** — The proofs show that each core function returns the result its specification defines.
+  **90 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **18 libraries (16%)** — The proofs show that some core functions return the results their specifications define.
+  **19 libraries (17%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (3%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -190,6 +190,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [ethereum_ssz-rattle](https://github.com/jiayaoqijia/ethereum_ssz-rattle) | 🟢&nbsp;Core | Reads and writes SSZ, the encoding of Ethereum’s consensus layer, with its Merkle roots and proofs. |
 | [fdt-rattle](https://github.com/jiayaoqijia/fdt-rattle) | 🟢&nbsp;Core | Flattened device tree reader for x86-64 Linux. <!-- site-details: Reads flattened device trees, which tell a kernel or hypervisor which hardware there is. It runs on x86-64 Linux only. --> |
 | [form_urlencoded-rattle](https://github.com/jiayaoqijia/form_urlencoded-rattle) | 🟢&nbsp;Core | Parse and serialize URL-encoded form fields. |
+| [gif-rattle](https://github.com/jiayaoqijia/gif-rattle) | 🟠&nbsp;Partial | Indexed GIF frame reader and writer. Interlace order, rectangles, color tables and control fields proved. Stream handling tested. No RGBA output or compositing. |
 | [gimli-rattle](https://github.com/jiayaoqijia/gimli-rattle) | 🟠&nbsp;Partial | Read and write DWARF compilation units, attributes and source lines. Selected record readers, line arithmetic and output framing proved. Tree assembly and line programs tested. No unwinding. |
 | [goblin-rattle](https://github.com/jiayaoqijia/goblin-rattle) | 🟠&nbsp;Partial | Inspect archive members and native ELF, Mach-O and PE metadata. Selected record readers and bounds proved. Archive indexing and table assembly tested. No loader. |
 | [hex-rattle](https://github.com/jiayaoqijia/hex-rattle) | 🟢&nbsp;Core | Hexadecimal encoding and decoding with SIMD support. |
