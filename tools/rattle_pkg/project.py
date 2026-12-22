@@ -33,13 +33,17 @@ def package_name(name):
 
 
 def read_json(path):
+    return parse_json(path.read_text(encoding="utf-8"), path.name)
+
+
+def parse_json(text, name):
     def unique(pairs):
         record = dict(pairs)
         if len(record) != len(pairs):
-            raise ValueError(f"Duplicate key in {path.name}")
+            raise ValueError(f"Duplicate key in {name}")
         return record
 
-    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    return json.loads(text, object_pairs_hook=unique)
 
 
 def labels(packages):

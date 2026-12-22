@@ -34,15 +34,28 @@ def key(name):
 
 
 class Catalog:
-    def __init__(self, root=TOOLS):
-        pins = json.loads((root / "packages.json").read_text(encoding="utf-8"))
+    def __init__(self, root=TOOLS, *, snapshot=None):
+        self.revision = None
+        if snapshot is None:
+            readme = (root.parent / "README.md").read_text(encoding="utf-8")
+            pins = json.loads((root / "packages.json").read_text(encoding="utf-8"))
+        else:
+            if not isinstance(snapshot, dict) or set(snapshot) != {"revision", "readme", "packages"}:
+                raise ValueError("Invalid catalog snapshot")
+            self.revision = snapshot["revision"]
+            readme = snapshot["readme"]
+            if not isinstance(self.revision, str) or not PIN.fullmatch(self.revision):
+                raise ValueError("Invalid catalog revision")
+            if not isinstance(readme, str) or not isinstance(snapshot["packages"], dict) or not snapshot["packages"]:
+                raise ValueError("Expected catalog text and a nonempty package index")
+            pins = snapshot["packages"].copy()
         if not isinstance(pins, dict):
             raise ValueError("Expected a package index object")
         self.libraries = {}
         self.items = []
         labels = {}
         section = category = ""
-        for line in (root.parent / "README.md").read_text(encoding="utf-8").splitlines():
+        for line in readme.splitlines():
             if line.startswith("## "):
                 section = line[3:]
             if line.startswith("### "):
@@ -82,6 +95,8 @@ class Catalog:
             self.items.append(item)
         if pins or not self.libraries:
             raise ValueError(f"Check README and package index consistency {list(pins)}")
+        if snapshot is not None and not labels:
+            raise ValueError("Missing proof legend in the downloaded catalog")
 
     def search(self, query="", kind="all"):
         entries = [

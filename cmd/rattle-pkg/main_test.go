@@ -26,6 +26,7 @@ func TestInstalledCLI(t *testing.T) {
 	defer os.Chdir(cwd)
 	tmp := t.TempDir()
 	t.Setenv("TMPDIR", tmp)
+	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	t.Setenv("PYTHONPATH", root)
 	t.Setenv("RATTLE_PYTHON", "")
 
