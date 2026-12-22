@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **23 listed · 24 in progress · 49 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **24 listed · 23 in progress · 49 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -162,6 +162,6 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 95 | `bitstream-io` | Open | — | — |
 | 96 | `smallstr` | Open | — | — |
 | 97 | `itertools` | Open | — | — |
-| 98 | `rand_pcg` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, next in its lane. Main use: the PCG generators with seeding, output and jumps. |
+| 98 | [rand_pcg-rattle](https://github.com/jiayaoqijia/rand_pcg-rattle) | Listed | jiayaoqijia | All four generators, seeding and jumps proved against the PCG definition. Not for secrets. |
 | 99 | `pathdiff` | In progress | jiayaoqijia / claude-time | Claimed 23 Dec, next in its lane. Main use: the relative path from one path to another. |
 | 100 | [unicode_categories-rattle](https://github.com/jiayaoqijia/unicode_categories-rattle) | Listed | jiayaoqijia | All 35 questions of the crate proved for every character, on its Unicode 9 data. |

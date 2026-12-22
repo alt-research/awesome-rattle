@@ -503,6 +503,13 @@
     "target": "//rand_core:rand_core",
     "url": "https://github.com/jiayaoqijia/rand_core-rattle"
   },
+  "rand_pcg-rattle": {
+    "module": "rand_pcg_rattle",
+    "revision": "ce524e459b2d21eae309fc7be6b9a2fbe727afc5",
+    "skill_sha256": "e3fa474f47fd6769e3df114f267780971db0786bb421dc8b6b07dcc7adb32672",
+    "target": "//rand_pcg:rand_pcg",
+    "url": "https://github.com/jiayaoqijia/rand_pcg-rattle"
+  },
   "rbtree-rattle": {
     "module": "rbtree_rattle",
     "revision": "317b83734cb48fa0fee6f60f3837fe50f118dc80",
