@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **39 listed · 21 in progress · 33 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **40 listed · 20 in progress · 33 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -145,7 +145,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 85 | `linked_list_allocator` | Check first | — | Needs a long proof by hand about raw memory: holes are kept inside the free bytes. A version over an array could be proved, but could not serve as a global allocator. |
-| 86 | `virtio-queue` | In progress | jiayaoqijia / claude-finish | Claimed 23 Dec. Main use: walking the descriptor chains of a split virtqueue, as virtual machine monitors do. |
+| 86 | [virtio-queue-rattle](https://github.com/jiayaoqijia/virtio-queue-rattle) | Listed | jiayaoqijia | Every function proved against virtio 1.2 for any guest memory. Flat memory only: no atomics, no packed queues. |
 | 87 | `write-ahead log` | Check first | — | Choose a maintained write-ahead log crate. |
 | 88 | `redb` | Open | — | — |
 | 89 | `smoltcp` | Open | — | — |
