@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **10 listed · 4 in progress · 83 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **10 listed · 5 in progress · 81 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -35,9 +35,9 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 13 | `tar` | In progress | jiayaoqijia / tar-stream | Streaming tar reads and writes. The reader accepts GNU headers, local PAX metadata and binary fields. Field and framing proofs, 1,419 replay cases. No extraction. |
 | 14 | `miniz_oxide` | In progress | jiayaoqijia / deflate-stream | Raw DEFLATE and zlib streams in caller buffers. Proved bit operations, Huffman construction and history updates. Tested 2,640 decode schedules and 660 round trips. |
 | 15 | `bzip2` | In progress | jiayaoqijia / bz-decoder | Checked move-to-front, run expansion steps and CRC updates. Tested bounded decoding against Rust, including concatenated streams. Block sort reversal is tested only. |
-| 16 | `lzma-rs` | Open | — | Start with decoding. |
+| 16 | `lzma-rs` | Check first | — | Confirm upstream maintenance and compare the existing [XZ and LZMA2 implementation](https://github.com/babang1da/rattle-gz) before claiming. |
 | 17 | `ruzstd` | Check first | — | Check existing Zstandard decoders for overlap. |
-| 18 | `zip` | Open | — | — |
+| 18 | `zip` | In progress | jiayaoqijia / zip-seek | Read ZIP entries on demand by name or index from a seekable source. Write incrementally and check data descriptors. No filesystem extraction. |
 
 ## Images and audio
 
