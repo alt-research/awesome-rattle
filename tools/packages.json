@@ -90,6 +90,13 @@
     "target": "//bech32:bech32",
     "url": "https://github.com/jiayaoqijia/bech32-rattle"
   },
+  "bip32-rattle": {
+    "module": "bip32_rattle",
+    "revision": "6f42ccc687bfd6dc04d0e0083a61c1f37378b8ea",
+    "skill_sha256": "1c0e5911f4f742bfede4889ab06a3c69a6ca5a02e78154e498d851c7e5da6844",
+    "target": "//bip32:bip32",
+    "url": "https://github.com/jiayaoqijia/bip32-rattle"
+  },
   "bit-vec-rattle": {
     "module": "bit_vec_rattle",
     "revision": "9dddc912c58f7696be4bd6e4cf076cbaf9174313",
