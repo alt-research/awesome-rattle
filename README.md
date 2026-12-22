@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-110-0969da" alt="Libraries: 110"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-88_of_110-1a7f37" alt="Core behavior proved in 88 of 110 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-111-0969da" alt="Libraries: 111"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-88_of_111-1a7f37" alt="Core behavior proved in 88 of 111 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -72,9 +72,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **88 libraries (80%)** — The proofs show that each core function returns the result its specification defines.
+  **88 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **17 libraries (15%)** — The proofs show that some core functions return the results their specifications define.
+  **18 libraries (16%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (3%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -192,6 +192,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [goblin-rattle](https://github.com/jiayaoqijia/goblin-rattle) | 🟠&nbsp;Partial | Inspect archive members and native ELF, Mach-O and PE metadata. Selected record readers and bounds proved. Archive indexing and table assembly tested. No loader. |
 | [hex-rattle](https://github.com/jiayaoqijia/hex-rattle) | 🟢&nbsp;Core | Hexadecimal encoding and decoding with SIMD support. |
 | [hickory-proto-rattle](https://github.com/jiayaoqijia/hickory-proto-rattle) | 🟢&nbsp;Core | Read and write the 12-byte DNS header and check whether the packet could hold the declared record counts. |
+| [hound-rattle](https://github.com/jiayaoqijia/hound-rattle) | 🟠&nbsp;Partial | WAVE sample reader and writer. Integer PCM conversions, RIFF sizes and frame offsets proved. Rust I/O and float handling tested. No RF64 or compression. |
 | [hpack-rattle](https://github.com/jiayaoqijia/hpack-rattle) | 🟢&nbsp;Core | Header compression of HTTP/2 (RFC 7541), with the Huffman code in both directions. |
 | [httpdate-rattle](https://github.com/jiayaoqijia/httpdate-rattle) | 🟢&nbsp;Core | Parse and format timestamps used in HTTP headers. |
 | [ipnet-rattle](https://github.com/jiayaoqijia/ipnet-rattle) | 🟢&nbsp;Core | IPv4 and IPv6 prefix, host, and subnet operations. <!-- site-details: IPv4 and IPv6 networks such as 10.0.0.0/8: which addresses they have, their hosts and subnets, and merging lists of them. --> |
