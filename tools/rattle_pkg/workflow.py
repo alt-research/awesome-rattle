@@ -45,6 +45,8 @@ pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
 def create(catalog, directory, name, kind, rattle):
     root = Path(directory)
     name = package_name((name if name is not None else root.name).replace("-", "_"))
+    if name == "all":
+        raise ValueError("Choose a name other than the Bazel target pattern 'all'")
     package = dict(name=name, kind=kind)
     rule = "rattle_library" if kind == "lib" else "rattle_binary"
     source = "lib.rt" if kind == "lib" else "main.rt"
@@ -73,23 +75,27 @@ load("//:{LABELS}", "RATTLE_DEPS")
     return project
 
 
-def execute(project, command, target, locked, arguments):
+def bazel_command(project, command, target, locked):
     project.read()
     package = project.package
     if not target:
-        if command == "run" and (not package or package["kind"] != "bin"):
+        if command in ("run", "install") and (not package or package["kind"] != "bin"):
             raise ValueError("Specify a runnable target such as //example:example")
         target = "//:" + package["name"] if package else "//..."
     if not re.fullmatch(r"//[a-zA-Z0-9_./+-]*(:[a-zA-Z0-9_.+-]+)?", target):
         raise ValueError("Expected a local Bazel target such as //example:example")
     if target.endswith(".dev"):
         raise ValueError("Choose a checked target. A .dev target gives no proof verdict")
-    argv = ["bazel", command]
+    argv = ["bazel", "build" if command == "install" else command]
     if locked:
         if not (project.root / "MODULE.bazel.lock").is_file():
             raise ValueError("Missing MODULE.bazel.lock. Run a normal build first")
         argv.append("--lockfile_mode=error")
-    argv.append(target)
+    return [*argv, target]
+
+
+def execute(project, command, target, locked, arguments):
+    argv = bazel_command(project, command, target, locked)
     if arguments:
         argv.extend(["--", *arguments])
     status = subprocess.run(argv, cwd=project.root).returncode

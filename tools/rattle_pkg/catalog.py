@@ -2,8 +2,11 @@
 import json
 from pathlib import Path
 import re
+import sys
 
 TOOLS = Path(__file__).resolve().parent.parent
+if getattr(sys, "frozen", False):
+    TOOLS = Path(sys._MEIPASS) / "tools"
 PIN = re.compile(r"[0-9a-f]{40}")
 PACKAGE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
 MODULE = re.compile(r"[a-z][a-z0-9_]*")

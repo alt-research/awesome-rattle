@@ -1,9 +1,13 @@
 """Command line front end for the local catalog."""
 import argparse
 import json
+import os
+from pathlib import Path
+import subprocess
 import sys
 
 from .catalog import Catalog, bazel, metadata
+from .install import install
 from .workflow import create, locate, execute
 from .project import Project, install_skill
 
@@ -12,6 +16,8 @@ def parser():
     p = argparse.ArgumentParser(prog="rattle-pkg", description="Browse and pin Awesome Rattle libraries")
     p.add_argument("--json", action="store_true", help="emit structured output")
     p.add_argument("--project", metavar="DIR", help="exact Bazel root (default search parents)")
+    if getattr(sys, "frozen", False):
+        p.epilog = "Use rattle-pkg --licenses to show bundled license notices."
     commands = p.add_subparsers(dest="command", required=True)
     search = commands.add_parser("search", help="search descriptions, names, proof labels and categories")
     search.add_argument("query", nargs="*", help="all terms must match")
@@ -33,10 +39,15 @@ def parser():
     commands.add_parser("locate-project", help="print the path to the project manifest")
     meta = commands.add_parser("metadata", help="emit project and locked dependency metadata as JSON")
     meta.add_argument("--format-version", type=int, default=1, choices=[1])
-    for action in ("build", "run"):
-        cmd = commands.add_parser(action, help=f"verify managed files and invoke bazel {action}")
+    for action in ("build", "run", "install"):
+        desc = "build and install a local Rattle binary" if action == "install" else f"verify managed files and invoke bazel {action}"
+        cmd = commands.add_parser(action, help=desc, allow_abbrev=False)
         cmd.add_argument("--locked", action="store_true", help="also require a current Bazel lock")
         cmd.add_argument("target", nargs="?", help="local Bazel target, e.g. //example:example")
+        if action == "install":
+            cmd.add_argument("--bin-dir", metavar="DIR", help="destination directory (default RATTLE_BIN or ~/.local/bin)")
+            cmd.add_argument("--force", action="store_true", help="replace an existing regular file")
+            cmd.add_argument("--dry-run", action="store_true", help="preview without running Bazel or writing files")
     init = commands.add_parser("init", help="initialize a new or existing Rattle project")
     init.add_argument("--rattle", metavar="PATH", help="path to the compiler module for new projects")
     for name, desc in [("plan", "preview Bazel declarations without writing"),
@@ -97,6 +108,8 @@ def run(args):
         project.init(args.rattle)
         return dict(project=str(project.root)), f"Initialized {project.root}"
     project = Project(catalog, locate(args.project))
+    if command == "install":
+        return install(project, args.target, args.locked, args.bin_dir, args.force, args.dry_run)
     if command == "locate-project":
         if not project.manifest.is_file():
             raise ValueError(f"Missing {project.manifest}")
@@ -139,6 +152,15 @@ def run(args):
 
 def main():
     argv = sys.argv[1:]
+    if getattr(sys, "frozen", False):
+        # Do not inject the bundled runtime libraries into Bazel or its children.
+        if "LD_LIBRARY_PATH_ORIG" in os.environ:
+            os.environ["LD_LIBRARY_PATH"] = os.environ.pop("LD_LIBRARY_PATH_ORIG")
+        else:
+            os.environ.pop("LD_LIBRARY_PATH", None)
+        if argv == ["--licenses"]:
+            sys.stdout.buffer.write((Path(sys._MEIPASS) / "NOTICES.txt").read_bytes())
+            return 0
     passthrough = []
     if "--" in argv:
         sep = argv.index("--")
@@ -158,6 +180,8 @@ def main():
             project = Project(Catalog(), locate(args.project))
             return execute(project, args.command, args.target, args.locked, passthrough)
         if args.command == "mcp":
+            if getattr(sys, "frozen", False):
+                raise ValueError("MCP requires the Go or checkout CLI with tools/requirements-mcp.txt")
             try:
                 from .server import serve
             except ImportError as error:
@@ -166,6 +190,9 @@ def main():
         else:
             data, text = run(args)
             print(json.dumps(data, indent=2, sort_keys=True) if args.json else text)
+    except subprocess.CalledProcessError as error:
+        print(f"rattle-pkg: build failed ({error.returncode})", file=sys.stderr)
+        return error.returncode if error.returncode >= 0 else 128 - error.returncode
     except (OSError, ValueError) as error:
         print(f"rattle-pkg: {error}", file=sys.stderr)
         return 1

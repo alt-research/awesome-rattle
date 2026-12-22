@@ -40,6 +40,20 @@ class Workflow(unittest.TestCase):
         self.assertTrue((lib / "proofs/Lib.antt").is_file())
         self.assertIn("runnable target", self.call("run", cwd=lib, code=1))
 
+    def test_configured_toolchain(self):
+        home = self.base / "compiler"
+        env = dict(os.environ, RATTLE_HOME=str(home))
+        demo = self.base / "demo"
+        self.assertIn("RATTLE_HOME", self.call("new", demo, env=env, code=1))
+        self.assertFalse(demo.exists())
+        (home / "bazel").mkdir(parents=True)
+        (home / "bazel/rules.bzl").touch()
+        self.call("new", demo, env=env)
+        self.assertIn(str(home), (demo / "MODULE.bazel").read_text())
+        other = self.base / "another"
+        self.call("new", other, "--rattle", "../other", env=env)
+        self.assertIn("../other", (other / "MODULE.bazel").read_text())
+
     def test_new_refuses_collisions_and_bad_input(self):
         before = self.snapshot()
         self.call("new", self.root, code=1)
