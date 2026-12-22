@@ -6,6 +6,13 @@
     "target": "//adler2:adler2",
     "url": "https://github.com/jiayaoqijia/adler2-rattle"
   },
+  "aes-gcm-rattle": {
+    "module": "aes_gcm_rattle",
+    "revision": "36101e681b62c9dbc4531ad763824a7d12bc2d04",
+    "skill_sha256": "0aca8308057962a9c6f7b9333745d6ccaccea21b84a71a7857639cc9af64fa98",
+    "target": "//aes_gcm:aes_gcm",
+    "url": "https://github.com/jiayaoqijia/aes-gcm-rattle"
+  },
   "aho-corasick-rattle": {
     "module": "aho_corasick_rattle",
     "revision": "90a51feb51eeace143dba23c58cc13b60de6a4ab",
