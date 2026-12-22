@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **5 listed · 5 in progress · 87 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **6 listed · 4 in progress · 87 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -18,14 +18,14 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 1 | [cookie](https://github.com/jiayaoqijia/cookie-rattle) | Listed | jiayaoqijia | Single strict cookie pair. |
 | 2 | [mime](https://github.com/jiayaoqijia/mime-rattle) | Listed | jiayaoqijia | Parameter-free media type. |
 | 3 | [hickory-proto](https://github.com/jiayaoqijia/hickory-proto-rattle) | Listed | jiayaoqijia | DNS header only. |
-| 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Proved shared congestion, pacing, probe selection and exchange budgets. Tested 15 protected QUIC v1 exchanges with quinn-proto. A unified retry scheduler and endpoint integration remain. |
+| 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Shared loss and probe scheduling across the handshake and application. Ran 1,065 retry cases. Protected endpoint integration remains. |
 | 5 | `h2` | Check first | — | Compare the Rust crate’s API with the existing [HTTP/2 client and server](https://github.com/by77er/rattle-h2) before claiming. |
 | 6 | [tungstenite-rattle](https://github.com/jiayaoqijia/tungstenite-rattle) | Listed | jiayaoqijia | WebSocket client and server. Frame and message transitions proved. HTTP upgrades and partial I/O tested, without TLS or extensions. |
 | 7 | [quick-xml-rattle](https://github.com/jiayaoqijia/quick-xml-rattle) | Listed | jiayaoqijia | UTF-8 XML pull reader and bounded writer. Namespace and event transitions proved. Chunk partitions tested. No full document validation. |
-| 8 | `wasmparser` | In progress | jiayaoqijia / wasm-reader | Proved scalar stack and control transitions for i32, i64, f32 and f64, including indexed block signatures. Ran 52,284 comparison records against wasmparser. More module sections and proposals remain. |
-| 9 | `object` | In progress | jiayaoqijia / obj-files | Proved byte access, selected header, section and symbol decoders, and a single-section COFF writer. Tested 170 files and 18 COFF outputs with object. Relocation handling, symbol identity and broader writing remain. |
-| 10 | `goblin` | In progress | jiayaoqijia / native-formats | Parse archives and native ELF, Mach-O and PE metadata with format-specific readers. |
-| 11 | `gimli` | In progress | jiayaoqijia / dwarf-units | Read and write DWARF debugging information, including compilation units, attributes and source lines. |
+| 8 | `wasmparser` | In progress | jiayaoqijia / wasm-reader | Incremental parsing and validation of scalar control flow, globals, multiple memories and data segments. Ran 66,526 comparison records. Tables and indirect calls remain. |
+| 9 | [object-rattle](https://github.com/jiayaoqijia/object-rattle) | Listed | jiayaoqijia | Read ELF, thin Mach-O, COFF and PE metadata. Write x86 ELF and COFF data objects. Selected records proved. Traversal and multi-section layout tested. |
+| 10 | `goblin` | In progress | jiayaoqijia / native-formats | Archive names, ELF symbol tables, thin and universal Mach-O, and PE metadata. Tested 1,024 synthetic inputs. Reviewing format boundaries. |
+| 11 | `gimli` | In progress | jiayaoqijia / dwarf-units | DWARF32 and DWARF64 unit headers and abbreviation fields. Debug entries, source lines and writing in progress. |
 
 ## Compression and archives
 
