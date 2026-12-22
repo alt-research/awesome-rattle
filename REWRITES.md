@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **62 listed · 23 in progress · 7 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **63 listed · 22 in progress · 7 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -66,7 +66,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 34 | [hpke-rattle](https://github.com/jiayaoqijia/hpke-rattle) | Listed | jiayaoqijia | All four modes proved against RFC 9180, and that the receiver opens what the sender sealed. X25519 and HKDF-SHA256 only. |
 | 35 | `vsss-rs` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, after hyperloglogplus. Main use: Shamir and Feldman secret sharing. |
 | 36 | `rsa` | In progress | jiayaoqijia / claude-bigint | Claimed 23 Dec, next in its lane. Main use: RSA signatures of RFC 8017 on given keys. |
-| 37 | `x448` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec, after hpke. Main use: X448 key agreement of RFC 7748. |
+| 37 | [x448-rattle](https://github.com/jiayaoqijia/x448-rattle) | Listed | jiayaoqijia | The function of RFC 7748 proved for every input, and all-zero secrets refused. That both sides agree is tested. Wipes nothing. |
 | 38 | `frost` | Open | — | Select the upstream crate and scope. |
 
 ## Numbers and time

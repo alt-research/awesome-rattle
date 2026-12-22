@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-159-0969da" alt="Libraries: 159"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-124_of_159-1a7f37" alt="Core behavior proved in 124 of 159 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-160-0969da" alt="Libraries: 160"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-125_of_160-1a7f37" alt="Core behavior proved in 125 of 160 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **124 libraries (78%)** — The proofs show that each core function returns the result its specification defines.
+  **125 libraries (78%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **30 libraries (19%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -132,6 +132,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [subtle-rattle](https://github.com/jiayaoqijia/subtle-rattle) | 🟢&nbsp;Core | Choice, comparisons, selection and CtOption by masks, as the crate has them. Values are proved, compiled timing is not. |
 | [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle) | 🟢&nbsp;Core | Keccak, SHA-3, and SHAKE-family hashes. Use test keys for KMAC. <!-- site-details: Keccak-256, SHA-3, SHAKE, cSHAKE, KMAC, TupleHash, and ParallelHash. Nothing is proved about timing, so never use KMAC with a real key. --> |
 | [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle) | 🟢&nbsp;Core | X25519 agreement proof. Timing is unverified. Use test keys. <!-- site-details: X25519 key exchange, with a proof that both sides get the same secret. Not known to be constant-time, so never use it with real keys. --> |
+| [x448-rattle](https://github.com/jiayaoqijia/x448-rattle) | 🟢&nbsp;Core | X448 key agreement, proved to be the function of RFC 7748 for every input, with all-zero secrets refused. |
 | [zeroize-rattle](https://github.com/jiayaoqijia/zeroize-rattle) | 🟠&nbsp;Partial | In-place clearing of sensitive values, with tests for write retention. |
 
 ### Checksums and fast hashes
