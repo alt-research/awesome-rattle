@@ -76,6 +76,13 @@
     "target": "//bls12_381:bls12_381",
     "url": "https://github.com/jiayaoqijia/bls12_381-rattle"
   },
+  "borsh-rattle": {
+    "module": "borsh_rattle",
+    "revision": "9b59b732f69807417596db2c62656a988b8da28d",
+    "skill_sha256": "4f999799c2087132e203cbe04e4f4cbab15f2e0f7bb70bb856e558d2b3656c56",
+    "target": "//borsh:borsh",
+    "url": "https://github.com/jiayaoqijia/borsh-rattle"
+  },
   "bs58-rattle": {
     "module": "bs58_rattle",
     "revision": "0d062e51cac48c3aa7c715f6b856bf10e7f70557",

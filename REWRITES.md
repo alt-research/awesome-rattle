@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **20 listed · 24 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **21 listed · 23 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -131,7 +131,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 76 | `bech32` | Open | — | — |
-| 77 | `borsh` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec. Main use: Borsh encoding and decoding of primitive and composite types. |
+| 77 | [borsh-rattle](https://github.com/jiayaoqijia/borsh-rattle) | Listed | jiayaoqijia | Round trip and a single encoding for each value proved. No derive macros, floats, maps or sets. |
 | 78 | `rs_merkle` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec, next in its lane. Main use: Merkle trees with proofs and multiproofs. |
 | 79 | `bip39` | Open | — | — |
 | 80 | `bip32` | Open | — | — |
