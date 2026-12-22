@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **36 listed · 21 in progress · 36 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **37 listed · 20 in progress · 36 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -109,7 +109,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | ---: | --- | --- | --- | --- |
 | 63 | [unicode-width-rattle](https://github.com/jiayaoqijia/unicode-width-rattle) | Listed | jiayaoqijia | Widths of all characters and texts proved against the crate rules, on its Unicode 18 data. The function char_iter_width is missing. |
 | 64 | `bstr` | In progress | jiayaoqijia / claude-text | Claimed 23 Dec, next in its lane. Main use: byte strings that are mostly UTF-8, with search and splitting. |
-| 65 | `encoding_rs` | In progress | jiayaoqijia / claude-unicode | Claimed 23 Dec, next in its lane. Main use: the WHATWG encodings, first UTF-8, UTF-16 and the single-byte ones. |
+| 65 | [encoding_rs-rattle](https://github.com/jiayaoqijia/encoding_rs-rattle) | Listed | jiayaoqijia | Decoding, encoding and labels proved for 33 of 40 encodings. The seven East Asian ones and streaming are missing. |
 | 66 | [similar-rattle](https://github.com/jiayaoqijia/similar-rattle) | Listed | jiayaoqijia | That every diff rebuilds both sides is proved. Text cutting, ratios and unified output tested. One algorithm, RawMyers. |
 | 67 | `globset` | In progress | jiayaoqijia / claude-text | Claimed 23 Dec, next in its lane. Main use: glob patterns and sets of them, matched against paths. |
 | 68 | `textwrap` | Open | — | — |

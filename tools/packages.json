@@ -209,6 +209,13 @@
     "target": "//either:either",
     "url": "https://github.com/jiayaoqijia/either-rattle"
   },
+  "encoding_rs-rattle": {
+    "module": "encoding_rs_rattle",
+    "revision": "274ce5113e8b7b8bc1b8c988df792cbf18cbb80c",
+    "skill_sha256": "370691884fb0a76b212deda1baebdf3caa97ef3036eb56e66abd607591cbf865",
+    "target": "//encoding_rs:encoding_rs",
+    "url": "https://github.com/jiayaoqijia/encoding_rs-rattle"
+  },
   "ethereum_ssz-rattle": {
     "module": "ethereum_ssz_rattle",
     "revision": "e68d729c59542f3cee72e8e069ba64dc98032cf7",
