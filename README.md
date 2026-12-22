@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-103-0969da" alt="Libraries: 103"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-87_of_103-1a7f37" alt="Core behavior proved in 87 of 103 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-104-0969da" alt="Libraries: 104"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-87_of_104-1a7f37" alt="Core behavior proved in 87 of 104 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -74,7 +74,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **87 libraries (84%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **11 libraries (11%)** — The proofs show that some core functions return the results their specifications define.
+  **12 libraries (12%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (3%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -187,6 +187,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [ethereum_ssz-rattle](https://github.com/jiayaoqijia/ethereum_ssz-rattle) | 🟢&nbsp;Core | Reads and writes SSZ, the encoding of Ethereum’s consensus layer, with its Merkle roots and proofs. |
 | [fdt-rattle](https://github.com/jiayaoqijia/fdt-rattle) | 🟢&nbsp;Core | Flattened device tree reader for x86-64 Linux. <!-- site-details: Reads flattened device trees, which tell a kernel or hypervisor which hardware there is. It runs on x86-64 Linux only. --> |
 | [form_urlencoded-rattle](https://github.com/jiayaoqijia/form_urlencoded-rattle) | 🟢&nbsp;Core | Parse and serialize URL-encoded form fields. |
+| [gimli-rattle](https://github.com/jiayaoqijia/gimli-rattle) | 🟠&nbsp;Partial | Read and write DWARF compilation units, attributes and source lines. Selected record readers, line arithmetic and output framing proved. Tree assembly and line programs tested. No unwinding. |
 | [hex-rattle](https://github.com/jiayaoqijia/hex-rattle) | 🟢&nbsp;Core | Hexadecimal encoding and decoding with SIMD support. |
 | [hickory-proto-rattle](https://github.com/jiayaoqijia/hickory-proto-rattle) | 🟢&nbsp;Core | Read and write the 12-byte DNS header and check whether the packet could hold the declared record counts. |
 | [hpack-rattle](https://github.com/jiayaoqijia/hpack-rattle) | 🟢&nbsp;Core | Header compression of HTTP/2 (RFC 7541), with the Huffman code in both directions. |
