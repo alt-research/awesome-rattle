@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **27 listed · 21 in progress · 46 open · 6 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **27 listed · 23 in progress · 44 open · 6 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -57,7 +57,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 25 | [chacha20poly1305-rattle](https://github.com/jiayaoqijia/chacha20poly1305-rattle) | Listed | jiayaoqijia | Sealing, opening and refusal of altered messages proved against RFC 8439, also with the 24-byte nonce. No claim about timing. |
 | 26 | [aes-gcm-rattle](https://github.com/jiayaoqijia/aes-gcm-rattle) | Listed | jiayaoqijia | Sealing, opening and refusal of altered messages proved against SP 800-38D and FIPS 197. 96-bit nonces. No claim about timing. |
 | 27 | `rand_chacha` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec, next in its lane. Main use: the ChaCha8, ChaCha12 and ChaCha20 generators. |
-| 28 | `aes-gcm-siv` | Open | — | — |
+| 28 | `aes-gcm-siv` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec, next in its lane. Main use: AES-GCM-SIV of RFC 8452, which survives a repeated nonce. |
 | 29 | `p384` | Open | — | — |
 | 30 | `subtle` | Open | — | Value semantics only. No timing claim. |
 | 31 | `bcrypt` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, next in its lane. Main use: bcrypt password hashes and their check. |
@@ -94,7 +94,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 52 | `heapless` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec, next in its lane. Main use: collections of fixed capacity without a heap. |
 | 53 | `ringbuf` | Open | — | — |
 | 54 | `bitvec` | Open | — | Distinct from bit-vec. |
-| 55 | `radix_trie` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: trie map with insertion, lookup, removal and prefix queries. |
+| 55 | `radix_trie` | In progress | jiayaoqijia / claude-trees | A first version proves insertion, lookup, removal and prefix queries over a sorted map. The radix tree itself is being written. |
 | 56 | `fst` | Open | — | — |
 | 57 | `petgraph` | Open | — | — |
 | 58 | [hashbrown-rattle](https://github.com/jiayaoqijia/hashbrown-rattle) | Listed | jiayaoqijia | HashMap and HashSet proved to act as a mathematical map for every steady hasher. No iter_mut, retain, set algebra or SIMD. |
@@ -120,7 +120,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 71 | `wyhash` | Open | — | — |
+| 71 | `wyhash` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, next in its lane. Main use: wyhash hashes and its random number generator. |
 | 72 | `highway` | Open | — | — |
 | 73 | `ahash` | Open | — | — |
 | 74 | `qrcode` | Open | — | — |
