@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **11 listed · 6 in progress · 79 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **14 listed · 3 in progress · 79 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -18,7 +18,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 1 | [cookie](https://github.com/jiayaoqijia/cookie-rattle) | Listed | jiayaoqijia | Single strict cookie pair. |
 | 2 | [mime](https://github.com/jiayaoqijia/mime-rattle) | Listed | jiayaoqijia | Parameter-free media type. |
 | 3 | [hickory-proto](https://github.com/jiayaoqijia/hickory-proto-rattle) | Listed | jiayaoqijia | DNS header only. |
-| 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Checked input budgets and both handshake confirmation transitions. Tested 15 protected exchanges. Reusable endpoint integration remains. |
+| 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Checked client and server event handling, handshake acceptance and connection ID tracking. Tested 17 protected exchanges including streams initiated by both peers. Paused before independent review of the new stream limits. |
 | 5 | `h2` | Check first | — | Compare the Rust crate’s API with the existing [HTTP/2 client and server](https://github.com/by77er/rattle-h2) before claiming. |
 | 6 | [tungstenite-rattle](https://github.com/jiayaoqijia/tungstenite-rattle) | Listed | jiayaoqijia | WebSocket client and server. Frame and message transitions proved. HTTP upgrades and partial I/O tested, without TLS or extensions. |
 | 7 | [quick-xml-rattle](https://github.com/jiayaoqijia/quick-xml-rattle) | Listed | jiayaoqijia | UTF-8 XML pull reader and bounded writer. Namespace and event transitions proved. Chunk partitions tested. No full document validation. |
@@ -33,18 +33,18 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | ---: | --- | --- | --- | --- |
 | 12 | [weezl-rattle](https://github.com/jiayaoqijia/weezl-rattle) | Listed | jiayaoqijia | Raw LZW encoding and decoding. Dictionary steps, width changes and packing proved. Buffer handling tested. No image containers. |
 | 13 | [tar-rattle](https://github.com/jiayaoqijia/tar-rattle) | Listed | jiayaoqijia | Streaming tar reads and writes. Header fields, alignment and accounting proved. Rust I/O and metadata handling tested. No extraction. |
-| 14 | `miniz_oxide` | In progress | jiayaoqijia / deflate-stream | Raw DEFLATE and zlib streams in caller buffers. Proved bit operations, Huffman construction and history updates. Tested 2,640 decode schedules and 660 round trips. |
-| 15 | `bzip2` | In progress | jiayaoqijia / bz-decoder | Checked move-to-front, run expansion steps and CRC updates. Tested bounded decoding against Rust, including concatenated streams. Block sort reversal is tested only. |
+| 14 | [miniz_oxide-rattle](https://github.com/jiayaoqijia/miniz_oxide-rattle) | Listed | jiayaoqijia | Raw DEFLATE and zlib streams. Bit operations, Huffman construction and history updates proved. Buffer coordination tested. Fixed-code encoder only. |
+| 15 | [bzip2-rattle](https://github.com/jiayaoqijia/bzip2-rattle) | Listed | jiayaoqijia | Streaming bzip2 decoder. Bit fields, move-to-front, run expansion and CRC steps proved. Rust stream handling and inverse block sorting tested. No encoder or randomized blocks. |
 | 16 | `lzma-rs` | Check first | — | Confirm upstream maintenance and compare the existing [XZ and LZMA2 implementation](https://github.com/babang1da/rattle-gz) before claiming. |
 | 17 | `ruzstd` | Check first | — | Check existing Zstandard decoders for overlap. |
-| 18 | `zip` | In progress | jiayaoqijia / zip-seek | Read ZIP entries on demand by name or index from a seekable source. Write incrementally and check data descriptors. No filesystem extraction. |
+| 18 | `zip` | In progress | jiayaoqijia / zip-seek | Seekable ZIP32 reads and incremental writes with stored and DEFLATE members. Tested 660 schedules and 660 upstream readbacks. Paused before release review. No extraction. |
 
 ## Images and audio
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 19 | `hound` | In progress | jiayaoqijia / wave-io | Read and write WAV samples incrementally. Check PCM conversion, IEEE float bits, channel alignment and RIFF chunk sizes. |
-| 20 | `gif` | In progress | jiayaoqijia / gif-frames | Read and write indexed GIF frames. Check palette bounds, interlacing, extensions and frame dimensions. |
+| 19 | [hound-rattle](https://github.com/jiayaoqijia/hound-rattle) | Listed | jiayaoqijia | PCM and float WAVE streams. Integer conversion, RIFF sizes and frame offsets proved. Stream I/O tested in both directions. No compression or RF64. |
+| 20 | `gif` | In progress | jiayaoqijia / gif-frames | Indexed GIF frame reader and writer. Tested 512 frames in both directions. Both writers had the same 18 strict-reader rejections across 128 streams. Paused before release review. |
 | 21 | `png` | Open | — | — |
 | 22 | `claxon` | Open | — | — |
 | 23 | `zune-jpeg` | Open | — | — |
