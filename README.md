@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-136-0969da" alt="Libraries: 136"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-108_of_136-1a7f37" alt="Core behavior proved in 108 of 136 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-137-0969da" alt="Libraries: 137"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-108_of_137-1a7f37" alt="Core behavior proved in 108 of 137 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -75,7 +75,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **108 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **23 libraries (17%)** — The proofs show that some core functions return the results their specifications define.
+  **24 libraries (18%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -167,6 +167,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [slotmap-rattle](https://github.com/jiayaoqijia/slotmap-rattle) | 🟢&nbsp;Core | Slot map with versioned keys: a removed key never finds a value again, and no key is given twice. SlotMap with the default key only. |
 | [smallvec-rattle](https://github.com/jiayaoqijia/smallvec-rattle) | 🟢&nbsp;Core | Vectors that store short sequences inline and spill to the heap as they grow. |
 | [tinyvec-rattle](https://github.com/jiayaoqijia/tinyvec-rattle) | 🟢&nbsp;Core | Array-backed vectors with heap spillover. Some panic behavior is outside the proofs. <!-- site-details: Vectors in an array or a borrowed slice, or on the heap once they grow, where unused slots hold default values. The proofs don’t say when `Extend`, `FromIterator`, and `From` an array panic. --> |
+| [virtio-queue-rattle](https://github.com/jiayaoqijia/virtio-queue-rattle) | 🟠&nbsp;Partial | The device side of a split virtqueue, proved for any guest memory. On a flat slice, without atomics or packed queues. |
 
 ### Text and search
 

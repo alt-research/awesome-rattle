@@ -860,6 +860,13 @@
     "target": "//uuid:uuid",
     "url": "https://github.com/jiayaoqijia/uuid-rattle"
   },
+  "virtio-queue-rattle": {
+    "module": "virtio_queue_rattle",
+    "revision": "c0d3b35512261bd12376f95c642de2888663b2d1",
+    "skill_sha256": "3cbe0f9a521d53b4950d37e9d96b33186a5d2d02fd41c42ee089b29431168669",
+    "target": "//virtio_queue:virtio_queue",
+    "url": "https://github.com/jiayaoqijia/virtio-queue-rattle"
+  },
   "wasmparser-rattle": {
     "module": "wasmparser_rattle",
     "revision": "c2a4f6d6a69c16eb211edbb7f0d6e34d2c016022",
