@@ -580,6 +580,13 @@
     "target": "//substrate_bn:substrate_bn",
     "url": "https://github.com/jiayaoqijia/substrate-bn-rattle"
   },
+  "tar-rattle": {
+    "module": "tar_rattle",
+    "revision": "2ca2cd033f768429d6df2afb65a2f6edbbfd4930",
+    "skill_sha256": "c02f09b29fc11d6f975882a8ccaa629e770c91cc07dda6d500b37a898b59936d",
+    "target": "//tar_stream:tar_stream",
+    "url": "https://github.com/jiayaoqijia/tar-rattle"
+  },
   "tiny-keccak-rattle": {
     "module": "tiny_keccak_rattle",
     "revision": "bfb519718dae3649ae2c16e3d5e1bc7d95560377",
