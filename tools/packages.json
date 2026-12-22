@@ -650,6 +650,13 @@
     "target": "//slab:slab",
     "url": "https://github.com/jiayaoqijia/slab-rattle"
   },
+  "slotmap-rattle": {
+    "module": "slotmap_rattle",
+    "revision": "e1085e50cd65e3149a66422381ad4ae5e3a78f26",
+    "skill_sha256": "5d853782dfa363765fcbf4d04fb6faefcc2b161ceec1388dc9c71a3d97a05c7a",
+    "target": "//slotmap:slotmap",
+    "url": "https://github.com/jiayaoqijia/slotmap-rattle"
+  },
   "sm3-rattle": {
     "module": "sm3_rattle",
     "revision": "83a47cca8bd37262c205f1cb9efb4ef30e135bc3",

@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **29 listed · 22 in progress · 42 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **30 listed · 21 in progress · 42 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -89,7 +89,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 50 | `slotmap` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: a map with stable keys that never match a removed value. |
+| 50 | [slotmap-rattle](https://github.com/jiayaoqijia/slotmap-rattle) | Listed | jiayaoqijia | SlotMap with the default key: removed keys never find a value again, and no key is given twice. Other maps are missing. |
 | 51 | `priority-queue` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: a priority queue whose priorities can change. |
 | 52 | `heapless` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec, next in its lane. Main use: collections of fixed capacity without a heap. |
 | 53 | `ringbuf` | Open | — | — |
