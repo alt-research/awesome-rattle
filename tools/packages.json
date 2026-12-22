@@ -237,6 +237,13 @@
     "target": "//ssz:ssz",
     "url": "https://github.com/jiayaoqijia/ethereum_ssz-rattle"
   },
+  "fast-float2-rattle": {
+    "module": "fast_float2_rattle",
+    "revision": "06adf4771e4d46c1a8153409bdbe1d95c77c5f4d",
+    "skill_sha256": "6fb7d34320c7c2e79f9bf684cdadf287b3ca00cd856d3b116b732d45ef610b02",
+    "target": "//fast_float2:fast_float2",
+    "url": "https://github.com/jiayaoqijia/fast-float2-rattle"
+  },
   "fdt-rattle": {
     "module": "fdt_rattle",
     "revision": "92b8603ff1d390f9ac0add8aae84e05c40912f19",

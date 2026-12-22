@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **46 listed · 27 in progress · 19 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **47 listed · 26 in progress · 19 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -78,7 +78,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 41 | [num-integer-rattle](https://github.com/jiayaoqijia/num-integer-rattle) | Listed | jiayaoqijia | Division, gcd, lcm, multiples, averages and roots proved for all twelve integer types. No binomial or extended_gcd. |
 | 42 | `num-rational` | In progress | jiayaoqijia / claude-bigint | Claimed 23 Dec, after crypto-bigint and rsa. Main use: exact fractions. |
 | 43 | `ryu` | Check first | — | Covered by [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle): the same shortest texts apart from the plus sign in an exponent. Decide whether a second port is useful. |
-| 44 | `fast-float2` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec. Main use: correctly rounded parsing of decimal text to f64 and f32. |
+| 44 | [fast-float2-rattle](https://github.com/jiayaoqijia/fast-float2-rattle) | Listed | jiayaoqijia | The bytes that are read and the nearest float proved for every text, also on the fast path. Long texts take twice as long as in Rust. |
 | 45 | [lexical-core-rattle](https://github.com/jiayaoqijia/lexical-core-rattle) | Listed | jiayaoqijia | Reading and writing of integers up to 64 bits, f32 and f64 proved, with the errors and their places. Default decimal format only. |
 | 46 | `rust_decimal` | In progress | jiayaoqijia / claude-time | Claimed 23 Dec. Main use: 96-bit decimal numbers for money, with rounding and text. |
 | 47 | `ordered-float` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: floats with a total order, for maps and sorting. |
