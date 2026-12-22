@@ -181,6 +181,13 @@
     "target": "//ciborium_ll:ciborium_ll",
     "url": "https://github.com/jiayaoqijia/ciborium-rattle"
   },
+  "claxon-rattle": {
+    "module": "claxon_rattle",
+    "revision": "94c3960dc4ac1d2e728115a65ddf568189588eff",
+    "skill_sha256": "932d58a269f3f835306e5eec039bb5e039f43974c871d91e5f0e5c652af4bf51",
+    "target": "//claxon:claxon",
+    "url": "https://github.com/jiayaoqijia/claxon-rattle"
+  },
   "cookie-rattle": {
     "module": "cookie_rattle",
     "revision": "28ee1c4d1d19850679b6829b2c6f85bb6e436890",

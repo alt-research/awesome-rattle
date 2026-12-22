@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-144-0969da" alt="Libraries: 144"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-114_of_144-1a7f37" alt="Core behavior proved in 114 of 144 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-145-0969da" alt="Libraries: 145"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-114_of_145-1a7f37" alt="Core behavior proved in 114 of 145 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -75,7 +75,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **114 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **25 libraries (17%)** — The proofs show that some core functions return the results their specifications define.
+  **26 libraries (18%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -210,6 +210,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [byteorder-rattle](https://github.com/jiayaoqijia/byteorder-rattle) | 🟢&nbsp;Core | Read and write integers in big-endian or little-endian byte order. |
 | [bzip2-rattle](https://github.com/jiayaoqijia/bzip2-rattle) | 🟠&nbsp;Partial | Streaming bzip2 decoder. Bit fields, move-to-front, run expansion and CRC steps proved. Inverse block sorting and stream I/O tested. No encoder or randomized blocks. |
 | [ciborium-rattle](https://github.com/jiayaoqijia/ciborium-rattle) | 🟢&nbsp;Core | CBOR header encoding and decoding for all eight major types, including raw floating-point bits. |
+| [claxon-rattle](https://github.com/jiayaoqijia/claxon-rattle) | 🟠&nbsp;Partial | FLAC decoding with tags. Checksums, Rice values, predictors and stereo are proved, the reading of the stream is tested. |
 | [csv-core-rattle](https://github.com/jiayaoqijia/csv-core-rattle) | 🟢&nbsp;Core | CSV records with a strict byte reader and an always-quoted writer. |
 | [ethereum_ssz-rattle](https://github.com/jiayaoqijia/ethereum_ssz-rattle) | 🟢&nbsp;Core | Reads and writes SSZ, the encoding of Ethereum’s consensus layer, with its Merkle roots and proofs. |
 | [fast-float2-rattle](https://github.com/jiayaoqijia/fast-float2-rattle) | 🟢&nbsp;Core | f64 and f32 from decimal text, always the nearest float. The grammar, the rounding and the fast path are proved. |
