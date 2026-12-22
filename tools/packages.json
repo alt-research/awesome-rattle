@@ -629,6 +629,13 @@
     "target": "//qpack:qpack",
     "url": "https://github.com/jiayaoqijia/qpack-rattle"
   },
+  "qrcode-rattle": {
+    "module": "qrcode_rattle",
+    "revision": "cdcd9f6d23bf47ca0430b5b598e90c60a1dc00a0",
+    "skill_sha256": "082b71a2acdfc323b468f963f3240ee6cf01f27257c3bbb2b161a1187ed23b6d",
+    "target": "//qrcode:qrcode",
+    "url": "https://github.com/jiayaoqijia/qrcode-rattle"
+  },
   "quick-xml-rattle": {
     "module": "quick_xml_rattle",
     "revision": "df0a220f3c3c2bc11e0ca26f8f8f6ace6707ef8a",
