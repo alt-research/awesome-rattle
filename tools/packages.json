@@ -34,6 +34,13 @@
     "target": "//arrayvec:arrayvec",
     "url": "https://github.com/jiayaoqijia/arrayvec-rattle"
   },
+  "base16ct-rattle": {
+    "module": "base16ct_rattle",
+    "revision": "563d94ee406f4f2937e525fda60849b87fe5aa5b",
+    "skill_sha256": "a55418cf217b3d5fe723b9fbb7bc1c0d9a2e21a52a76658dd8f5d175258976ed",
+    "target": "//base16ct:base16ct",
+    "url": "https://github.com/jiayaoqijia/base16ct-rattle"
+  },
   "base64-rattle": {
     "module": "base64_rattle",
     "revision": "8fe38d3e48001ee482b96c6ea157f1fe6d37cc20",
