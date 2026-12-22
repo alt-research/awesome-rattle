@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **59 listed · 24 in progress · 9 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **59 listed · 26 in progress · 7 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -95,7 +95,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 53 | `ringbuf` | Check first | — | Its main use is a lock-free queue between two threads. In Rattle that needs long proofs by hand over atomics. |
 | 54 | `bitvec` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: slices and vectors of bits. |
 | 55 | `radix_trie` | In progress | jiayaoqijia / claude-trees | A first version proves insertion, lookup, removal and prefix queries over a sorted map. The radix tree itself is being written. |
-| 56 | `fst` | Open | — | — |
+| 56 | `fst` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec, after x448. Main use: sets and maps of sorted keys as compact automata. |
 | 57 | `petgraph` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: graphs with searches, shortest paths and topological order. |
 | 58 | [hashbrown-rattle](https://github.com/jiayaoqijia/hashbrown-rattle) | Listed | jiayaoqijia | HashMap and HashSet proved to act as a mathematical map for every steady hasher. No iter_mut, retain, set algebra or SIMD. |
 | 59 | `im` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: persistent maps and vectors that share structure. |
@@ -124,7 +124,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 72 | [highway-rattle](https://github.com/jiayaoqijia/highway-rattle) | Listed | jiayaoqijia | All three hash sizes, streaming and Hasher proved for every key and message, on AVX2 vectors. No claim about timing. |
 | 73 | [ahash-rattle](https://github.com/jiayaoqijia/ahash-rattle) | Listed | jiayaoqijia | The fallback hasher proved for every seed and input. No AES hasher, random seeds, AHashMap or AHashSet. |
 | 74 | [qrcode-rattle](https://github.com/jiayaoqijia/qrcode-rattle) | Listed | jiayaoqijia | Reed-Solomon bytes and data bits proved. Version choice, placement, masks and drawing tested. No Micro QR. |
-| 75 | `raptorq` | Open | — | — |
+| 75 | `raptorq` | In progress | jiayaoqijia / claude-time | Claimed 23 Dec. Main use: fountain codes of RFC 6330, encoding and decoding with lost packets. |
 
 ## Blockchain
 
