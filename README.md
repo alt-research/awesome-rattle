@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-153-0969da" alt="Libraries: 153"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-119_of_153-1a7f37" alt="Core behavior proved in 119 of 153 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-154-0969da" alt="Libraries: 154"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-120_of_154-1a7f37" alt="Core behavior proved in 120 of 154 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **119 libraries (78%)** — The proofs show that each core function returns the result its specification defines.
+  **120 libraries (78%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **29 libraries (19%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -257,6 +257,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [reed-solomon-erasure-rattle](https://github.com/jiayaoqijia/reed-solomon-erasure-rattle) | 🟢&nbsp;Core | Reed-Solomon recovery from any k intact shards in a GF(256) stripe of up to 256 shards. <!-- site-details: Proved systematic encoding, acceptance of valid stripes and recovery after known erasures. Tested rejection of inconsistent parity and comparisons with Rust. No detection of silent corruption from k rows or 16-bit field. --> |
 | [rmp-rattle](https://github.com/jiayaoqijia/rmp-rattle) | 🟢&nbsp;Core | MessagePack headers with borrowed string and byte payloads. <!-- site-details: MessagePack length headers for maps, arrays, strings and binary data, with borrowed string and byte payloads. --> |
 | [ruint-rattle](https://github.com/jiayaoqijia/ruint-rattle) | 🟢&nbsp;Core | Unsigned integers of 256 bits, as Ethereum uses them. Not constant-time, so not for secret keys. |
+| [rust_decimal-rattle](https://github.com/jiayaoqijia/rust_decimal-rattle) | 🟢&nbsp;Core | 96-bit decimals for money: plus, minus, times, order, seven ways of rounding and text are proved. Division and parsing are tested. |
 | [semver-rattle](https://github.com/jiayaoqijia/semver-rattle) | 🟢&nbsp;Core | Semantic versions and Cargo-style version constraints. |
 | [serde_json-rattle](https://github.com/jiayaoqijia/serde_json-rattle) | 🟢&nbsp;Core | Owned JSON reader and writer with a proved value round trip. Raw validation also supported. <!-- site-details: Read and write owned JSON with a proved value round trip. Numbers retain their spelling and the last value wins for duplicate keys. Typed navigation is tested. No streaming or Serde integration. --> |
 | [sfv-rattle](https://github.com/jiayaoqijia/sfv-rattle) | 🟢&nbsp;Core | Reads and writes structured HTTP header values (RFC 9651), as in `Priority` and `Signature-Input`. |
