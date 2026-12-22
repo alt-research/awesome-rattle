@@ -55,6 +55,13 @@
     "target": "//base64:base64",
     "url": "https://github.com/jiayaoqijia/base64-rattle"
   },
+  "bcrypt-rattle": {
+    "module": "bcrypt_rattle",
+    "revision": "af2e8e65118d4b9e7c89cb84a46aa73b8fdb9237",
+    "skill_sha256": "cce9ba0d1644731fa467fb2a66b3f796e997123377d8256ffe4dd3f4f858b4c7",
+    "target": "//bcrypt:bcrypt",
+    "url": "https://github.com/jiayaoqijia/bcrypt-rattle"
+  },
   "bit-vec-rattle": {
     "module": "bit_vec_rattle",
     "revision": "9dddc912c58f7696be4bd6e4cf076cbaf9174313",

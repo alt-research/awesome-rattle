@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **27 listed · 21 in progress · 46 open · 6 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **28 listed · 20 in progress · 46 open · 6 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -60,7 +60,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 28 | `aes-gcm-siv` | Open | — | — |
 | 29 | `p384` | Open | — | — |
 | 30 | `subtle` | Open | — | Value semantics only. No timing claim. |
-| 31 | `bcrypt` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, next in its lane. Main use: bcrypt password hashes and their check. |
+| 31 | [bcrypt-rattle](https://github.com/jiayaoqijia/bcrypt-rattle) | Listed | jiayaoqijia | Hash, text format and password check proved. Random salts tested. Timing depends on the password. |
 | 32 | [sm3-rattle](https://github.com/jiayaoqijia/sm3-rattle) | Listed | jiayaoqijia | Digest and streaming proved against GB/T 32905-2016. HMAC and state serialization are missing. |
 | 33 | [sm4-rattle](https://github.com/jiayaoqijia/sm4-rattle) | Listed | jiayaoqijia | Key expansion, encryption and decryption proved against GB/T 32907-2016. The round trip is tested. No modes of operation. |
 | 34 | `hpke` | Open | — | — |
