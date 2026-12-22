@@ -8,7 +8,9 @@ PIN = re.compile(r"[0-9a-f]{40}")
 PACKAGE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
 MODULE = re.compile(r"[a-z][a-z0-9_]*")
 TARGET = re.compile(r"//[a-zA-Z0-9_]+:[a-zA-Z0-9_]+")
-ROW = re.compile(r"\| \[([^]]+)\]\((https://github\.com/[\w.-]+/([\w.-]+))\) \| \S+ ([^|]+) \| (.+) \|")
+ROW = re.compile(r"\| \[([^]]+)\]\((https://github\.com/[\w.-]+/([\w.-]+))\) \| ([🟢🟠🔴⚪])(?:&nbsp;| )([^|]+) \| (.+) \|")
+LEGEND = re.compile(r"- ([🟢🟠🔴⚪]) \*\*([\w-]+)\*\* — ([^\\]+)\\")
+DETAILS = re.compile(r" <!-- site-details: .*? -->$")
 LINK = re.compile(r"- \[([^]]+)\]\((https://[^)]+)\) — (.+)")
 
 
@@ -34,12 +36,16 @@ class Catalog:
             raise ValueError("Expected a package index object")
         self.libraries = {}
         self.items = []
+        labels = {}
         section = category = ""
         for line in (root.parent / "README.md").read_text(encoding="utf-8").splitlines():
             if line.startswith("## "):
                 section = line[3:]
             if line.startswith("### "):
                 category = line[4:]
+            if section == "Proof coverage" and (legend := LEGEND.fullmatch(line)):
+                icon, short, label = legend.groups()
+                labels[short] = (icon, label)
             if section == "Tools" and (match := LINK.fullmatch(line)):
                 name, url, description = match.groups()
                 self.items.append(dict(kind="tool", name=name, url=url, description=description))
@@ -48,7 +54,12 @@ class Catalog:
             match = ROW.fullmatch(line)
             if not match:
                 raise ValueError(f"Malformed library row {line}")
-            name, url, repo, proof, description = match.groups()
+            name, url, repo, icon, proof, description = match.groups()
+            if labels:
+                if proof not in labels or labels[proof][0] != icon:
+                    raise ValueError(f"Unknown proof label for {name}")
+                proof = labels[proof][1]
+            description = DETAILS.sub("", description)
             item = dict(kind="library", name=name, url=url, proof=proof, category=category,
                         description=description, installable=repo in pins)
             if repo in pins:
