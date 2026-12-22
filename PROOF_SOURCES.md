@@ -81,6 +81,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [roaring-rattle](https://github.com/jiayaoqijia/roaring-rattle/blob/dac28da7c56af56eb005a94c42f083703f67e7fc/SOUNDNESS.md)
 - [rs_merkle-rattle](https://github.com/jiayaoqijia/rs_merkle-rattle/blob/fd8a4f45d4f934d7a93a342a116878182d5bdbff/SOUNDNESS.md)
 - [ruint-rattle](https://github.com/jiayaoqijia/ruint-rattle/blob/main/SOUNDNESS.md)
+- [rust_decimal-rattle](https://github.com/jiayaoqijia/rust_decimal-rattle/blob/e4592eb9d8917c4d8ee6dfcb27d3d64a42ce516e/SOUNDNESS.md)
 - [rustls-webpki-rattle](https://github.com/jiayaoqijia/rustls-webpki-rattle/blob/main/SOUNDNESS.md)
 - [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle/blob/main/SOUNDNESS.md)
 - [serde_json-rattle](https://github.com/jiayaoqijia/serde_json-rattle/blob/69861dcd5e390f3bb5dcf24d21a10e44b9dc6077/SOUNDNESS.md)

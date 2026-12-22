@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **56 listed · 27 in progress · 9 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **57 listed · 26 in progress · 9 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -80,7 +80,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 43 | `ryu` | Check first | — | Covered by [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle): the same shortest texts apart from the plus sign in an exponent. Decide whether a second port is useful. |
 | 44 | [fast-float2-rattle](https://github.com/jiayaoqijia/fast-float2-rattle) | Listed | jiayaoqijia | The bytes that are read and the nearest float proved for every text, also on the fast path. Long texts take twice as long as in Rust. |
 | 45 | [lexical-core-rattle](https://github.com/jiayaoqijia/lexical-core-rattle) | Listed | jiayaoqijia | Reading and writing of integers up to 64 bits, f32 and f64 proved, with the errors and their places. Default decimal format only. |
-| 46 | `rust_decimal` | In progress | jiayaoqijia / claude-time | Claimed 23 Dec. Main use: 96-bit decimal numbers for money, with rounding and text. |
+| 46 | [rust_decimal-rattle](https://github.com/jiayaoqijia/rust_decimal-rattle) | Listed | jiayaoqijia | Sums, products, order, rounding, conversions and text proved for every value. Division and reading from text tested. |
 | 47 | [ordered-float-rattle](https://github.com/jiayaoqijia/ordered-float-rattle) | Listed | jiayaoqijia | Order, equality, hashing and arithmetic of OrderedFloat and NotNan proved for f64. No f32 or num-traits. |
 | 48 | `crypto-bigint` | In progress | jiayaoqijia / claude-bigint | Claimed 22 Dec. Main use: Fixed-size unsigned integers with modular and Montgomery arithmetic. |
 | 49 | `libm` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec, next in its lane. Main use: math functions without std; the exact ones proved, the others bit for bit as the crate. |

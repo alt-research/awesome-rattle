@@ -734,6 +734,13 @@
     "target": "//ruint:ruint",
     "url": "https://github.com/jiayaoqijia/ruint-rattle"
   },
+  "rust_decimal-rattle": {
+    "module": "rust_decimal_rattle",
+    "revision": "e4592eb9d8917c4d8ee6dfcb27d3d64a42ce516e",
+    "skill_sha256": "8a534474226a38eb6fbff403d00d24f86d162476b29f7412345e253a31ffa1dd",
+    "target": "//rust_decimal:rust_decimal",
+    "url": "https://github.com/jiayaoqijia/rust_decimal-rattle"
+  },
   "rustc-hash-rattle": {
     "module": "rustc_hash_rattle",
     "revision": "c048b9060eb6007376c8e7d7cab09b30a520abf4",
