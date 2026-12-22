@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **32 listed · 20 in progress · 41 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **32 listed · 23 in progress · 38 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -80,7 +80,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 43 | `ryu` | Check first | — | Covered by [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle): the same shortest texts apart from the plus sign in an exponent. Decide whether a second port is useful. |
 | 44 | `fast-float2` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec. Main use: correctly rounded parsing of decimal text to f64 and f32. |
 | 45 | `lexical-core` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec. Main use: reading and writing integers and floats as text. |
-| 46 | `rust_decimal` | Open | — | — |
+| 46 | `rust_decimal` | In progress | jiayaoqijia / claude-time | Claimed 23 Dec. Main use: 96-bit decimal numbers for money, with rounding and text. |
 | 47 | `ordered-float` | Open | — | — |
 | 48 | `crypto-bigint` | In progress | jiayaoqijia / claude-bigint | Claimed 22 Dec. Main use: Fixed-size unsigned integers with modular and Montgomery arithmetic. |
 | 49 | `libm` | Open | — | — |
@@ -93,7 +93,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 51 | `priority-queue` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: a priority queue whose priorities can change. |
 | 52 | `heapless` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec, next in its lane. Main use: collections of fixed capacity without a heap. |
 | 53 | `ringbuf` | Open | — | — |
-| 54 | `bitvec` | Open | — | Distinct from bit-vec. |
+| 54 | `bitvec` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: slices and vectors of bits. |
 | 55 | `radix_trie` | In progress | jiayaoqijia / claude-trees | A first version proves insertion, lookup, removal and prefix queries over a sorted map. The radix tree itself is being written. |
 | 56 | `fst` | Open | — | — |
 | 57 | `petgraph` | Open | — | — |
@@ -130,7 +130,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 76 | `bech32` | Open | — | — |
+| 76 | `bech32` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, next in its lane. Main use: Bech32 and Bech32m of BIP 173 and BIP 350, with their checksums. |
 | 77 | [borsh-rattle](https://github.com/jiayaoqijia/borsh-rattle) | Listed | jiayaoqijia | Round trip and a single encoding for each value proved. No derive macros, floats, maps or sets. |
 | 78 | [rs_merkle-rattle](https://github.com/jiayaoqijia/rs_merkle-rattle) | Listed | jiayaoqijia | Trees, roots, proofs, multiproofs and rollbacks proved against the definition. That an accepted proof implies membership is not proved. |
 | 79 | `bip39` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec. Main use: BIP 39 phrases from entropy and back, with checksums, and their seeds. |
