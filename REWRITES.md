@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **25 listed · 23 in progress · 47 open · 5 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **25 listed · 23 in progress · 46 open · 6 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -18,7 +18,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 1 | [cookie](https://github.com/jiayaoqijia/cookie-rattle) | Listed | jiayaoqijia | Single strict cookie pair. |
 | 2 | [mime](https://github.com/jiayaoqijia/mime-rattle) | Listed | jiayaoqijia | Parameter-free media type. |
 | 3 | [hickory-proto](https://github.com/jiayaoqijia/hickory-proto-rattle) | Listed | jiayaoqijia | DNS header only. |
-| 4 | `quinn-proto` | In progress | jiayaoqijia / claude-finish | Checked client and server event handling, handshake acceptance and connection ID tracking. Tested 17 protected exchanges. Final review under way. |
+| 4 | `quinn-proto` | Check first | — | Paused. A private partial port proves many parts of one connection, but not yet the main use. A complete tested engine exists in [quic-rattle](https://github.com/jiayaoqijia/quic-rattle). |
 | 5 | `h2` | Check first | — | Compare the Rust crate’s API with the existing [HTTP/2 client and server](https://github.com/by77er/rattle-h2) before claiming. |
 | 6 | [tungstenite-rattle](https://github.com/jiayaoqijia/tungstenite-rattle) | Listed | jiayaoqijia | WebSocket client and server. Frame and message transitions proved. HTTP upgrades and partial I/O tested, without TLS or extensions. |
 | 7 | [quick-xml-rattle](https://github.com/jiayaoqijia/quick-xml-rattle) | Listed | jiayaoqijia | UTF-8 XML pull reader and bounded writer. Namespace and event transitions proved. Chunk partitions tested. No full document validation. |
@@ -144,7 +144,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 85 | `linked_list_allocator` | Open | — | — |
+| 85 | `linked_list_allocator` | In progress | jiayaoqijia / claude-finish | Claimed 23 Dec, next in its lane. Main use: a heap allocator with a list of holes, for programs without an operating system. |
 | 86 | `virtio-queue` | Open | — | — |
 | 87 | `write-ahead log` | Check first | — | Choose a maintained write-ahead log crate. |
 | 88 | `redb` | Open | — | — |
