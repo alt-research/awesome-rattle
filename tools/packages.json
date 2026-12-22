@@ -545,6 +545,13 @@
     "target": "//openssl:openssl",
     "url": "https://github.com/jiayaoqijia/openssl-rattle"
   },
+  "ordered-float-rattle": {
+    "module": "ordered_float_rattle",
+    "revision": "ba65af6969297c08ad68f7c241f11ce5d1004523",
+    "skill_sha256": "9cb3f0d01fc96462200597b515e6115036d94d8eb4e59cc3218addbb4849c9ea",
+    "target": "//ordered_float:ordered_float",
+    "url": "https://github.com/jiayaoqijia/ordered-float-rattle"
+  },
   "p256-rattle": {
     "module": "p256_rattle",
     "revision": "4e7228af839fcf79f6dfa78d1a72acbc0143d337",
