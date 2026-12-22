@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-138-0969da" alt="Libraries: 138"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-109_of_138-1a7f37" alt="Core behavior proved in 109 of 138 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-139-0969da" alt="Libraries: 139"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-110_of_139-1a7f37" alt="Core behavior proved in 110 of 139 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **109 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
+  **110 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **24 libraries (17%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -175,6 +175,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | Library | Proof | Details |
 | --- | --- | --- |
 | [aho-corasick-rattle](https://github.com/jiayaoqijia/aho-corasick-rattle) | 🟢&nbsp;Core | Search for multiple patterns in a single pass. |
+| [bstr-rattle](https://github.com/jiayaoqijia/bstr-rattle) | 🟢&nbsp;Core | Byte strings that may not be UTF-8: decoding, search, splitting, lines, trimming and replacing. Functions, without BString. |
 | [cookie-rattle](https://github.com/jiayaoqijia/cookie-rattle) | 🟢&nbsp;Core | Parse and write a single strict HTTP cookie pair, preserving quotes and embedded equals signs. |
 | [encoding_rs-rattle](https://github.com/jiayaoqijia/encoding_rs-rattle) | 🟠&nbsp;Partial | 33 of the 40 web encodings, UTF-8, UTF-16 and the single-byte ones, with labels, byte order marks and errors. No East Asian ones. |
 | [heck-rattle](https://github.com/jiayaoqijia/heck-rattle) | 🟢&nbsp;Core | Unicode-aware conversion between naming styles such as snake_case and CamelCase. |
