@@ -14,6 +14,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md)
 - [bzip2-rattle](https://github.com/jiayaoqijia/bzip2-rattle/blob/496ab7721e7ead267ce60b82c3a179e507c372e8/SOUNDNESS.md)
 - [c-kzg-rattle](https://github.com/jiayaoqijia/c-kzg-rattle/blob/main/SOUNDNESS.md)
+- [chacha20poly1305-rattle](https://github.com/jiayaoqijia/chacha20poly1305-rattle/blob/8ac7e7dd9504db7da3fac5a20b95cfbfd4f9a975/SOUNDNESS.md)
 - [ciborium-rattle](https://github.com/jiayaoqijia/ciborium-rattle/blob/main/SOUNDNESS.md)
 - [cookie-rattle](https://github.com/jiayaoqijia/cookie-rattle/blob/main/SOUNDNESS.md)
 - [crc-rattle](https://github.com/jiayaoqijia/crc-rattle/blob/main/SOUNDNESS.md)

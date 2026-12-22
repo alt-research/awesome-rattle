@@ -125,6 +125,13 @@
     "target": "//chacha20:chacha20",
     "url": "https://github.com/jiayaoqijia/chacha20-rattle"
   },
+  "chacha20poly1305-rattle": {
+    "module": "chacha20poly1305_rattle",
+    "revision": "8ac7e7dd9504db7da3fac5a20b95cfbfd4f9a975",
+    "skill_sha256": "6ffe594c32dd0fa97559788e42f8231aaab73d756670982e166dbbf00904fde2",
+    "target": "//chacha20poly1305:chacha20poly1305",
+    "url": "https://github.com/jiayaoqijia/chacha20poly1305-rattle"
+  },
   "ciborium-rattle": {
     "module": "ciborium_ll_rattle",
     "revision": "80fbe8e4799814ac7272e10a3a7666a6b892f202",
