@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **23 listed · 21 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **23 listed · 24 in progress · 49 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -90,7 +90,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 50 | `slotmap` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: a map with stable keys that never match a removed value. |
-| 51 | `priority-queue` | Open | — | — |
+| 51 | `priority-queue` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: a priority queue whose priorities can change. |
 | 52 | `heapless` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec, next in its lane. Main use: collections of fixed capacity without a heap. |
 | 53 | `ringbuf` | Open | — | — |
 | 54 | `bitvec` | Open | — | Distinct from bit-vec. |
@@ -108,7 +108,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 63 | [unicode-width-rattle](https://github.com/jiayaoqijia/unicode-width-rattle) | Listed | jiayaoqijia | Widths of all characters and texts proved against the crate rules, on its Unicode 18 data. The function char_iter_width is missing. |
-| 64 | `bstr` | Open | — | — |
+| 64 | `bstr` | In progress | jiayaoqijia / claude-text | Claimed 23 Dec, next in its lane. Main use: byte strings that are mostly UTF-8, with search and splitting. |
 | 65 | `encoding_rs` | In progress | jiayaoqijia / claude-unicode | Claimed 23 Dec, next in its lane. Main use: the WHATWG encodings, first UTF-8, UTF-16 and the single-byte ones. |
 | 66 | [similar-rattle](https://github.com/jiayaoqijia/similar-rattle) | Listed | jiayaoqijia | That every diff rebuilds both sides is proved. Text cutting, ratios and unified output tested. One algorithm, RawMyers. |
 | 67 | `globset` | In progress | jiayaoqijia / claude-text | Claimed 23 Dec, next in its lane. Main use: glob patterns and sets of them, matched against paths. |
@@ -156,7 +156,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 91 | `data-encoding` | Open | — | — |
-| 92 | `base32` | Open | — | — |
+| 92 | `base32` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, next in its lane. Main use: Base32 of RFC 4648 and Crockford, both ways. |
 | 93 | `base62` | Open | — | — |
 | 94 | [base16ct-rattle](https://github.com/jiayaoqijia/base16ct-rattle) | Listed | jiayaoqijia | All functions proved, with the exact error for every refused text. Timing is not proved. |
 | 95 | `bitstream-io` | Open | — | — |
