@@ -23,6 +23,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [hdrhistogram-rattle](https://github.com/jiayaoqijia/hdrhistogram-rattle/blob/main/SOUNDNESS.md)
 - [hickory-proto-rattle](https://github.com/jiayaoqijia/hickory-proto-rattle/blob/main/SOUNDNESS.md)
 - [hkdf-rattle](https://github.com/jiayaoqijia/hkdf-rattle/blob/main/SOUNDNESS.md)
+- [hound-rattle](https://github.com/jiayaoqijia/hound-rattle/blob/ed9b2e7933c3d439b721105ce8566161d4e70a8f/SOUNDNESS.md)
 - [hpack-rattle](https://github.com/jiayaoqijia/hpack-rattle/blob/main/SOUNDNESS.md)
 - [ipnet-rattle](https://github.com/jiayaoqijia/ipnet-rattle/blob/main/SOUNDNESS.md)
 - [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md)

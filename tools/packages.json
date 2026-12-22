@@ -258,6 +258,13 @@
     "target": "//hkdf:hkdf",
     "url": "https://github.com/jiayaoqijia/hkdf-rattle"
   },
+  "hound-rattle": {
+    "module": "hound_rattle",
+    "revision": "ed9b2e7933c3d439b721105ce8566161d4e70a8f",
+    "skill_sha256": "c3f0ddb1a663686b8785ab3ba3b75a151def97f65e8084015fedfa17194299a2",
+    "target": "//wave_pcm:wave_pcm",
+    "url": "https://github.com/jiayaoqijia/hound-rattle"
+  },
   "hpack-rattle": {
     "module": "hpack_rattle",
     "revision": "aa92eebd8c8d8959e9cce6997e58ae12db7597c9",
