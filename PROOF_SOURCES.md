@@ -4,6 +4,7 @@ These upstream references document the scope of the proofs reported by each proj
 
 ## Upstream proof notes
 
+- [aes-gcm-rattle](https://github.com/jiayaoqijia/aes-gcm-rattle/blob/36101e681b62c9dbc4531ad763824a7d12bc2d04/SOUNDNESS.md)
 - [alloy-rlp-rattle](https://github.com/jiayaoqijia/alloy-rlp-rattle/blob/main/SOUNDNESS.md)
 - [argon2-rattle](https://github.com/jiayaoqijia/argon2-rattle/blob/main/SOUNDNESS.md)
 - [base16ct-rattle](https://github.com/jiayaoqijia/base16ct-rattle/blob/563d94ee406f4f2937e525fda60849b87fe5aa5b/SOUNDNESS.md)

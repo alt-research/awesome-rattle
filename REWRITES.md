@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **26 listed · 22 in progress · 46 open · 6 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **27 listed · 21 in progress · 46 open · 6 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -55,7 +55,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 25 | [chacha20poly1305-rattle](https://github.com/jiayaoqijia/chacha20poly1305-rattle) | Listed | jiayaoqijia | Sealing, opening and refusal of altered messages proved against RFC 8439, also with the 24-byte nonce. No claim about timing. |
-| 26 | `aes-gcm` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec. Main use: AES-GCM sealing and opening, with rejection of altered messages. |
+| 26 | [aes-gcm-rattle](https://github.com/jiayaoqijia/aes-gcm-rattle) | Listed | jiayaoqijia | Sealing, opening and refusal of altered messages proved against SP 800-38D and FIPS 197. 96-bit nonces. No claim about timing. |
 | 27 | `rand_chacha` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec, next in its lane. Main use: the ChaCha8, ChaCha12 and ChaCha20 generators. |
 | 28 | `aes-gcm-siv` | Open | — | — |
 | 29 | `p384` | Open | — | — |
