@@ -21,6 +21,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [gif-rattle](https://github.com/jiayaoqijia/gif-rattle/blob/78605e321908322970c41c162f9b32ffeb7d2787/SOUNDNESS.md)
 - [gimli-rattle](https://github.com/jiayaoqijia/gimli-rattle/blob/aba1e4277f87eaacec87cd204f24d05ea2bffea4/SOUNDNESS.md)
 - [goblin-rattle](https://github.com/jiayaoqijia/goblin-rattle/blob/c9e58ba3a0f1ac6055ab577e518cd90c66a6a18c/SOUNDNESS.md)
+- [half-rattle](https://github.com/jiayaoqijia/half-rattle/blob/d14de9d63e2d533b539ca8dd800f5beab03d6db7/SOUNDNESS.md)
 - [hdrhistogram-rattle](https://github.com/jiayaoqijia/hdrhistogram-rattle/blob/main/SOUNDNESS.md)
 - [hickory-proto-rattle](https://github.com/jiayaoqijia/hickory-proto-rattle/blob/main/SOUNDNESS.md)
 - [hkdf-rattle](https://github.com/jiayaoqijia/hkdf-rattle/blob/main/SOUNDNESS.md)

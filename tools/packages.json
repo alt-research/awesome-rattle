@@ -230,6 +230,13 @@
     "target": "//goblin:goblin",
     "url": "https://github.com/jiayaoqijia/goblin-rattle"
   },
+  "half-rattle": {
+    "module": "half_rattle",
+    "revision": "d14de9d63e2d533b539ca8dd800f5beab03d6db7",
+    "skill_sha256": "374540812e92e4caa2aaa84759ff68bdcc2f37e54df7257783a6f221580f2d9c",
+    "target": "//half:half",
+    "url": "https://github.com/jiayaoqijia/half-rattle"
+  },
   "hdrhistogram-rattle": {
     "module": "hdrhistogram_rattle",
     "revision": "8b6e6b2edd92e7a854ddd9b3a88f1b0682877335",

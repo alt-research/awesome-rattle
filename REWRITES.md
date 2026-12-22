@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **17 listed · 27 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **18 listed · 26 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -74,7 +74,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 39 | `time` | In progress | jiayaoqijia / claude-time | Claimed 22 Dec. Main use: Crate time selected. Dates, times, offsets, durations and common formats. |
-| 40 | `half` | In progress | jiayaoqijia / claude-floats | Claimed 22 Dec. Main use: Conversion between f16, bf16, f32 and f64, with correct rounding. |
+| 40 | [half-rattle](https://github.com/jiayaoqijia/half-rattle) | Listed | jiayaoqijia | Correct rounding of all eight conversions and the comparisons proved. Arithmetic tested. Text formatting and slice conversions are missing. |
 | 41 | `num-integer` | Open | — | — |
 | 42 | `num-rational` | Open | — | — |
 | 43 | `ryu` | Open | — | Compare the scope with zmij. |
