@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-155-0969da" alt="Libraries: 155"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-121_of_155-1a7f37" alt="Core behavior proved in 121 of 155 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-156-0969da" alt="Libraries: 156"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-121_of_156-1a7f37" alt="Core behavior proved in 121 of 156 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -75,7 +75,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **121 libraries (78%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **29 libraries (19%)** — The proofs show that some core functions return the results their specifications define.
+  **30 libraries (19%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -231,6 +231,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [hound-rattle](https://github.com/jiayaoqijia/hound-rattle) | 🟠&nbsp;Partial | WAVE sample reader and writer. Integer PCM conversions, RIFF sizes and frame offsets proved. Rust I/O and float handling tested. No RF64 or compression. |
 | [hpack-rattle](https://github.com/jiayaoqijia/hpack-rattle) | 🟢&nbsp;Core | Header compression of HTTP/2 (RFC 7541), with the Huffman code in both directions. |
 | [httpdate-rattle](https://github.com/jiayaoqijia/httpdate-rattle) | 🟢&nbsp;Core | Parse and format timestamps used in HTTP headers. |
+| [image-webp-rattle](https://github.com/jiayaoqijia/image-webp-rattle) | 🟠&nbsp;Partial | WebP decoding, lossy, lossless and with alpha, and lossless encoding. The arithmetic is proved, the stream code tested. No animation. |
 | [ipnet-rattle](https://github.com/jiayaoqijia/ipnet-rattle) | 🟢&nbsp;Core | IPv4 and IPv6 prefix, host, and subnet operations. <!-- site-details: IPv4 and IPv6 networks such as 10.0.0.0/8: which addresses they have, their hosts and subnets, and merging lists of them. --> |
 | [itoa-rattle](https://github.com/jiayaoqijia/itoa-rattle) | 🟢&nbsp;Core | Format integers as decimal text. |
 | [leb128-rattle](https://github.com/jiayaoqijia/leb128-rattle) | 🟢&nbsp;Core | Encode and decode variable-length integers in LEB128. |
