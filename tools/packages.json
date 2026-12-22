@@ -839,6 +839,13 @@
     "target": "//zeroize:zeroize",
     "url": "https://github.com/jiayaoqijia/zeroize-rattle"
   },
+  "zip-rattle": {
+    "module": "zip_rattle",
+    "revision": "5e04766ce27d473e6503223f52e368d13d121ecc",
+    "skill_sha256": "4ed37827bd6775c3cf887831a13d3f36463a9ab98463f23190a8797a60ee142d",
+    "target": "//zip:zip",
+    "url": "https://github.com/jiayaoqijia/zip-rattle"
+  },
   "zmij-rattle": {
     "module": "zmij_rattle",
     "revision": "f1c0efa22198815cefb460c35a7b3c894987ce55",
