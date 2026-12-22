@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **51 listed · 27 in progress · 14 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **52 listed · 26 in progress · 14 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -59,7 +59,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 27 | [rand_chacha-rattle](https://github.com/jiayaoqijia/rand_chacha-rattle) | Listed | jiayaoqijia | Every word, seek, stream and fill proved for all seeds, with the traits of rand_core. Seeds are not erased. |
 | 28 | [aes-gcm-siv-rattle](https://github.com/jiayaoqijia/aes-gcm-siv-rattle) | Listed | jiayaoqijia | Sealing, opening and refusing proved against RFC 8452 for all keys and messages. No aead traits, no AES instructions. |
 | 29 | `p384` | Open | — | — |
-| 30 | `subtle` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, next in its lane. Main use: choices and comparisons by masks. Values are proved, and there is no claim about timing. |
+| 30 | [subtle-rattle](https://github.com/jiayaoqijia/subtle-rattle) | Listed | jiayaoqijia | Equality, order, selection and CtOption proved for all values, written with masks. No claim about compiled timing. |
 | 31 | [bcrypt-rattle](https://github.com/jiayaoqijia/bcrypt-rattle) | Listed | jiayaoqijia | Hash, text format and password check proved. Random salts tested. Timing depends on the password. |
 | 32 | [sm3-rattle](https://github.com/jiayaoqijia/sm3-rattle) | Listed | jiayaoqijia | Digest and streaming proved against GB/T 32905-2016. HMAC and state serialization are missing. |
 | 33 | [sm4-rattle](https://github.com/jiayaoqijia/sm4-rattle) | Listed | jiayaoqijia | Key expansion, encryption and decryption proved against GB/T 32907-2016. The round trip is tested. No modes of operation. |
