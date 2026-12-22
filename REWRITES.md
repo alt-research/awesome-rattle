@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **16 listed · 28 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **17 listed · 27 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -44,7 +44,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 19 | [hound-rattle](https://github.com/jiayaoqijia/hound-rattle) | Listed | jiayaoqijia | PCM and float WAVE streams. Integer conversion, RIFF sizes and frame offsets proved. Stream I/O tested in both directions. No compression or RF64. |
-| 20 | `gif` | In progress | jiayaoqijia / claude-finish | Indexed GIF frame reader and writer. Tested 512 frames in both directions. Final review under way. |
+| 20 | [gif-rattle](https://github.com/jiayaoqijia/gif-rattle) | Listed | jiayaoqijia | Indexed GIF frames in both directions. Interlace order, rectangles, color tables and control fields proved. Stream handling tested. No RGBA output or compositing. |
 | 21 | `png` | In progress | jiayaoqijia / claude-media | Claimed 23 Dec. Main use: PNG decoding of all color types and depths, with Adam7, and encoding. Existing ports cover 8-bit decoding and an RGB codec. |
 | 22 | `claxon` | Open | — | — |
 | 23 | `zune-jpeg` | Open | — | — |
