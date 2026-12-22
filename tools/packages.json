@@ -573,6 +573,13 @@
     "target": "//slab:slab",
     "url": "https://github.com/jiayaoqijia/slab-rattle"
   },
+  "sm3-rattle": {
+    "module": "sm3_rattle",
+    "revision": "83a47cca8bd37262c205f1cb9efb4ef30e135bc3",
+    "skill_sha256": "a8cafb1aa1d7bd7d0aee717a26aa40df868daa5c62024f9a493c0fa9feddb1ca",
+    "target": "//sm3:sm3",
+    "url": "https://github.com/jiayaoqijia/sm3-rattle"
+  },
   "smallvec-rattle": {
     "module": "smallvec_rattle",
     "revision": "e98caa3e374ebb8bd132dcb5a2162407c1f32510",
