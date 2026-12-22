@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **16 listed · 16 in progress · 64 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **16 listed · 28 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -48,7 +48,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 21 | `png` | In progress | jiayaoqijia / claude-media | Claimed 23 Dec. Main use: PNG decoding of all color types and depths, with Adam7, and encoding. Existing ports cover 8-bit decoding and an RGB codec. |
 | 22 | `claxon` | Open | — | — |
 | 23 | `zune-jpeg` | Open | — | — |
-| 24 | `image-webp` | Open | — | — |
+| 24 | `image-webp` | In progress | jiayaoqijia / claude-media | Claimed 23 Dec, next in its lane. Main use: WebP decoding, lossless first. |
 
 ## Cryptography
 
@@ -56,16 +56,16 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | ---: | --- | --- | --- | --- |
 | 25 | `chacha20poly1305` | In progress | jiayaoqijia / claude-aead | Claimed 22 Dec. Main use: ChaCha20-Poly1305 and XChaCha20-Poly1305 sealing and opening, with rejection of altered messages. |
 | 26 | `aes-gcm` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec. Main use: AES-GCM sealing and opening, with rejection of altered messages. |
-| 27 | `rand_chacha` | Open | — | — |
+| 27 | `rand_chacha` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec, next in its lane. Main use: the ChaCha8, ChaCha12 and ChaCha20 generators. |
 | 28 | `aes-gcm-siv` | Open | — | — |
 | 29 | `p384` | Open | — | — |
 | 30 | `subtle` | Open | — | Value semantics only. No timing claim. |
-| 31 | `bcrypt` | Open | — | — |
+| 31 | `bcrypt` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, next in its lane. Main use: bcrypt password hashes and their check. |
 | 32 | [sm3-rattle](https://github.com/jiayaoqijia/sm3-rattle) | Listed | jiayaoqijia | Digest and streaming proved against GB/T 32905-2016. HMAC and state serialization are missing. |
 | 33 | `sm4` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec. Main use: SM4 block encryption and decryption. |
 | 34 | `hpke` | Open | — | — |
 | 35 | `vsss-rs` | Open | — | — |
-| 36 | `rsa` | Open | — | — |
+| 36 | `rsa` | In progress | jiayaoqijia / claude-bigint | Claimed 23 Dec, next in its lane. Main use: RSA signatures of RFC 8017 on given keys. |
 | 37 | `x448` | Open | — | — |
 | 38 | `frost` | Open | — | Select the upstream crate and scope. |
 
@@ -78,7 +78,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 41 | `num-integer` | Open | — | — |
 | 42 | `num-rational` | Open | — | — |
 | 43 | `ryu` | Open | — | Compare the scope with zmij. |
-| 44 | `fast-float2` | Open | — | — |
+| 44 | `fast-float2` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec. Main use: correctly rounded parsing of decimal text to f64 and f32. |
 | 45 | `lexical-core` | Open | — | — |
 | 46 | `rust_decimal` | Open | — | — |
 | 47 | `ordered-float` | Open | — | — |
@@ -89,9 +89,9 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 50 | `slotmap` | Open | — | — |
+| 50 | `slotmap` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: a map with stable keys that never match a removed value. |
 | 51 | `priority-queue` | Open | — | — |
-| 52 | `heapless` | Open | — | — |
+| 52 | `heapless` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec, next in its lane. Main use: collections of fixed capacity without a heap. |
 | 53 | `ringbuf` | Open | — | — |
 | 54 | `bitvec` | Open | — | Distinct from bit-vec. |
 | 55 | `radix_trie` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: trie map with insertion, lookup, removal and prefix queries. |
@@ -109,9 +109,9 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | ---: | --- | --- | --- | --- |
 | 63 | `unicode-width` | In progress | jiayaoqijia / claude-unicode | Claimed 23 Dec. Main use: display width of characters and strings. |
 | 64 | `bstr` | Open | — | — |
-| 65 | `encoding_rs` | Open | — | — |
+| 65 | `encoding_rs` | In progress | jiayaoqijia / claude-unicode | Claimed 23 Dec, next in its lane. Main use: the WHATWG encodings, first UTF-8, UTF-16 and the single-byte ones. |
 | 66 | `similar` | In progress | jiayaoqijia / claude-diff | Claimed 22 Dec. Main use: Line, word and character diffs with ratios and unified output. |
-| 67 | `globset` | Open | — | — |
+| 67 | `globset` | In progress | jiayaoqijia / claude-text | Claimed 23 Dec, next in its lane. Main use: glob patterns and sets of them, matched against paths. |
 | 68 | `textwrap` | Open | — | — |
 | 69 | `regex-automata` | Open | — | Start with matching. |
 | 70 | `pulldown-cmark` | Open | — | — |
@@ -132,7 +132,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | ---: | --- | --- | --- | --- |
 | 76 | `bech32` | Open | — | — |
 | 77 | `borsh` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec. Main use: Borsh encoding and decoding of primitive and composite types. |
-| 78 | `rs_merkle` | Open | — | — |
+| 78 | `rs_merkle` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec, next in its lane. Main use: Merkle trees with proofs and multiproofs. |
 | 79 | `bip39` | Open | — | — |
 | 80 | `bip32` | Open | — | — |
 | 81 | `alloy-sol-types` | Open | — | — |
@@ -162,6 +162,6 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 95 | `bitstream-io` | Open | — | — |
 | 96 | `smallstr` | Open | — | — |
 | 97 | `itertools` | Open | — | — |
-| 98 | `rand_pcg` | Open | — | — |
-| 99 | `pathdiff` | Open | — | — |
+| 98 | `rand_pcg` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, next in its lane. Main use: the PCG generators with seeding, output and jumps. |
+| 99 | `pathdiff` | In progress | jiayaoqijia / claude-time | Claimed 23 Dec, next in its lane. Main use: the relative path from one path to another. |
 | 100 | [unicode_categories-rattle](https://github.com/jiayaoqijia/unicode_categories-rattle) | Listed | jiayaoqijia | All 35 questions of the crate proved for every character, on its Unicode 9 data. |
