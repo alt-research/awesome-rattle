@@ -27,6 +27,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md)
 - [lz4_flex-rattle](https://github.com/jiayaoqijia/lz4_flex-rattle/blob/main/SOUNDNESS.md)
 - [mime-rattle](https://github.com/jiayaoqijia/mime-rattle/blob/main/SOUNDNESS.md)
+- [miniz_oxide-rattle](https://github.com/jiayaoqijia/miniz_oxide-rattle/blob/868144478e1e6e6c66d43946e396bb12c7f7e350/SOUNDNESS.md)
 - [modexp-rattle](https://github.com/jiayaoqijia/modexp-rattle/blob/main/SOUNDNESS.md)
 - [murmur3-rattle](https://github.com/jiayaoqijia/murmur3-rattle/blob/main/SOUNDNESS.md)
 - [object-rattle](https://github.com/jiayaoqijia/object-rattle/blob/4fbb26ad3f2336abfe82b36d6ece7e59375cbd81/SOUNDNESS.md)
