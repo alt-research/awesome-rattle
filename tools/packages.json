@@ -881,6 +881,13 @@
     "target": "//tar_stream:tar_stream",
     "url": "https://github.com/jiayaoqijia/tar-rattle"
   },
+  "time-rattle": {
+    "module": "time_rattle",
+    "revision": "9f341482096cafef100435ef60da8f649acbf0e3",
+    "skill_sha256": "82378306d56adc2d71a536a4db214353ca449b5b30fb8ad73c9fe5bd6faba93f",
+    "target": "//time:time",
+    "url": "https://github.com/jiayaoqijia/time-rattle"
+  },
   "tiny-keccak-rattle": {
     "module": "tiny_keccak_rattle",
     "revision": "bfb519718dae3649ae2c16e3d5e1bc7d95560377",
