@@ -14,3 +14,11 @@ The common question in this catalog is whether an existing library proves the pr
 The README is the editorial source. The package index is a reviewed overlay. A library can appear in the catalog without installation metadata. A public URL and a commit pin alone do not attest to authorship, safety, license compatibility or the correctness of a proof. Inspect the selected code, build it with the intended compiler and review the exact contracts and assumptions.
 
 The initial implementation supports a single public target per package and one revision per module. It has no accounts, upload endpoint, background service or registry credentials. The stdio server can operate offline. Project builds still need Bazel's dependencies or a populated cache.
+
+## What carries over from Cargo
+
+- [New packages](https://doc.rust-lang.org/cargo/commands/cargo-new.html) start with a binary or library. The Rattle starter includes a total function, a postcondition and its proof setup. Only the starter opts into automatic target wiring. Existing Bazel projects can have many targets with different dependencies.
+- [Manifest discovery](https://doc.rust-lang.org/cargo/commands/cargo-locate-project.html) works inside source directories. Here a nested repository or Bazel project bounds the search. Explicit project paths never walk upward.
+- [Conservative updates](https://doc.rust-lang.org/cargo/commands/cargo-update.html) preserve unrelated pins. Previewing and committing use the same validation and rendering path. The manager selects reviewed Git revisions from the catalog. Bazel still resolves the transitive graph.
+- [Versioned metadata](https://doc.rust-lang.org/cargo/commands/cargo-metadata.html) serves editors and automation. The CLI uses the project lock and reports missing proof labels on historical pins. MCP has no project filesystem access and describes the current catalog only.
+- [Locked builds](https://doc.rust-lang.org/cargo/commands/cargo-build.html) matter at two levels. The CLI checks the Rattle lock on every invocation of build or run. The additional locked flag makes Bazel check its own resolution data. Neither file captures the entire compiler environment or certifies a proof.

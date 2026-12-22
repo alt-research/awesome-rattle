@@ -114,3 +114,17 @@ def bazel(packages):
                       "git_override(", f'    module_name = "{module}",',
                       f'    remote = "{item["url"]}.git",', f'    commit = "{item["revision"]}",', ")"])
     return "\n".join(lines) + "\n"
+
+
+def metadata(catalog, packages):
+    """Use actual pins for all links. Catalog labels only describe matching records."""
+    bazel(packages)
+    rows = []
+    for name, pin in sorted(packages.items()):
+        item = catalog.get(name, install=True)
+        current = catalog.plan([name])[name] == pin
+        tree = f"{pin['url']}/blob/{pin['revision']}"
+        rows.append(dict(name=name, **pin, label=f"@{pin['module']}{pin['target']}",
+                         evidence=f"{tree}/SOUNDNESS.md", skill=f"{tree}/skills/{name}/SKILL.md",
+                         matches_catalog=current, proof=item["proof"] if current else None))
+    return dict(format_version=1, packages=rows)
