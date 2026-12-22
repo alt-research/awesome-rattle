@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-124-0969da" alt="Libraries: 124"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-99_of_124-1a7f37" alt="Core behavior proved in 99 of 124 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-125-0969da" alt="Libraries: 125"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-100_of_125-1a7f37" alt="Core behavior proved in 100 of 125 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **99 libraries (80%)** — The proofs show that each core function returns the result its specification defines.
+  **100 libraries (80%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **20 libraries (16%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -100,6 +100,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | --- | --- | --- |
 | [aes-gcm-rattle](https://github.com/jiayaoqijia/aes-gcm-rattle) | 🟢&nbsp;Core | AES-128-GCM and AES-256-GCM. Sealing, opening and the refusal of altered messages proved. Without AES instructions, and no claim about timing. |
 | [argon2-rattle](https://github.com/jiayaoqijia/argon2-rattle) | 🟢&nbsp;Core | Single-threaded Argon2id v19 with configurable lanes, passes, memory and tag length. |
+| [bcrypt-rattle](https://github.com/jiayaoqijia/bcrypt-rattle) | 🟢&nbsp;Core | The bcrypt password hash, its text format and the check of a password proved. Random salts tested. Its timing depends on the password. |
 | [blake2-rattle](https://github.com/jiayaoqijia/blake2-rattle) | 🟢&nbsp;Core | BLAKE2b digests and keyed hashing. Timing is unverified. Keys stay in memory. <!-- site-details: BLAKE2b digests and keyed hashing, as RFC 7693 defines them. BLAKE2s is missing. Nothing is proved about timing, and keys stay in memory. --> |
 | [blake3-rattle](https://github.com/jiayaoqijia/blake3-rattle) | 🟢&nbsp;Core | BLAKE3 digests and keyed hashing. |
 | [bls12_381-rattle](https://github.com/jiayaoqijia/bls12_381-rattle) | 🟠&nbsp;Partial | BLS12-381 operations. Field proofs only. Variable-time. Use test keys. <!-- site-details: BLS12-381 curve, pairing, and signatures for Ethereum, with proofs for the field arithmetic. The curve, pairing, and signatures are tested, not proved. Not constant-time, so never use it with real keys. --> |
