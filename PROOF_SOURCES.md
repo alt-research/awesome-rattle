@@ -16,6 +16,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [bls12_381-rattle](https://github.com/jiayaoqijia/bls12_381-rattle/blob/main/SOUNDNESS.md)
 - [borsh-rattle](https://github.com/jiayaoqijia/borsh-rattle/blob/9b59b732f69807417596db2c62656a988b8da28d/SOUNDNESS.md)
 - [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md)
+- [bstr-rattle](https://github.com/jiayaoqijia/bstr-rattle/blob/f99b36dea23139e6c99d6e42d3cfc22c68593478/SOUNDNESS.md)
 - [bzip2-rattle](https://github.com/jiayaoqijia/bzip2-rattle/blob/496ab7721e7ead267ce60b82c3a179e507c372e8/SOUNDNESS.md)
 - [c-kzg-rattle](https://github.com/jiayaoqijia/c-kzg-rattle/blob/main/SOUNDNESS.md)
 - [chacha20poly1305-rattle](https://github.com/jiayaoqijia/chacha20poly1305-rattle/blob/8ac7e7dd9504db7da3fac5a20b95cfbfd4f9a975/SOUNDNESS.md)

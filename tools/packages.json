@@ -118,6 +118,13 @@
     "target": "//bs58:bs58",
     "url": "https://github.com/jiayaoqijia/bs58-rattle"
   },
+  "bstr-rattle": {
+    "module": "bstr_rattle",
+    "revision": "f99b36dea23139e6c99d6e42d3cfc22c68593478",
+    "skill_sha256": "9c972f3183758859ede1515fd8a109a6b540e4f6e8fe0779f13316de98eb96c2",
+    "target": "//bstr:bstr",
+    "url": "https://github.com/jiayaoqijia/bstr-rattle"
+  },
   "byteorder-rattle": {
     "module": "byteorder_rattle",
     "revision": "2d70b9827d943816cea0ca49905e09386d55a834",
