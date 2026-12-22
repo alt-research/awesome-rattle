@@ -132,6 +132,22 @@ class TestPackages(unittest.TestCase):
         self.assertIn("e" * 40, self.cli("skill", "url", "--locked")["skill"])
         self.assertNotIn("e" * 40, self.cli("skill", "url")["skill"])
 
+    def test_short_proof_label(self):
+        index = self.root / "tools"
+        index.mkdir()
+        (index / "packages.json").write_text("{}")
+        readme = self.root / "README.md"
+        header = "## Proof coverage\n- 🟢 **Core** — Core behavior proved\\\n## Libraries\n"
+        row = "| [sample](https://github.com/a/sample) | 🟢&nbsp;Core | Text. <!-- site-details: More. --> |\n"
+        readme.write_text(header + row)
+        item = Catalog(index).get("sample")
+        self.assertEqual(item["proof"], "Core behavior proved")
+        self.assertEqual(item["description"], "Text.")
+        for bad in ("🟠&nbsp;Core", "🟢&nbsp;Missing"):
+            readme.write_text(header + row.replace("🟢&nbsp;Core", bad))
+            with self.assertRaisesRegex(ValueError, "Unknown proof label"):
+                Catalog(index)
+
     def test_catalog_only(self):
         index = self.root / "tools"
         index.mkdir()
