@@ -41,6 +41,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 
 ## Tools
 
+- [Maraca](https://github.com/apenugon/maraca) — Package manager, build system, and registry ([maraca.dev](https://maraca.dev/)) for Rattle with lockfiles, trust policies, contract-strength auditing, and server-side proof checks.
 - [rattle-arm](https://github.com/jiayaoqijia/rattle-arm) — Port of Rattle to Apple silicon Macs and Linux on ARM. Its proofs stop at MIR, the compiler’s intermediate code, and don’t cover the ARM executable.
 - [Rattle Index](https://github.com/safdafang/rattle-index) — Unofficial searchable index of Rattle and AnTT repositories, with a JSON export and a static scan of their source for contracts, axioms, and unproved targets. The scan does not run the prover.
 - [rattle-lsp](https://github.com/Maokami/rattle-lsp) — Neovim integration for jumping from Rattle contracts to AnTT definitions and inspecting proof goals.
