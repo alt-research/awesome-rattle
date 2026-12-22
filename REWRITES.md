@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **50 listed · 27 in progress · 15 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **50 listed · 28 in progress · 14 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -135,7 +135,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 78 | [rs_merkle-rattle](https://github.com/jiayaoqijia/rs_merkle-rattle) | Listed | jiayaoqijia | Trees, roots, proofs, multiproofs and rollbacks proved against the definition. That an accepted proof implies membership is not proved. |
 | 79 | `bip39` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec. Main use: BIP 39 phrases from entropy and back, with checksums, and their seeds. |
 | 80 | `bip32` | Open | — | — |
-| 81 | `alloy-sol-types` | Open | — | — |
+| 81 | `alloy-sol-types` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec. Main use: encoding and strict decoding of contract calls by the Solidity ABI. |
 | 82 | [parity-scale-codec-rattle](https://github.com/jiayaoqijia/parity-scale-codec-rattle) | Listed | jiayaoqijia | Round trip and one encoding for each value proved for numbers, compacts, strings, lists, options and tuples. No derives, maps or floats. |
 | 83 | `poseidon` | Open | — | Select a maintained crate. |
 | 84 | `schnorrkel` | Open | — | — |
