@@ -104,6 +104,13 @@
     "target": "//bip32:bip32",
     "url": "https://github.com/jiayaoqijia/bip32-rattle"
   },
+  "bip39-rattle": {
+    "module": "bip39_rattle",
+    "revision": "c2beb3a0ed99b4ea9005d8f285f810a87c04248d",
+    "skill_sha256": "239764ac3862dc16138d20605790675f7ab21e46693ff79f714e8947e98f2c44",
+    "target": "//bip39:bip39",
+    "url": "https://github.com/jiayaoqijia/bip39-rattle"
+  },
   "bit-vec-rattle": {
     "module": "bit_vec_rattle",
     "revision": "9dddc912c58f7696be4bd6e4cf076cbaf9174313",
