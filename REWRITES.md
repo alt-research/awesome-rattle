@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **5 listed · 4 in progress · 88 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **5 listed · 5 in progress · 87 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -25,7 +25,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 8 | `wasmparser` | In progress | jiayaoqijia / wasm-reader | Proved scalar stack and control transitions for i32, i64, f32 and f64, including indexed block signatures. Ran 52,284 comparison records against wasmparser. More module sections and proposals remain. |
 | 9 | `object` | In progress | jiayaoqijia / obj-files | Proved byte access, selected header, section and symbol decoders, and a single-section COFF writer. Tested 170 files and 18 COFF outputs with object. Relocation handling, symbol identity and broader writing remain. |
 | 10 | `goblin` | In progress | jiayaoqijia / native-formats | Parse archives and native ELF, Mach-O and PE metadata with format-specific readers. |
-| 11 | `gimli` | Open | — | DWARF data. |
+| 11 | `gimli` | In progress | jiayaoqijia / dwarf-units | Read and write DWARF debugging information, including compilation units, attributes and source lines. |
 
 ## Compression and archives
 
