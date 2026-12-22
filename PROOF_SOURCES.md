@@ -46,6 +46,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [miniz_oxide-rattle](https://github.com/jiayaoqijia/miniz_oxide-rattle/blob/868144478e1e6e6c66d43946e396bb12c7f7e350/SOUNDNESS.md)
 - [modexp-rattle](https://github.com/jiayaoqijia/modexp-rattle/blob/main/SOUNDNESS.md)
 - [murmur3-rattle](https://github.com/jiayaoqijia/murmur3-rattle/blob/main/SOUNDNESS.md)
+- [num-integer-rattle](https://github.com/jiayaoqijia/num-integer-rattle/blob/6bbc8eb7405011d934d84a57a83154408973cfb2/SOUNDNESS.md)
 - [object-rattle](https://github.com/jiayaoqijia/object-rattle/blob/4fbb26ad3f2336abfe82b36d6ece7e59375cbd81/SOUNDNESS.md)
 - [p256-rattle](https://github.com/jiayaoqijia/p256-rattle/blob/main/SOUNDNESS.md)
 - [parity-scale-codec-rattle](https://github.com/jiayaoqijia/parity-scale-codec-rattle/blob/d3eaf9b5570082fa72ce467ebb485e1397726f89/SOUNDNESS.md)

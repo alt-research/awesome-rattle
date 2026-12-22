@@ -482,6 +482,13 @@
     "target": "//num_bigint:num_bigint",
     "url": "https://github.com/jiayaoqijia/num-bigint-rattle"
   },
+  "num-integer-rattle": {
+    "module": "num_integer_rattle",
+    "revision": "6bbc8eb7405011d934d84a57a83154408973cfb2",
+    "skill_sha256": "0bdba61aab4358732c35ac3e15b48f6797d46567f1c110e6e54ecd8f2a6c6b8e",
+    "target": "//num_integer:num_integer",
+    "url": "https://github.com/jiayaoqijia/num-integer-rattle"
+  },
   "num-traits-rattle": {
     "module": "num_traits_rattle",
     "revision": "a5fde3a01be8c9fd695b779a59857d39540c82bf",
