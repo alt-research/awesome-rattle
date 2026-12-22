@@ -44,6 +44,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [qoi-rattle](https://github.com/jiayaoqijia/qoi-rattle/blob/main/SOUNDNESS.md)
 - [qpack-rattle](https://github.com/jiayaoqijia/qpack-rattle/blob/main/SOUNDNESS.md)
 - [quick-xml-rattle](https://github.com/jiayaoqijia/quick-xml-rattle/blob/df0a220f3c3c2bc11e0ca26f8f8f6ace6707ef8a/SOUNDNESS.md)
+- [rand_pcg-rattle](https://github.com/jiayaoqijia/rand_pcg-rattle/blob/ce524e459b2d21eae309fc7be6b9a2fbe727afc5/SOUNDNESS.md)
 - [rattle-dataframe](https://github.com/alexvresearch/rattle-dataframe/blob/0c4464451159891b915a4f94b88124d661083e85/docs/verification.md#where-the-guarantees-apply)
 - [rattle-machine-learning](https://github.com/alexvresearch/rattle-machine-learning/blob/23e15aea1b002d61ca2e4dae693205ed1b8e13db/CONTRIBUTING.md#proof-coverage)
 - [rattle-parallel](https://github.com/alexvresearch/rattle-parallel/blob/1f0f36ff6a7c851273d90dc133fca589513c9065/CONTRIBUTING.md#proof-coverage)
