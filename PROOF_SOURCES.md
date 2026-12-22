@@ -34,6 +34,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [half-rattle](https://github.com/jiayaoqijia/half-rattle/blob/d14de9d63e2d533b539ca8dd800f5beab03d6db7/SOUNDNESS.md)
 - [hashbrown-rattle](https://github.com/jiayaoqijia/hashbrown-rattle/blob/58b235e64ffe3cec08b5861bdb3dd7b24df43bc5/SOUNDNESS.md)
 - [hdrhistogram-rattle](https://github.com/jiayaoqijia/hdrhistogram-rattle/blob/main/SOUNDNESS.md)
+- [heapless-rattle](https://github.com/jiayaoqijia/heapless-rattle/blob/2c6953563b64cc472eeb949820f4cd4467118cba/SOUNDNESS.md)
 - [hickory-proto-rattle](https://github.com/jiayaoqijia/hickory-proto-rattle/blob/main/SOUNDNESS.md)
 - [hkdf-rattle](https://github.com/jiayaoqijia/hkdf-rattle/blob/main/SOUNDNESS.md)
 - [hound-rattle](https://github.com/jiayaoqijia/hound-rattle/blob/ed9b2e7933c3d439b721105ce8566161d4e70a8f/SOUNDNESS.md)
