@@ -335,6 +335,13 @@
     "target": "//gimli:gimli",
     "url": "https://github.com/jiayaoqijia/gimli-rattle"
   },
+  "globset-rattle": {
+    "module": "globset_rattle",
+    "revision": "f87560321287c1aff207da638c1d0efad89921a9",
+    "skill_sha256": "4028619af2b29b1e52262947ec7e58224299aad72ad01e5b5ac46ca602b07bb6",
+    "target": "//globset:globset",
+    "url": "https://github.com/jiayaoqijia/globset-rattle"
+  },
   "goblin-rattle": {
     "module": "goblin_rattle",
     "revision": "c9e58ba3a0f1ac6055ab577e518cd90c66a6a18c",
