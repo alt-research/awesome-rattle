@@ -202,6 +202,13 @@
     "target": "//getrandom:getrandom",
     "url": "https://github.com/jiayaoqijia/getrandom-rattle"
   },
+  "gimli-rattle": {
+    "module": "gimli_rattle",
+    "revision": "aba1e4277f87eaacec87cd204f24d05ea2bffea4",
+    "skill_sha256": "322fc8e5dd293830a4dac7746f206d8f7a119e06bd6ed4a947d33cf602212021",
+    "target": "//gimli:gimli",
+    "url": "https://github.com/jiayaoqijia/gimli-rattle"
+  },
   "hdrhistogram-rattle": {
     "module": "hdrhistogram_rattle",
     "revision": "8b6e6b2edd92e7a854ddd9b3a88f1b0682877335",
