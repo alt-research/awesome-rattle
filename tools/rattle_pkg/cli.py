@@ -6,10 +6,11 @@ from pathlib import Path
 import subprocess
 import sys
 
-from .catalog import Catalog, bazel, metadata
+from .catalog import bazel, metadata
 from .install import install
 from .workflow import create, locate, execute
 from .project import Project, install_skill
+from .refresh import active_catalog, manage_catalog
 
 
 def parser():
@@ -31,6 +32,11 @@ def parser():
     if getattr(sys, "frozen", False):
         p.epilog += "\nUse rattle-pkg --licenses to show bundled license notices."
     commands = p.add_subparsers(prog=p.prog, dest="command", title="commands", metavar="COMMAND", required=True)
+    catalog = commands.add_parser("catalog", help="refresh or inspect the local catalog")
+    actions = catalog.add_subparsers(dest="action", required=True)
+    actions.add_parser("refresh", help="download catalog data from Awesome Rattle master")
+    actions.add_parser("status", help="show the active catalog and package counts offline")
+    actions.add_parser("reset", help="return to the catalog shipped with this CLI")
     search = commands.add_parser(
         "search", help="find libraries, tools and skills",
         description="Match all terms across names, descriptions, categories and proof labels.",
@@ -95,8 +101,16 @@ def parser():
 
 
 def run(args):
-    catalog = Catalog()
     command = args.command
+    if command == "catalog":
+        catalog = manage_catalog(args.action)
+        libraries = len(catalog.libraries)
+        pinnable = sum(item["installable"] for item in catalog.libraries.values())
+        source = "cache" if catalog.revision else "bundled"
+        data = dict(source=source, revision=catalog.revision, libraries=libraries, pinnable=pinnable)
+        label = catalog.revision[:12] if catalog.revision else "bundled"
+        return data, f"Active catalog: {label} ({libraries} libraries, {pinnable} pinnable)"
+    catalog = active_catalog()
     if command == "search":
         rows = catalog.search(" ".join(args.query), args.kind)
         text = []
@@ -209,7 +223,7 @@ def main():
         if args.command in ("build", "run"):
             if args.json:
                 raise ValueError("Build and run stream Bazel output, omit --json")
-            project = Project(Catalog(), locate(args.project))
+            project = Project(active_catalog(), locate(args.project))
             return execute(project, args.command, args.target, args.locked, passthrough)
         if args.command == "mcp":
             if getattr(sys, "frozen", False):

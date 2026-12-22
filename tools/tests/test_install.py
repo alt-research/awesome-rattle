@@ -47,7 +47,8 @@ class Install(unittest.TestCase):
         self.call("new", self.root, cwd=self.base)
 
     def call(self, *args, code=0, cwd=None, **overrides):
-        env = dict(os.environ, PATH=str(self.base), RATTLE_BIN=str(self.bin), EVENTS=json.dumps(self.events))
+        env = dict(os.environ, PATH=str(self.base), RATTLE_BIN=str(self.bin), EVENTS=json.dumps(self.events),
+                   XDG_CACHE_HOME=str(self.base / "cache"))
         env.update(overrides)
         result = subprocess.run([sys.executable, CLI, *args], env=env, cwd=cwd or self.root,
                                 capture_output=True, text=True, timeout=15)

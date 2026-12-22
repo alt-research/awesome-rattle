@@ -3,11 +3,12 @@ from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 from typing import Any, Literal
 
-from .catalog import Catalog, bazel, metadata
+from .catalog import bazel, metadata
+from .refresh import active_catalog
 
 
 def serve():
-    catalog = Catalog()
+    catalog = active_catalog()
     server = FastMCP("awesome-rattle")
     hints = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
 

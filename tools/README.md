@@ -22,9 +22,31 @@ rattle-pkg search checksum
 
 The launcher tries `python3` in your active environment first, then looks for compatible versioned commands such as `python3.13`. To select a specific interpreter, set `RATTLE_PYTHON` to its executable path. The Go launcher’s `--version` shows the installed module version or the checkout revision and works without Python.
 
-Repeat the install command to refresh the installed snapshot. Use `@master` for the newest catalog on the default branch. For a fixed version, replace `@latest` with `@` followed by a reviewed commit. `update` selects from the installed snapshot. It never fetches a newer catalog.
+Repeat the install command to upgrade the CLI itself. For a fixed version, replace `@latest` with `@` followed by a reviewed commit.
 
 The standalone Linux x86-64 build includes Python and the catalog. It runs without Go or a system Python. For MCP use the Go launcher with an activated environment containing the SDK, or use the checkout below. Neither distribution bundles the Rattle compiler or Bazel.
+
+## Refresh the catalog
+
+Run this from any directory to get the latest listings and package pins.
+
+```sh
+rattle-pkg catalog refresh
+```
+
+The manager downloads the README and package index from the same commit on Awesome Rattle’s `master` branch. It validates both files before replacing the local snapshot. If the download fails, the previous snapshot stays available. Searches and pin previews work offline.
+
+Use `rattle-pkg catalog status` to see the active catalog and counts, or `rattle-pkg --json catalog status` for the full cached commit ID. Use `rattle-pkg catalog reset` to return to the bundled or checkout catalog.
+
+The cache lives in `$XDG_CACHE_HOME/rattle-pkg` (default `~/.cache/rattle-pkg`). It is shared across CLI installs and checkouts for this user. Restart any running MCP server to load a new snapshot.
+
+Refresh leaves project files alone. Inside a project, preview dependency changes before applying them.
+
+```sh
+rattle-pkg outdated
+rattle-pkg update --dry-run
+rattle-pkg update
+```
 
 ## Search the catalog
 
@@ -138,7 +160,7 @@ Use `--dry-run` with `add`, `remove`, `sync` or `update`. The preview validates 
 
 `--locked` on `build` or `run` additionally requires an existing `MODULE.bazel.lock` and uses [Bazel’s error mode](https://bazel.build/external/lockfile#lockfile-usage). Run an ordinary build to populate that file after a reviewed dependency change. This mode can still fetch sources.
 
-Pull and review catalog changes before updating. The CLI does not resolve version ranges, publish packages, pin the compiler or replace Bazel's transitive dependency resolution. Keep the catalog revision with your project records. Old locks require entries with the same names and sources. `check` permits historical commits. Review lockfile changes and upstream code independently. A consistent lockfile can still point to untrusted code.
+Refresh and review the catalog before updating. The CLI does not resolve version ranges, publish packages, pin the compiler or replace Bazel's transitive dependency resolution. Keep the catalog revision with your project records. Old locks require entries with the same names and sources. `check` permits historical commits. Review lockfile changes and upstream code independently. A consistent lockfile can still point to untrusted code.
 
 ## Skills
 

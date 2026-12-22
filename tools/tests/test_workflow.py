@@ -21,7 +21,7 @@ class Workflow(unittest.TestCase):
     def call(self, *args, cwd=None, code=0, env=None):
         result = subprocess.run([sys.executable, TOOLS / "rattle-pkg", *args],
                                 capture_output=True, text=True, cwd=cwd or self.root,
-                                timeout=15, env=env)
+                                timeout=15, env=dict(env or os.environ, XDG_CACHE_HOME=str(self.base / "cache")))
         self.assertEqual(result.returncode, code, result.stdout + result.stderr)
         self.assertNotIn("Traceback", result.stderr)
         return result.stderr if code else result.stdout

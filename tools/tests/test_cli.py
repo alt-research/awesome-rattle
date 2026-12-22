@@ -1,6 +1,7 @@
 import hashlib
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -25,7 +26,8 @@ class TestPackages(unittest.TestCase):
 
     def cli(self, *args, success=True):
         result = subprocess.run([sys.executable, str(TOOLS / "rattle-pkg"), "--json", *args],
-                                cwd=self.root, text=True, capture_output=True, timeout=15)
+                                cwd=self.root, text=True, capture_output=True, timeout=15,
+                                env=dict(os.environ, XDG_CACHE_HOME=str(self.root / "cache")))
         self.assertEqual(result.returncode, 0 if success else 1, result.stderr)
         return json.loads(result.stdout) if success else result.stderr
 

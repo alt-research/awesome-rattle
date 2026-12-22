@@ -1,5 +1,6 @@
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 try:
@@ -13,7 +14,10 @@ except ImportError:
 class TestMCP(unittest.IsolatedAsyncioTestCase):
     async def test_client(self):
         script = Path(__file__).resolve().parents[1] / "rattle-pkg"
-        params = StdioServerParameters(command=sys.executable, args=[str(script), "mcp"])
+        cache = TemporaryDirectory()
+        self.addCleanup(cache.cleanup)
+        params = StdioServerParameters(command=sys.executable, args=[str(script), "mcp"],
+                                       env={"XDG_CACHE_HOME": cache.name})
         async with stdio_client(params) as (reader, writer):
             async with ClientSession(reader, writer) as session:
                 await session.initialize()

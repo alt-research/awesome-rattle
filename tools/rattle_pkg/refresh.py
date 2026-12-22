@@ -1,0 +1,98 @@
+"""Refresh catalog data from one Awesome Rattle commit, independently of the CLI."""
+from contextlib import suppress
+from http.client import HTTPException
+import json
+import os
+from pathlib import Path
+from urllib.request import urlopen
+
+from .catalog import Catalog, PIN
+from .project import parse_json, read_json, write
+
+REPOSITORY = "alt-research/awesome-rattle"
+MASTER = f"https://api.github.com/repos/{REPOSITORY}/git/ref/heads/master"
+MAX_BYTES = 4 * 1024 * 1024
+
+
+def cache_path():
+    base = Path(os.environ.get("XDG_CACHE_HOME", ""))
+    if not base.is_absolute():
+        base = Path.home() / ".cache"
+    return base / "rattle-pkg" / "catalog-v1.json"
+
+
+def active_catalog():
+    path = cache_path()
+    try:
+        snapshot = read_json(path)
+        if snapshot is None:
+            raise ValueError("Empty catalog snapshot")
+        return Catalog(snapshot=snapshot)
+    except FileNotFoundError:
+        return Catalog()
+    except ValueError as error:
+        raise ValueError(
+            f"Invalid cached catalog at {path}. Run rattle-pkg catalog refresh or rattle-pkg catalog reset"
+        ) from error
+
+
+def download(url):
+    with urlopen(url, timeout=20) as response:
+        data = response.read(MAX_BYTES + 1)
+        if len(data) > MAX_BYTES:
+            raise ValueError("Catalog download exceeds the size limit")
+        length = response.headers.get("Content-Length")
+        if length is not None and len(data) != int(length):
+            raise ValueError("Incomplete catalog download")
+    return data.decode("utf-8")
+
+
+def latest_revision():
+    ref = parse_json(download(MASTER), "GitHub response")
+    target = ref.get("object") if isinstance(ref, dict) else None
+    if not isinstance(target, dict) or target.get("type") != "commit":
+        raise ValueError("Expected the master branch to point to a commit")
+    revision = target.get("sha")
+    if not isinstance(revision, str) or not PIN.fullmatch(revision):
+        raise ValueError("Invalid GitHub commit ID")
+    return revision
+
+
+def fetch_snapshot(revision):
+    base = f"https://raw.githubusercontent.com/{REPOSITORY}/{revision}"
+    readme = download(f"{base}/README.md")
+    packages = parse_json(download(f"{base}/tools/packages.json"), "packages.json")
+    return dict(revision=revision, readme=readme, packages=packages)
+
+
+def manage_catalog(action):
+    if action == "status":
+        return active_catalog()
+
+    import fcntl
+
+    # Serialize refresh and reset. Readers see one complete snapshot via atomic replace.
+    path = cache_path()
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with path.with_suffix(".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if action == "reset":
+            bundled = Catalog()
+            path.unlink(missing_ok=True)
+            return bundled
+        if action != "refresh":
+            raise ValueError(f"Unknown catalog action: {action}")
+        try:
+            revision = latest_revision()
+            # Missing or invalid data can be repaired by downloading both files.
+            if path.exists():
+                with suppress(ValueError):
+                    cached = active_catalog()
+                    if cached.revision == revision:
+                        return cached
+            snapshot = fetch_snapshot(revision)
+            catalog = Catalog(snapshot=snapshot)
+        except (OSError, HTTPException, ValueError) as error:
+            raise ValueError(f"Catalog refresh failed: {error}") from error
+        write(path, json.dumps(snapshot, ensure_ascii=False))
+        return catalog
