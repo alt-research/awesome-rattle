@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **35 listed · 20 in progress · 38 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **36 listed · 19 in progress · 38 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -163,5 +163,5 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 96 | `smallstr` | Open | — | — |
 | 97 | `itertools` | Open | — | — |
 | 98 | [rand_pcg-rattle](https://github.com/jiayaoqijia/rand_pcg-rattle) | Listed | jiayaoqijia | All four generators, seeding and jumps proved against the PCG definition. Not for secrets. |
-| 99 | `pathdiff` | In progress | jiayaoqijia / claude-time | Claimed 23 Dec, next in its lane. Main use: the relative path from one path to another. |
+| 99 | [pathdiff-rattle](https://github.com/jiayaoqijia/pathdiff-rattle) | Listed | jiayaoqijia | diff_paths proved for every two paths, also when there is no answer. Linux paths only. |
 | 100 | [unicode_categories-rattle](https://github.com/jiayaoqijia/unicode_categories-rattle) | Listed | jiayaoqijia | All 35 questions of the crate proved for every character, on its Unicode 9 data. |
