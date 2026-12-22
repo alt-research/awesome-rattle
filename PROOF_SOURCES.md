@@ -44,6 +44,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [object-rattle](https://github.com/jiayaoqijia/object-rattle/blob/4fbb26ad3f2336abfe82b36d6ece7e59375cbd81/SOUNDNESS.md)
 - [p256-rattle](https://github.com/jiayaoqijia/p256-rattle/blob/main/SOUNDNESS.md)
 - [pem-rattle](https://github.com/jiayaoqijia/pem-rattle/blob/main/SOUNDNESS.md)
+- [png-rattle](https://github.com/jiayaoqijia/png-rattle/blob/5dd7e4e0f0daa1ca0efa98e6a4ebea223a02718d/SOUNDNESS.md)
 - [postcard-rattle](https://github.com/jiayaoqijia/postcard-rattle/blob/main/SOUNDNESS.md)
 - [qoi-rattle](https://github.com/jiayaoqijia/qoi-rattle/blob/main/SOUNDNESS.md)
 - [qpack-rattle](https://github.com/jiayaoqijia/qpack-rattle/blob/main/SOUNDNESS.md)

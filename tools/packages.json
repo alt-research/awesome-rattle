@@ -496,6 +496,13 @@
     "target": "//percent_encoding:percent_encoding",
     "url": "https://github.com/jiayaoqijia/percent-encoding-rattle"
   },
+  "png-rattle": {
+    "module": "png_rattle",
+    "revision": "5dd7e4e0f0daa1ca0efa98e6a4ebea223a02718d",
+    "skill_sha256": "8cbd0558c08a498d8877d1a7631a2d733e8d5eff97088fd53d0e3fd36840df1f",
+    "target": "//png:png",
+    "url": "https://github.com/jiayaoqijia/png-rattle"
+  },
   "postcard-rattle": {
     "module": "postcard_rattle",
     "revision": "16256163ccbb9ddcc01bad9f442969215dd23cb8",

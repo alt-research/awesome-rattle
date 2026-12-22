@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-130-0969da" alt="Libraries: 130"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-104_of_130-1a7f37" alt="Core behavior proved in 104 of 130 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-131-0969da" alt="Libraries: 131"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-104_of_131-1a7f37" alt="Core behavior proved in 104 of 131 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,9 +73,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **104 libraries (80%)** — The proofs show that each core function returns the result its specification defines.
+  **104 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **21 libraries (16%)** — The proofs show that some core functions return the results their specifications define.
+  **22 libraries (17%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -224,6 +224,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [object-rattle](https://github.com/jiayaoqijia/object-rattle) | 🟠&nbsp;Partial | Read ELF, Mach-O, COFF and PE metadata and write x86 ELF and COFF data objects. Selected record readers and emitters are proved. File traversal and multi-section layout are tested. |
 | [pem-rattle](https://github.com/jiayaoqijia/pem-rattle) | 🟢&nbsp;Core | Canonical PEM encoding and parsing for one headerless block with CRLF line endings. |
 | [percent-encoding-rattle](https://github.com/jiayaoqijia/percent-encoding-rattle) | 🟢&nbsp;Core | Percent-escape and unescape URL bytes. |
+| [png-rattle](https://github.com/jiayaoqijia/png-rattle) | 🟠&nbsp;Partial | PNG decoding of every color type and depth with Adam7, and encoding. Filters, sizes and pixels are proved, the chunk code is tested. |
 | [postcard-rattle](https://github.com/jiayaoqijia/postcard-rattle) | 🟢&nbsp;Core | Postcard codecs for signed and unsigned 64-bit integers, byte slices and UTF-8 strings. |
 | [qoi-rattle](https://github.com/jiayaoqijia/qoi-rattle) | 🟢&nbsp;Core | QOI image encoding and decoding for packed RGB and RGBA, including runs and color differences. |
 | [qpack-rattle](https://github.com/jiayaoqijia/qpack-rattle) | 🟢&nbsp;Core | Stateless QPACK header compression for HTTP/3 with the RFC 9204 static table and Huffman coding. |
