@@ -57,6 +57,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md)
 - [rmp-rattle](https://github.com/jiayaoqijia/rmp-rattle/blob/main/SOUNDNESS.md)
 - [roaring-rattle](https://github.com/jiayaoqijia/roaring-rattle/blob/dac28da7c56af56eb005a94c42f083703f67e7fc/SOUNDNESS.md)
+- [rs_merkle-rattle](https://github.com/jiayaoqijia/rs_merkle-rattle/blob/fd8a4f45d4f934d7a93a342a116878182d5bdbff/SOUNDNESS.md)
 - [ruint-rattle](https://github.com/jiayaoqijia/ruint-rattle/blob/main/SOUNDNESS.md)
 - [rustls-webpki-rattle](https://github.com/jiayaoqijia/rustls-webpki-rattle/blob/main/SOUNDNESS.md)
 - [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle/blob/main/SOUNDNESS.md)

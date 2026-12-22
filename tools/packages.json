@@ -566,6 +566,13 @@
     "target": "//roaring:roaring",
     "url": "https://github.com/jiayaoqijia/roaring-rattle"
   },
+  "rs_merkle-rattle": {
+    "module": "rs_merkle_rattle",
+    "revision": "fd8a4f45d4f934d7a93a342a116878182d5bdbff",
+    "skill_sha256": "8a9b80afdbf0fe2290cb355a117f7fff4396a6e3fcec5d220f0949f42e4e131b",
+    "target": "//rs_merkle:rs_merkle",
+    "url": "https://github.com/jiayaoqijia/rs_merkle-rattle"
+  },
   "ruint-rattle": {
     "module": "ruint_rattle",
     "revision": "cc566dc0b235065ec8672c9529049428289cec1b",
