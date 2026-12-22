@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **3 listed · 4 in progress · 90 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **3 listed · 5 in progress · 89 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -23,7 +23,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 6 | `tungstenite` | In progress | jiayaoqijia / ws-stream | Proved frame and message handling without extensions. Tested both HTTP upgrades, fragmented text, automatic replies and closing in four loopback exchanges with tungstenite. Interoperability review continues. |
 | 7 | `quick-xml` | In progress | jiayaoqijia / xml-events | Proved namespace scope handling, bounded output and escaping in a UTF-8 pull reader and writer. Compared 2,905 documents and fragments across 11,620 chunk schedules with quick-xml. Reviewing declarations and error behavior. |
 | 8 | `wasmparser` | In progress | jiayaoqijia / wasm-reader | Proved incremental framing, selected section readers and structured control for an i32 validator. Ran 36,443 comparison records against wasmparser. More value types, sections and instructions remain. |
-| 9 | `object` | Open | — | Object file reading and writing. |
+| 9 | `object` | In progress | jiayaoqijia / obj-files | Read sections, symbols and relocations across object formats and write relocatable objects. Compare with object 0.41.1. |
 | 10 | `goblin` | Open | — | Binary format parsing. |
 | 11 | `gimli` | Open | — | DWARF data. |
 
