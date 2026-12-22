@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **53 listed · 25 in progress · 14 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **53 listed · 27 in progress · 12 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -64,7 +64,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 32 | [sm3-rattle](https://github.com/jiayaoqijia/sm3-rattle) | Listed | jiayaoqijia | Digest and streaming proved against GB/T 32905-2016. HMAC and state serialization are missing. |
 | 33 | [sm4-rattle](https://github.com/jiayaoqijia/sm4-rattle) | Listed | jiayaoqijia | Key expansion, encryption and decryption proved against GB/T 32907-2016. The round trip is tested. No modes of operation. |
 | 34 | `hpke` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec. Main use: HPKE of RFC 9180 with X25519, HKDF-SHA256, AES-GCM and ChaCha20-Poly1305. |
-| 35 | `vsss-rs` | Open | — | — |
+| 35 | `vsss-rs` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, after hyperloglogplus. Main use: Shamir and Feldman secret sharing. |
 | 36 | `rsa` | In progress | jiayaoqijia / claude-bigint | Claimed 23 Dec, next in its lane. Main use: RSA signatures of RFC 8017 on given keys. |
 | 37 | `x448` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec, after hpke. Main use: X448 key agreement of RFC 7748. |
 | 38 | `frost` | Open | — | Select the upstream crate and scope. |
@@ -100,7 +100,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 58 | [hashbrown-rattle](https://github.com/jiayaoqijia/hashbrown-rattle) | Listed | jiayaoqijia | HashMap and HashSet proved to act as a mathematical map for every steady hasher. No iter_mut, retain, set algebra or SIMD. |
 | 59 | `im` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: persistent maps and vectors that share structure. |
 | 60 | `tdigest` | Open | — | — |
-| 61 | `hyperloglogplus` | Open | — | — |
+| 61 | `hyperloglogplus` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec. Main use: counting distinct items in little memory, with merging. |
 | 62 | `rstar` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, after im. Main use: an R*-tree with bulk loading and nearest neighbours. |
 
 ## Text and search
