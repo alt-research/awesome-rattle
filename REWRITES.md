@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **33 listed · 22 in progress · 38 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **34 listed · 21 in progress · 38 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -45,7 +45,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | ---: | --- | --- | --- | --- |
 | 19 | [hound-rattle](https://github.com/jiayaoqijia/hound-rattle) | Listed | jiayaoqijia | PCM and float WAVE streams. Integer conversion, RIFF sizes and frame offsets proved. Stream I/O tested in both directions. No compression or RF64. |
 | 20 | [gif-rattle](https://github.com/jiayaoqijia/gif-rattle) | Listed | jiayaoqijia | Indexed GIF frames in both directions. Interlace order, rectangles, color tables and control fields proved. Stream handling tested. No RGBA output or compositing. |
-| 21 | `png` | In progress | jiayaoqijia / claude-media | Claimed 23 Dec. Main use: PNG decoding of all color types and depths, with Adam7, and encoding. Existing ports cover 8-bit decoding and an RGB codec. |
+| 21 | [png-rattle](https://github.com/jiayaoqijia/png-rattle) | Listed | jiayaoqijia | Filters, sizes, samples, palettes, transparency and Adam7 merging proved. Chunk code tested. No APNG or interlaced writing. |
 | 22 | `claxon` | Open | — | — |
 | 23 | `zune-jpeg` | Open | — | — |
 | 24 | `image-webp` | In progress | jiayaoqijia / claude-media | Claimed 23 Dec, next in its lane. Main use: WebP decoding, lossless first. |
