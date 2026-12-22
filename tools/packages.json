@@ -76,6 +76,13 @@
     "target": "//bcrypt:bcrypt",
     "url": "https://github.com/jiayaoqijia/bcrypt-rattle"
   },
+  "bech32-rattle": {
+    "module": "bech32_rattle",
+    "revision": "869d92c4a59e4712e39e196ae07886c214349b18",
+    "skill_sha256": "4e9d7cdfe0005c5ca673aceb432159e2b2e8530bcea1774301b7424f6b4c9205",
+    "target": "//bech32:bech32",
+    "url": "https://github.com/jiayaoqijia/bech32-rattle"
+  },
   "bit-vec-rattle": {
     "module": "bit_vec_rattle",
     "revision": "9dddc912c58f7696be4bd6e4cf076cbaf9174313",
