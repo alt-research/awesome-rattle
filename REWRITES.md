@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **3 listed · 2 in progress · 93 open · 2 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **3 listed · 3 in progress · 92 open · 2 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -21,7 +21,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Proved packet layout, handshake ACK processing and CRYPTO retransmission for a QUIC v1 client. Tested protected streams against a quinn-proto server under handshake loss and reordering. The server port and broader coverage remain. |
 | 5 | `h2` | Open | — | HTTP/2 streams and framing. |
 | 6 | `tungstenite` | In progress | jiayaoqijia / ws-stream | WebSocket client and server handshakes, message I/O, buffering and close handling over a byte stream. |
-| 7 | `quick-xml` | Open | — | Streaming XML reader and writer. |
+| 7 | `quick-xml` | In progress | jiayaoqijia / xml-events | Streaming XML reader and writer with pull events, attributes and namespace resolution. |
 | 8 | `wasmparser` | Open | — | WebAssembly parsing and validation. |
 | 9 | `object` | Open | — | Object file reading and writing. |
 | 10 | `goblin` | Open | — | Binary format parsing. |
