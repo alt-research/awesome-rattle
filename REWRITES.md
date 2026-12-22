@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **15 listed · 17 in progress · 64 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **16 listed · 16 in progress · 64 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -61,7 +61,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 29 | `p384` | Open | — | — |
 | 30 | `subtle` | Open | — | Value semantics only. No timing claim. |
 | 31 | `bcrypt` | Open | — | — |
-| 32 | `sm3` | In progress | jiayaoqijia / claude-ciphers | Claimed 22 Dec. Main use: SM3 hashing of whole and streamed input. |
+| 32 | [sm3-rattle](https://github.com/jiayaoqijia/sm3-rattle) | Listed | jiayaoqijia | Digest and streaming proved against GB/T 32905-2016. HMAC and state serialization are missing. |
 | 33 | `sm4` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec. Main use: SM4 block encryption and decryption. |
 | 34 | `hpke` | Open | — | — |
 | 35 | `vsss-rs` | Open | — | — |
