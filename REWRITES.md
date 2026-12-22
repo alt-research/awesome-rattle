@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **56 listed · 25 in progress · 11 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **56 listed · 27 in progress · 9 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -99,8 +99,8 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 57 | `petgraph` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: graphs with searches, shortest paths and topological order. |
 | 58 | [hashbrown-rattle](https://github.com/jiayaoqijia/hashbrown-rattle) | Listed | jiayaoqijia | HashMap and HashSet proved to act as a mathematical map for every steady hasher. No iter_mut, retain, set algebra or SIMD. |
 | 59 | `im` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: persistent maps and vectors that share structure. |
-| 60 | `tdigest` | Open | — | — |
-| 61 | `hyperloglogplus` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec. Main use: counting distinct items in little memory, with merging. |
+| 60 | `tdigest` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec, after hyperloglogplus. Main use: quantiles of a stream in little memory. |
+| 61 | `hyperloglogplus` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec. Main use: counting distinct items in little memory, with merging. |
 | 62 | `rstar` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, after im. Main use: an R*-tree with bulk loading and nearest neighbours. |
 
 ## Text and search
@@ -138,7 +138,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 81 | `alloy-sol-types` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec. Main use: encoding and strict decoding of contract calls by the Solidity ABI. |
 | 82 | [parity-scale-codec-rattle](https://github.com/jiayaoqijia/parity-scale-codec-rattle) | Listed | jiayaoqijia | Round trip and one encoding for each value proved for numbers, compacts, strings, lists, options and tuples. No derives, maps or floats. |
 | 83 | `poseidon` | Open | — | Select a maintained crate. |
-| 84 | `schnorrkel` | Open | — | — |
+| 84 | `schnorrkel` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, after vsss-rs. Main use: Schnorr signatures on Ristretto. |
 
 ## Systems
 
