@@ -48,6 +48,13 @@
     "target": "//base16ct:base16ct",
     "url": "https://github.com/jiayaoqijia/base16ct-rattle"
   },
+  "base32-rattle": {
+    "module": "base32_rattle",
+    "revision": "9400fe7f8e7711a2b0ca10ebd4a56734dfe49984",
+    "skill_sha256": "22bfc4625def6fd41b1a9f962b4bc9f4db8f4d018ef728e3d8f2062577da2699",
+    "target": "//base32:base32",
+    "url": "https://github.com/jiayaoqijia/base32-rattle"
+  },
   "base64-rattle": {
     "module": "base64_rattle",
     "revision": "8fe38d3e48001ee482b96c6ea157f1fe6d37cc20",
