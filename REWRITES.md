@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **38 listed · 22 in progress · 33 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **39 listed · 21 in progress · 33 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -56,7 +56,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | ---: | --- | --- | --- | --- |
 | 25 | [chacha20poly1305-rattle](https://github.com/jiayaoqijia/chacha20poly1305-rattle) | Listed | jiayaoqijia | Sealing, opening and refusal of altered messages proved against RFC 8439, also with the 24-byte nonce. No claim about timing. |
 | 26 | [aes-gcm-rattle](https://github.com/jiayaoqijia/aes-gcm-rattle) | Listed | jiayaoqijia | Sealing, opening and refusal of altered messages proved against SP 800-38D and FIPS 197. 96-bit nonces. No claim about timing. |
-| 27 | `rand_chacha` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec, next in its lane. Main use: the ChaCha8, ChaCha12 and ChaCha20 generators. |
+| 27 | [rand_chacha-rattle](https://github.com/jiayaoqijia/rand_chacha-rattle) | Listed | jiayaoqijia | Every word, seek, stream and fill proved for all seeds, with the traits of rand_core. Seeds are not erased. |
 | 28 | [aes-gcm-siv-rattle](https://github.com/jiayaoqijia/aes-gcm-siv-rattle) | Listed | jiayaoqijia | Sealing, opening and refusing proved against RFC 8452 for all keys and messages. No aead traits, no AES instructions. |
 | 29 | `p384` | Open | — | — |
 | 30 | `subtle` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, next in its lane. Main use: choices and comparisons by masks. Values are proved, and there is no claim about timing. |

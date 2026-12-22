@@ -559,6 +559,13 @@
     "target": "//quick_xml:quick_xml",
     "url": "https://github.com/jiayaoqijia/quick-xml-rattle"
   },
+  "rand_chacha-rattle": {
+    "module": "rand_chacha_rattle",
+    "revision": "86ac226627da00e9bccc5077ee8fa64aae13503c",
+    "skill_sha256": "f7c45001680088041bb5c9474c4bde14e18fe95f61a6b47ce83a1cc7c26b5cc3",
+    "target": "//rand_chacha:rand_chacha",
+    "url": "https://github.com/jiayaoqijia/rand_chacha-rattle"
+  },
   "rand_core-rattle": {
     "module": "rand_core_rattle",
     "revision": "74a3f5b05d9cadef9fad6bc65a4d03a07a1afc23",
