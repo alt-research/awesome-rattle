@@ -398,6 +398,13 @@
     "target": "//leb128:leb128",
     "url": "https://github.com/jiayaoqijia/leb128-rattle"
   },
+  "lexical-core-rattle": {
+    "module": "lexical_core_rattle",
+    "revision": "c17467d4b1991619d36c05664b722b5b73d4db45",
+    "skill_sha256": "c646930b74ac8526995d102f031b79d48a3e11b261a32df128318e6e44323ea9",
+    "target": "//lexical_core:lexical_core",
+    "url": "https://github.com/jiayaoqijia/lexical-core-rattle"
+  },
   "lru-rattle": {
     "module": "lru_rattle",
     "revision": "9986301821710c966c874cd82bd203a74ba1714e",
