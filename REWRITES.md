@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **14 listed · 3 in progress · 79 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **14 listed · 12 in progress · 70 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -54,14 +54,14 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 25 | `chacha20poly1305` | Open | — | Check overlap with openssl-rattle. |
+| 25 | `chacha20poly1305` | In progress | jiayaoqijia / claude-aead | Claimed 22 Dec. Main use: ChaCha20-Poly1305 and XChaCha20-Poly1305 sealing and opening, with rejection of altered messages. |
 | 26 | `aes-gcm` | Open | — | Check overlap with openssl-rattle. |
 | 27 | `rand_chacha` | Open | — | — |
 | 28 | `aes-gcm-siv` | Open | — | — |
 | 29 | `p384` | Open | — | — |
 | 30 | `subtle` | Open | — | Value semantics only. No timing claim. |
 | 31 | `bcrypt` | Open | — | — |
-| 32 | `sm3` | Open | — | — |
+| 32 | `sm3` | In progress | jiayaoqijia / claude-ciphers | Claimed 22 Dec. Main use: SM3 hashing of whole and streamed input. |
 | 33 | `sm4` | Open | — | — |
 | 34 | `hpke` | Open | — | — |
 | 35 | `vsss-rs` | Open | — | — |
@@ -73,8 +73,8 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 39 | `time` | Open | — | Calendar support. Choose one of time or jiff. |
-| 40 | `half` | Open | — | — |
+| 39 | `time` | In progress | jiayaoqijia / claude-time | Claimed 22 Dec. Main use: Crate time selected. Dates, times, offsets, durations and common formats. |
+| 40 | `half` | In progress | jiayaoqijia / claude-floats | Claimed 22 Dec. Main use: Conversion between f16, bf16, f32 and f64, with correct rounding. |
 | 41 | `num-integer` | Open | — | — |
 | 42 | `num-rational` | Open | — | — |
 | 43 | `ryu` | Open | — | Compare the scope with zmij. |
@@ -82,7 +82,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 45 | `lexical-core` | Open | — | — |
 | 46 | `rust_decimal` | Open | — | — |
 | 47 | `ordered-float` | Open | — | — |
-| 48 | `crypto-bigint` | Open | — | — |
+| 48 | `crypto-bigint` | In progress | jiayaoqijia / claude-bigint | Claimed 22 Dec. Main use: Fixed-size unsigned integers with modular and Montgomery arithmetic. |
 | 49 | `libm` | Open | — | — |
 
 ## Collections
@@ -97,7 +97,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 55 | `radix_trie` | Open | — | — |
 | 56 | `fst` | Open | — | — |
 | 57 | `petgraph` | Open | — | — |
-| 58 | `hashbrown` | Open | — | — |
+| 58 | `hashbrown` | In progress | jiayaoqijia / claude-collections | Claimed 22 Dec. Main use: Hash map and set with insertion, lookup, removal and iteration. |
 | 59 | `im` | Open | — | — |
 | 60 | `tdigest` | Open | — | — |
 | 61 | `hyperloglogplus` | Open | — | — |
@@ -110,7 +110,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 63 | `unicode-width` | Open | — | — |
 | 64 | `bstr` | Open | — | — |
 | 65 | `encoding_rs` | Open | — | — |
-| 66 | `similar` | Open | — | — |
+| 66 | `similar` | In progress | jiayaoqijia / claude-diff | Claimed 22 Dec. Main use: Line, word and character diffs with ratios and unified output. |
 | 67 | `globset` | Open | — | — |
 | 68 | `textwrap` | Open | — | — |
 | 69 | `regex-automata` | Open | — | Start with matching. |
@@ -158,10 +158,10 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 91 | `data-encoding` | Open | — | — |
 | 92 | `base32` | Open | — | — |
 | 93 | `base62` | Open | — | — |
-| 94 | `base16ct` | Open | — | — |
+| 94 | `base16ct` | In progress | jiayaoqijia / claude-encodings | Claimed 22 Dec. Main use: Hex in lower, upper and mixed case, into buffers and strings. |
 | 95 | `bitstream-io` | Open | — | — |
 | 96 | `smallstr` | Open | — | — |
 | 97 | `itertools` | Open | — | — |
 | 98 | `rand_pcg` | Open | — | — |
 | 99 | `pathdiff` | Open | — | — |
-| 100 | `unicode_categories` | Open | — | — |
+| 100 | `unicode_categories` | In progress | jiayaoqijia / claude-unicode | Claimed 22 Dec. Main use: General category tests for every character. |
