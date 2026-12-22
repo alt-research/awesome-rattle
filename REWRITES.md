@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **42 listed · 24 in progress · 26 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **43 listed · 23 in progress · 26 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -130,7 +130,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 76 | `bech32` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, next in its lane. Main use: Bech32 and Bech32m of BIP 173 and BIP 350, with their checksums. |
+| 76 | [bech32-rattle](https://github.com/jiayaoqijia/bech32-rattle) | Listed | jiayaoqijia | Encoding, decoding, every error and the round trip proved against BIP 173 and BIP 350. No error correction. |
 | 77 | [borsh-rattle](https://github.com/jiayaoqijia/borsh-rattle) | Listed | jiayaoqijia | Round trip and a single encoding for each value proved. No derive macros, floats, maps or sets. |
 | 78 | [rs_merkle-rattle](https://github.com/jiayaoqijia/rs_merkle-rattle) | Listed | jiayaoqijia | Trees, roots, proofs, multiproofs and rollbacks proved against the definition. That an accepted proof implies membership is not proved. |
 | 79 | `bip39` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec. Main use: BIP 39 phrases from entropy and back, with checksums, and their seeds. |
