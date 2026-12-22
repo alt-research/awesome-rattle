@@ -489,6 +489,13 @@
     "target": "//p256:p256",
     "url": "https://github.com/jiayaoqijia/p256-rattle"
   },
+  "pathdiff-rattle": {
+    "module": "pathdiff_rattle",
+    "revision": "bc2ca156f26bcc43842a32a167c9f752a74bcfef",
+    "skill_sha256": "9ac32c42c7d3ca69b0e48694524d6cbe1640368dd8947d9c91a655d5c7749aea",
+    "target": "//pathdiff:pathdiff",
+    "url": "https://github.com/jiayaoqijia/pathdiff-rattle"
+  },
   "pem-rattle": {
     "module": "pem_rattle",
     "revision": "e1ca4b1ba8b22eb4ecdad7e2d951690de9e0d231",
