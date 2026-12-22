@@ -251,6 +251,13 @@
     "target": "//half:half",
     "url": "https://github.com/jiayaoqijia/half-rattle"
   },
+  "hashbrown-rattle": {
+    "module": "hashbrown_rattle",
+    "revision": "58b235e64ffe3cec08b5861bdb3dd7b24df43bc5",
+    "skill_sha256": "8dbef521092707731d3f2d272aa9537a02aadf2d5b0830d1c736b07b1d78f905",
+    "target": "//hashbrown:hashbrown",
+    "url": "https://github.com/jiayaoqijia/hashbrown-rattle"
+  },
   "hdrhistogram-rattle": {
     "module": "hdrhistogram_rattle",
     "revision": "8b6e6b2edd92e7a854ddd9b3a88f1b0682877335",

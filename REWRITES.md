@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **22 listed · 22 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **23 listed · 21 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -97,7 +97,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 55 | `radix_trie` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: trie map with insertion, lookup, removal and prefix queries. |
 | 56 | `fst` | Open | — | — |
 | 57 | `petgraph` | Open | — | — |
-| 58 | `hashbrown` | In progress | jiayaoqijia / claude-collections | Claimed 22 Dec. Main use: Hash map and set with insertion, lookup, removal and iteration. |
+| 58 | [hashbrown-rattle](https://github.com/jiayaoqijia/hashbrown-rattle) | Listed | jiayaoqijia | HashMap and HashSet proved to act as a mathematical map for every steady hasher. No iter_mut, retain, set algebra or SIMD. |
 | 59 | `im` | Open | — | — |
 | 60 | `tdigest` | Open | — | — |
 | 61 | `hyperloglogplus` | Open | — | — |
