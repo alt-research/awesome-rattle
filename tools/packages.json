@@ -421,8 +421,8 @@
   },
   "reed-solomon-erasure-rattle": {
     "module": "reed_solomon_erasure_rattle",
-    "revision": "64f5594552a067b5c5839cff9ef35eb406b3dda0",
-    "skill_sha256": "fc688dbda535764bf77ef25cfec685a18372826d479ac7ae03e9b3c611ecec40",
+    "revision": "5152c309a77d0fd3d8f3717b6d176ed8fa1b65ce",
+    "skill_sha256": "958c6e3a39fd890dd3f99e961f1dcb8ecb94ca6bacc5de8d853927c37c71362a",
     "target": "//reed_solomon_erasure:reed_solomon_erasure",
     "url": "https://github.com/jiayaoqijia/reed-solomon-erasure-rattle"
   },
@@ -442,8 +442,8 @@
   },
   "roaring-rattle": {
     "module": "roaring_rattle",
-    "revision": "a0a2c6ed7d715ec2d57b3cf9004e297a60b6f975",
-    "skill_sha256": "bc7a4bf569a715237dbc8e37d11a1ab4902415377b1f96c2d7bdaa72ec56f338",
+    "revision": "dac28da7c56af56eb005a94c42f083703f67e7fc",
+    "skill_sha256": "830bd9136b782123dc73c1da1daba5aec3d872eef55cfa225d17266cec888bcc",
     "target": "//roaring:roaring",
     "url": "https://github.com/jiayaoqijia/roaring-rattle"
   },
@@ -484,9 +484,9 @@
   },
   "serde_json-rattle": {
     "module": "serde_json_rattle",
-    "revision": "3596e3065d815e26395cdf3c8356ca4338528795",
-    "skill_sha256": "bd678fc93cde8cfef6474a5312397191ed56f10331310b103b473d945f531dba",
-    "target": "//serde_json:serde_json",
+    "revision": "69861dcd5e390f3bb5dcf24d21a10e44b9dc6077",
+    "skill_sha256": "d3b7e516d9b68809651352faddfc2e12641d6a51932d430b53cd566b4fa4dd55",
+    "target": "//json_value:json_value",
     "url": "https://github.com/jiayaoqijia/serde_json-rattle"
   },
   "sfv-rattle": {
@@ -568,9 +568,9 @@
   },
   "toml-rattle": {
     "module": "toml_rattle",
-    "revision": "a8a9119186e57432dfd93b1ba7dcc79a83464f7c",
-    "skill_sha256": "e985fe3ae024cec5a4f53833daf2f8daf8e9c97658c5a4af84c4b4a1b339939e",
-    "target": "//toml:toml",
+    "revision": "22d9bf3168cff90750985a0d6bc59c0f3d0cce2d",
+    "skill_sha256": "063d9b955d26d195ac412631a3345c3f9ff2bd3901441194f0cccba290c4a6fc",
+    "target": "//toml_document:toml_document",
     "url": "https://github.com/jiayaoqijia/toml-rattle"
   },
   "twox-hash-rattle": {

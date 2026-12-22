@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
   <a href="#libraries"><img src="https://img.shields.io/badge/libraries-100-0969da" alt="Libraries: 100"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-87_of_100-1a7f37" alt="Core behavior proved in 87 of 100 libraries"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-86_of_100-1a7f37" alt="Core behavior proved in 86 of 100 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -72,9 +72,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **87 libraries (87%)** — The proofs show that each core function returns the result its specification defines.
+  **86 libraries (86%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **8 libraries (8%)** — The proofs show that some core functions return the results their specifications define.
+  **9 libraries (9%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (3%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -150,7 +150,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [rattle-dataframe](https://github.com/alexvresearch/rattle-dataframe) | 🟠&nbsp;Partial | Typed tables, joins, grouping, and Arrow and Parquet I/O. <!-- site-details: Typed tables and nullable batches with joins, grouping, and Arrow and Parquet I/O. Proofs cover selected transforms and byte reads. --> |
 | [rattle-parallel](https://github.com/alexvresearch/rattle-parallel) | 🟠&nbsp;Specific | Rayon-style parallel collections. Proofs cover layout and gathering. <!-- site-details: Rayon-style data-parallel collections and algorithms. Proofs cover partition layout and ordered gathering. --> |
 | [rbtree-rattle](https://github.com/jiayaoqijia/rbtree-rattle) | 🟢&nbsp;Core | Sorted map backed by a red-black tree, with double-ended range iterators. |
-| [roaring-rattle](https://github.com/jiayaoqijia/roaring-rattle) | 🟢&nbsp;Core | Compressed sets of 32-bit integers with arrays, bitmaps and single runs. |
+| [roaring-rattle](https://github.com/jiayaoqijia/roaring-rattle) | 🟢&nbsp;Core | Compressed u32 sets with ordered iteration, set algebra and page-based range updates. <!-- site-details: Proved membership, cardinality, ordered traversal, min, max and four set operations. Tested against Rust Roaring and BTreeSet. No serialization, rank, select or 64-bit keys. --> |
 | [slab-rattle](https://github.com/jiayaoqijia/slab-rattle) | 🟢&nbsp;Core | Slot-based storage with stable keys for live entries. |
 | [smallvec-rattle](https://github.com/jiayaoqijia/smallvec-rattle) | 🟢&nbsp;Core | Vectors that store short sequences inline and spill to the heap as they grow. |
 | [tinyvec-rattle](https://github.com/jiayaoqijia/tinyvec-rattle) | 🟢&nbsp;Core | Array-backed vectors with heap spillover. Some panic behavior is outside the proofs. <!-- site-details: Vectors in an array or a borrowed slice, or on the heap once they grow, where unused slots hold default values. The proofs don’t say when `Extend`, `FromIterator`, and `From` an array panic. --> |
@@ -205,14 +205,14 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [rand_core-rattle](https://github.com/jiayaoqijia/rand_core-rattle) | 🟢&nbsp;Core | Random-generator traits, seed expansion, and block buffering. It makes no random numbers itself. |
 | [rattle-machine-learning](https://github.com/alexvresearch/rattle-machine-learning) | 🟠&nbsp;Specific | Classical ML with preprocessing, estimators, and cross-validation. <!-- site-details: Classical machine learning with preprocessing, estimators, and cross-validation. Proofs cover fold indexing. --> |
 | [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf) | 🟠&nbsp;Partial | Protobuf wire decoder with a proof for variable-length integers. <!-- site-details: Protocol Buffers wire decoder with a result proof for variable-length integers and reference tests for message traversal. --> |
-| [reed-solomon-erasure-rattle](https://github.com/jiayaoqijia/reed-solomon-erasure-rattle) | 🟢&nbsp;Core | Reed-Solomon erasure coding over GF(256) for two data and two parity shards. |
+| [reed-solomon-erasure-rattle](https://github.com/jiayaoqijia/reed-solomon-erasure-rattle) | 🟢&nbsp;Core | Reed-Solomon recovery from any k intact shards in a GF(256) stripe of up to 256 shards. <!-- site-details: Proved systematic encoding, acceptance of valid stripes and recovery after known erasures. Tested rejection of inconsistent parity and comparisons with Rust. No detection of silent corruption from k rows or 16-bit field. --> |
 | [rmp-rattle](https://github.com/jiayaoqijia/rmp-rattle) | 🟢&nbsp;Core | MessagePack headers with borrowed string and byte payloads. <!-- site-details: MessagePack length headers for maps, arrays, strings and binary data, with borrowed string and byte payloads. --> |
 | [ruint-rattle](https://github.com/jiayaoqijia/ruint-rattle) | 🟢&nbsp;Core | Unsigned integers of 256 bits, as Ethereum uses them. Not constant-time, so not for secret keys. |
 | [semver-rattle](https://github.com/jiayaoqijia/semver-rattle) | 🟢&nbsp;Core | Semantic versions and Cargo-style version constraints. |
-| [serde_json-rattle](https://github.com/jiayaoqijia/serde_json-rattle) | 🟢&nbsp;Core | Raw JSON validation with borrowed slices that preserve the spelling of a value. |
+| [serde_json-rattle](https://github.com/jiayaoqijia/serde_json-rattle) | 🟢&nbsp;Core | Owned JSON reader and writer with a proved value round trip. Raw validation also supported. <!-- site-details: Read and write owned JSON with a proved value round trip. Numbers retain their spelling and the last value wins for duplicate keys. Typed navigation is tested. No streaming or Serde integration. --> |
 | [sfv-rattle](https://github.com/jiayaoqijia/sfv-rattle) | 🟢&nbsp;Core | Reads and writes structured HTTP header values (RFC 9651), as in `Priority` and `Signature-Input`. |
 | [snap-rattle](https://github.com/jiayaoqijia/snap-rattle) | 🟢&nbsp;Core | Snappy compression. Round trips are proved. Exact bytes are tested. <!-- site-details: Snappy compression, for single blocks and framed streams. Compressed data is proved to decompress to the input, but its exact bytes are only tested. The stream reader and writer are missing. --> |
-| [toml-rattle](https://github.com/jiayaoqijia/toml-rattle) | 🟢&nbsp;Core | TOML integer token parsing in four bases with signed 64-bit bounds and canonical decimal output. |
+| [toml-rattle](https://github.com/jiayaoqijia/toml-rattle) | 🟠&nbsp;Partial | TOML 1.0 document reader. Proofs cover token and table operations. Whole documents are tested. <!-- site-details: TOML 1.0 document reader with proofs for string decoding, scalar syntax, integer readback and table operations. The full reader passed 679 toml-test cases. Paths are limited to 256 edges. No document writer or Serde. --> |
 | [uuid-rattle](https://github.com/jiayaoqijia/uuid-rattle) | 🟢&nbsp;Core | UUID handling based on RFC 9562. |
 | [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle) | 🟢&nbsp;Core | Format floating-point numbers as the shortest decimal strings that round-trip. |
 
