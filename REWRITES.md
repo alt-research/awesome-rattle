@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **18 listed · 26 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **19 listed · 25 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -107,7 +107,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 63 | `unicode-width` | In progress | jiayaoqijia / claude-unicode | Claimed 23 Dec. Main use: display width of characters and strings. |
+| 63 | [unicode-width-rattle](https://github.com/jiayaoqijia/unicode-width-rattle) | Listed | jiayaoqijia | Widths of all characters and texts proved against the crate rules, on its Unicode 18 data. The function char_iter_width is missing. |
 | 64 | `bstr` | Open | — | — |
 | 65 | `encoding_rs` | In progress | jiayaoqijia / claude-unicode | Claimed 23 Dec, next in its lane. Main use: the WHATWG encodings, first UTF-8, UTF-16 and the single-byte ones. |
 | 66 | `similar` | In progress | jiayaoqijia / claude-diff | Claimed 22 Dec. Main use: Line, word and character diffs with ratios and unified output. |

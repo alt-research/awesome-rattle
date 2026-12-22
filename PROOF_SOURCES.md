@@ -67,6 +67,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [twox-hash-rattle](https://github.com/jiayaoqijia/twox-hash-rattle/blob/main/SOUNDNESS.md)
 - [unicode-bidi-rattle](https://github.com/jiayaoqijia/unicode-bidi-rattle/blob/main/SOUNDNESS.md)
 - [unicode-segmentation-rattle](https://github.com/jiayaoqijia/unicode-segmentation-rattle/blob/main/SOUNDNESS.md)
+- [unicode-width-rattle](https://github.com/jiayaoqijia/unicode-width-rattle/blob/ca9071acda0a04c4ace77656deb872742626e363/SOUNDNESS.md)
 - [unicode_categories-rattle](https://github.com/jiayaoqijia/unicode_categories-rattle/blob/f283c8e048c4dacedd92370272437be0f943b5a3/SOUNDNESS.md)
 - [url-rattle](https://github.com/jiayaoqijia/url-rattle/blob/main/SOUNDNESS.md)
 - [wasmparser-rattle](https://github.com/jiayaoqijia/wasmparser-rattle/blob/c2a4f6d6a69c16eb211edbb7f0d6e34d2c016022/SOUNDNESS.md)
