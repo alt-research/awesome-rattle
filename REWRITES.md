@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **14 listed · 12 in progress · 70 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **14 listed · 18 in progress · 64 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -18,7 +18,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 1 | [cookie](https://github.com/jiayaoqijia/cookie-rattle) | Listed | jiayaoqijia | Single strict cookie pair. |
 | 2 | [mime](https://github.com/jiayaoqijia/mime-rattle) | Listed | jiayaoqijia | Parameter-free media type. |
 | 3 | [hickory-proto](https://github.com/jiayaoqijia/hickory-proto-rattle) | Listed | jiayaoqijia | DNS header only. |
-| 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Checked client and server event handling, handshake acceptance and connection ID tracking. Tested 17 protected exchanges including streams initiated by both peers. Paused before independent review of the new stream limits. |
+| 4 | `quinn-proto` | In progress | jiayaoqijia / claude-finish | Checked client and server event handling, handshake acceptance and connection ID tracking. Tested 17 protected exchanges. Final review under way. |
 | 5 | `h2` | Check first | — | Compare the Rust crate’s API with the existing [HTTP/2 client and server](https://github.com/by77er/rattle-h2) before claiming. |
 | 6 | [tungstenite-rattle](https://github.com/jiayaoqijia/tungstenite-rattle) | Listed | jiayaoqijia | WebSocket client and server. Frame and message transitions proved. HTTP upgrades and partial I/O tested, without TLS or extensions. |
 | 7 | [quick-xml-rattle](https://github.com/jiayaoqijia/quick-xml-rattle) | Listed | jiayaoqijia | UTF-8 XML pull reader and bounded writer. Namespace and event transitions proved. Chunk partitions tested. No full document validation. |
@@ -37,15 +37,15 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 15 | [bzip2-rattle](https://github.com/jiayaoqijia/bzip2-rattle) | Listed | jiayaoqijia | Streaming bzip2 decoder. Bit fields, move-to-front, run expansion and CRC steps proved. Rust stream handling and inverse block sorting tested. No encoder or randomized blocks. |
 | 16 | `lzma-rs` | Check first | — | Confirm upstream maintenance and compare the existing [XZ and LZMA2 implementation](https://github.com/babang1da/rattle-gz) before claiming. |
 | 17 | `ruzstd` | Check first | — | Check existing Zstandard decoders for overlap. |
-| 18 | `zip` | In progress | jiayaoqijia / zip-seek | Seekable ZIP32 reads and incremental writes with stored and DEFLATE members. Tested 660 schedules and 660 upstream readbacks. Paused before release review. No extraction. |
+| 18 | `zip` | In progress | jiayaoqijia / claude-finish | Seekable ZIP32 reads and incremental writes with stored and DEFLATE members. Tested 660 schedules and 660 upstream readbacks. Final review under way. |
 
 ## Images and audio
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 19 | [hound-rattle](https://github.com/jiayaoqijia/hound-rattle) | Listed | jiayaoqijia | PCM and float WAVE streams. Integer conversion, RIFF sizes and frame offsets proved. Stream I/O tested in both directions. No compression or RF64. |
-| 20 | `gif` | In progress | jiayaoqijia / gif-frames | Indexed GIF frame reader and writer. Tested 512 frames in both directions. Both writers had the same 18 strict-reader rejections across 128 streams. Paused before release review. |
-| 21 | `png` | Open | — | — |
+| 20 | `gif` | In progress | jiayaoqijia / claude-finish | Indexed GIF frame reader and writer. Tested 512 frames in both directions. Final review under way. |
+| 21 | `png` | In progress | jiayaoqijia / claude-media | Claimed 23 Dec. Main use: PNG decoding of all color types and depths, with Adam7, and encoding. Existing ports cover 8-bit decoding and an RGB codec. |
 | 22 | `claxon` | Open | — | — |
 | 23 | `zune-jpeg` | Open | — | — |
 | 24 | `image-webp` | Open | — | — |
@@ -55,14 +55,14 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 25 | `chacha20poly1305` | In progress | jiayaoqijia / claude-aead | Claimed 22 Dec. Main use: ChaCha20-Poly1305 and XChaCha20-Poly1305 sealing and opening, with rejection of altered messages. |
-| 26 | `aes-gcm` | Open | — | Check overlap with openssl-rattle. |
+| 26 | `aes-gcm` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec. Main use: AES-GCM sealing and opening, with rejection of altered messages. |
 | 27 | `rand_chacha` | Open | — | — |
 | 28 | `aes-gcm-siv` | Open | — | — |
 | 29 | `p384` | Open | — | — |
 | 30 | `subtle` | Open | — | Value semantics only. No timing claim. |
 | 31 | `bcrypt` | Open | — | — |
 | 32 | `sm3` | In progress | jiayaoqijia / claude-ciphers | Claimed 22 Dec. Main use: SM3 hashing of whole and streamed input. |
-| 33 | `sm4` | Open | — | — |
+| 33 | `sm4` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec. Main use: SM4 block encryption and decryption. |
 | 34 | `hpke` | Open | — | — |
 | 35 | `vsss-rs` | Open | — | — |
 | 36 | `rsa` | Open | — | — |
@@ -94,7 +94,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 52 | `heapless` | Open | — | — |
 | 53 | `ringbuf` | Open | — | — |
 | 54 | `bitvec` | Open | — | Distinct from bit-vec. |
-| 55 | `radix_trie` | Open | — | — |
+| 55 | `radix_trie` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: trie map with insertion, lookup, removal and prefix queries. |
 | 56 | `fst` | Open | — | — |
 | 57 | `petgraph` | Open | — | — |
 | 58 | `hashbrown` | In progress | jiayaoqijia / claude-collections | Claimed 22 Dec. Main use: Hash map and set with insertion, lookup, removal and iteration. |
@@ -107,7 +107,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 63 | `unicode-width` | Open | — | — |
+| 63 | `unicode-width` | In progress | jiayaoqijia / claude-unicode | Claimed 23 Dec. Main use: display width of characters and strings. |
 | 64 | `bstr` | Open | — | — |
 | 65 | `encoding_rs` | Open | — | — |
 | 66 | `similar` | In progress | jiayaoqijia / claude-diff | Claimed 22 Dec. Main use: Line, word and character diffs with ratios and unified output. |
@@ -131,7 +131,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 76 | `bech32` | Open | — | — |
-| 77 | `borsh` | Open | — | — |
+| 77 | `borsh` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec. Main use: Borsh encoding and decoding of primitive and composite types. |
 | 78 | `rs_merkle` | Open | — | — |
 | 79 | `bip39` | Open | — | — |
 | 80 | `bip32` | Open | — | — |
