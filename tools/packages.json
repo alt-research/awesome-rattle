@@ -209,6 +209,13 @@
     "target": "//gimli:gimli",
     "url": "https://github.com/jiayaoqijia/gimli-rattle"
   },
+  "goblin-rattle": {
+    "module": "goblin_rattle",
+    "revision": "c9e58ba3a0f1ac6055ab577e518cd90c66a6a18c",
+    "skill_sha256": "29290615a5e83cea3298f2e2f162348aa70b2e75b4bc0c636b6a9891eaff55d3",
+    "target": "//goblin:goblin",
+    "url": "https://github.com/jiayaoqijia/goblin-rattle"
+  },
   "hdrhistogram-rattle": {
     "module": "hdrhistogram_rattle",
     "revision": "8b6e6b2edd92e7a854ddd9b3a88f1b0682877335",
