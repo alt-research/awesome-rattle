@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-101-0969da" alt="Libraries: 101"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-86_of_101-1a7f37" alt="Core behavior proved in 86 of 101 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-102-0969da" alt="Libraries: 102"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-87_of_102-1a7f37" alt="Core behavior proved in 87 of 102 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -72,7 +72,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **86 libraries (85%)** — The proofs show that each core function returns the result its specification defines.
+  **87 libraries (85%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **10 libraries (10%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -202,6 +202,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [postcard-rattle](https://github.com/jiayaoqijia/postcard-rattle) | 🟢&nbsp;Core | Postcard codecs for signed and unsigned 64-bit integers, byte slices and UTF-8 strings. |
 | [qoi-rattle](https://github.com/jiayaoqijia/qoi-rattle) | 🟢&nbsp;Core | QOI image encoding and decoding for packed RGB and RGBA, including runs and color differences. |
 | [qpack-rattle](https://github.com/jiayaoqijia/qpack-rattle) | 🟢&nbsp;Core | Stateless QPACK header compression for HTTP/3 with the RFC 9204 static table and Huffman coding. |
+| [quick-xml-rattle](https://github.com/jiayaoqijia/quick-xml-rattle) | 🟢&nbsp;Core | Pull UTF-8 XML events from slices or chunks, resolve namespaces and write bounded output. No full document validation. Deep or wide inputs can take quadratic time. |
 | [rand_core-rattle](https://github.com/jiayaoqijia/rand_core-rattle) | 🟢&nbsp;Core | Random-generator traits, seed expansion, and block buffering. It makes no random numbers itself. |
 | [rattle-machine-learning](https://github.com/alexvresearch/rattle-machine-learning) | 🟠&nbsp;Specific | Classical ML with preprocessing, estimators, and cross-validation. <!-- site-details: Classical machine learning with preprocessing, estimators, and cross-validation. Proofs cover fold indexing. --> |
 | [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf) | 🟠&nbsp;Partial | Protobuf wire decoder with a proof for variable-length integers. <!-- site-details: Protocol Buffers wire decoder with a result proof for variable-length integers and reference tests for message traversal. --> |

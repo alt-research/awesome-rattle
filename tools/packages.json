@@ -405,6 +405,13 @@
     "target": "//qpack:qpack",
     "url": "https://github.com/jiayaoqijia/qpack-rattle"
   },
+  "quick-xml-rattle": {
+    "module": "quick_xml_rattle",
+    "revision": "df0a220f3c3c2bc11e0ca26f8f8f6ace6707ef8a",
+    "skill_sha256": "12823cb26b922164b9cabf0ae66c0c3de1c7f0fa6cce60cbf436b3d7348fc14f",
+    "target": "//quick_xml:quick_xml",
+    "url": "https://github.com/jiayaoqijia/quick-xml-rattle"
+  },
   "rand_core-rattle": {
     "module": "rand_core_rattle",
     "revision": "74a3f5b05d9cadef9fad6bc65a4d03a07a1afc23",
