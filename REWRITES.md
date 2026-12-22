@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **3 listed · 4 in progress · 91 open · 2 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **3 listed · 4 in progress · 90 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -18,11 +18,11 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 1 | [cookie](https://github.com/jiayaoqijia/cookie-rattle) | Listed | jiayaoqijia | Single strict cookie pair. |
 | 2 | [mime](https://github.com/jiayaoqijia/mime-rattle) | Listed | jiayaoqijia | Parameter-free media type. |
 | 3 | [hickory-proto](https://github.com/jiayaoqijia/hickory-proto-rattle) | Listed | jiayaoqijia | DNS header only. |
-| 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Proved packet layout, handshake ACK processing and CRYPTO retransmission for a QUIC v1 client. Tested protected streams against a quinn-proto server under handshake loss and reordering. The server port and broader coverage remain. |
-| 5 | `h2` | Open | — | HTTP/2 streams and framing. |
-| 6 | `tungstenite` | In progress | jiayaoqijia / ws-stream | WebSocket client and server handshakes, message I/O, buffering and close handling over a byte stream. |
-| 7 | `quick-xml` | In progress | jiayaoqijia / xml-events | Streaming XML reader and writer with pull events, attributes and namespace resolution. |
-| 8 | `wasmparser` | In progress | jiayaoqijia / wasm-reader | Incremental WebAssembly binary parsing, payload and operator readers, and validation. |
+| 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Proved per-path amplification accounting and server confirmation with matching transport parameters. Tested protected QUIC v1 streams in both roles against quinn-proto under loss and reordering. Shared path recovery and resource limits remain. |
+| 5 | `h2` | Check first | — | Compare the Rust crate’s API with the existing [HTTP/2 client and server](https://github.com/by77er/rattle-h2) before claiming. |
+| 6 | `tungstenite` | In progress | jiayaoqijia / ws-stream | Proved WebSocket frame and message handling for a profile without extensions. Compared 2,562 streams with tungstenite and tested partial I/O. HTTP upgrades and provider integration remain. |
+| 7 | `quick-xml` | In progress | jiayaoqijia / xml-events | Proved XML event boundaries and raw attribute parsing. Streaming input, namespaces and writer coverage remain. |
+| 8 | `wasmparser` | In progress | jiayaoqijia / wasm-reader | Proved incremental core module framing and bounds for a subset of operator reads. Broader parsing and module validation remain. |
 | 9 | `object` | Open | — | Object file reading and writing. |
 | 10 | `goblin` | Open | — | Binary format parsing. |
 | 11 | `gimli` | Open | — | DWARF data. |
