@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-111-0969da" alt="Libraries: 111"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-88_of_111-1a7f37" alt="Core behavior proved in 88 of 111 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-112-0969da" alt="Libraries: 112"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-89_of_112-1a7f37" alt="Core behavior proved in 89 of 112 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -72,7 +72,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **88 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
+  **89 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **18 libraries (16%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -171,6 +171,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [unicode-ident-rattle](https://github.com/jiayaoqijia/unicode-ident-rattle) | 🟢&nbsp;Core | Unicode rules for characters that begin or continue identifiers. |
 | [unicode-normalization-rattle](https://github.com/jiayaoqijia/unicode-normalization-rattle) | 🟢&nbsp;Core | Canonical and compatibility normalization for Unicode strings. |
 | [unicode-segmentation-rattle](https://github.com/jiayaoqijia/unicode-segmentation-rattle) | 🟢&nbsp;Core | Cuts text into grapheme clusters, words and sentences by Unicode Standard Annex 29, for Unicode 18. |
+| [unicode_categories-rattle](https://github.com/jiayaoqijia/unicode_categories-rattle) | 🟢&nbsp;Core | General categories of all Unicode 9 characters: letters, digits, marks, punctuation, symbols and separators. |
 | [url-rattle](https://github.com/jiayaoqijia/url-rattle) | 🟢&nbsp;Core | Absolute HTTP and HTTPS URLs in a restricted ASCII grammar with stable serialization. |
 | [utf8parse-rattle](https://github.com/jiayaoqijia/utf8parse-rattle) | 🟢&nbsp;Core | Incremental UTF-8 decoding one byte at a time. |
 

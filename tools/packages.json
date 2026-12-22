@@ -671,6 +671,13 @@
     "target": "//unicode_segmentation:unicode_segmentation",
     "url": "https://github.com/jiayaoqijia/unicode-segmentation-rattle"
   },
+  "unicode_categories-rattle": {
+    "module": "unicode_categories_rattle",
+    "revision": "f283c8e048c4dacedd92370272437be0f943b5a3",
+    "skill_sha256": "b55bde1d03669140b3fc7fd38eb82db2dc205934ff3c3774b1c5a5ce2b3900de",
+    "target": "//unicode_categories:unicode_categories",
+    "url": "https://github.com/jiayaoqijia/unicode_categories-rattle"
+  },
   "url-rattle": {
     "module": "url_rattle",
     "revision": "7078a77e501a18add2a8512df06ef226b4eea200",

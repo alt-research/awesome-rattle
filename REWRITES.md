@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **14 listed · 18 in progress · 64 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **15 listed · 17 in progress · 64 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -164,4 +164,4 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 97 | `itertools` | Open | — | — |
 | 98 | `rand_pcg` | Open | — | — |
 | 99 | `pathdiff` | Open | — | — |
-| 100 | `unicode_categories` | In progress | jiayaoqijia / claude-unicode | Claimed 22 Dec. Main use: General category tests for every character. |
+| 100 | [unicode_categories-rattle](https://github.com/jiayaoqijia/unicode_categories-rattle) | Listed | jiayaoqijia | All 35 questions of the crate proved for every character, on its Unicode 9 data. |
