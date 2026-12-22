@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **8 listed · 6 in progress · 83 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **10 listed · 4 in progress · 83 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -18,11 +18,11 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 1 | [cookie](https://github.com/jiayaoqijia/cookie-rattle) | Listed | jiayaoqijia | Single strict cookie pair. |
 | 2 | [mime](https://github.com/jiayaoqijia/mime-rattle) | Listed | jiayaoqijia | Parameter-free media type. |
 | 3 | [hickory-proto](https://github.com/jiayaoqijia/hickory-proto-rattle) | Listed | jiayaoqijia | DNS header only. |
-| 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Confirmed stream input uses shared recovery and receipt budgets. Ran 1,102 retry cases and 15 protected exchanges. Reusable endpoint integration remains. |
+| 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Checked input budgets and both handshake confirmation transitions. Tested 15 protected exchanges. Reusable endpoint integration remains. |
 | 5 | `h2` | Check first | — | Compare the Rust crate’s API with the existing [HTTP/2 client and server](https://github.com/by77er/rattle-h2) before claiming. |
 | 6 | [tungstenite-rattle](https://github.com/jiayaoqijia/tungstenite-rattle) | Listed | jiayaoqijia | WebSocket client and server. Frame and message transitions proved. HTTP upgrades and partial I/O tested, without TLS or extensions. |
 | 7 | [quick-xml-rattle](https://github.com/jiayaoqijia/quick-xml-rattle) | Listed | jiayaoqijia | UTF-8 XML pull reader and bounded writer. Namespace and event transitions proved. Chunk partitions tested. No full document validation. |
-| 8 | `wasmparser` | In progress | jiayaoqijia / wasm-reader | Added tables, element segments, indirect calls and branch tables to the incremental core module reader and validator. Ran 72,430 comparisons and checked two expected differences. Release checks remain. |
+| 8 | [wasmparser-rattle](https://github.com/jiayaoqijia/wasmparser-rattle) | Listed | jiayaoqijia | Incremental WebAssembly core reader. Parser transitions and bounded scalar validation proved. Upstream agreement tested. No components or SIMD. |
 | 9 | [object-rattle](https://github.com/jiayaoqijia/object-rattle) | Listed | jiayaoqijia | Read ELF, thin Mach-O, COFF and PE metadata. Write x86 ELF and COFF data objects. Selected records proved. Traversal and multi-section layout tested. |
 | 10 | [goblin-rattle](https://github.com/jiayaoqijia/goblin-rattle) | Listed | jiayaoqijia | Inspect archive members and ELF, Mach-O and PE metadata. Selected records proved. Table assembly and name lookup tested. No loader. |
 | 11 | [gimli-rattle](https://github.com/jiayaoqijia/gimli-rattle) | Listed | jiayaoqijia | Read and write DWARF trees and source line programs. Selected records, line arithmetic and framing proved. Tree assembly and program execution tested. |
@@ -31,10 +31,10 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 12 | `weezl` | In progress | jiayaoqijia / lzw-stream | Incremental LZW encoding and decoding. Rust decoded all 984 outputs, including 24 with different compressed bytes. Release checks remain. |
-| 13 | `tar` | In progress | jiayaoqijia / tar-stream | Streaming ustar reads and writes for regular files and directories. Tested 65 archives across 11 input schedules. No filesystem extraction. |
-| 14 | `miniz_oxide` | In progress | jiayaoqijia / deflate-stream | Resume raw DEFLATE and zlib compression and decompression across caller buffers. Track bytes consumed and written, flushing, reset and bounded output. |
-| 15 | `bzip2` | In progress | jiayaoqijia / bz-decoder | Decode bzip2 data with block and stream checksums and a caller-supplied output limit. Decoder profile only. |
+| 12 | [weezl-rattle](https://github.com/jiayaoqijia/weezl-rattle) | Listed | jiayaoqijia | Raw LZW encoding and decoding. Dictionary steps, width changes and packing proved. Buffer handling tested. No image containers. |
+| 13 | `tar` | In progress | jiayaoqijia / tar-stream | Streaming tar reads and writes. The reader accepts GNU headers, local PAX metadata and binary fields. Field and framing proofs, 1,419 replay cases. No extraction. |
+| 14 | `miniz_oxide` | In progress | jiayaoqijia / deflate-stream | Raw DEFLATE and zlib streams in caller buffers. Proved bit operations, Huffman construction and history updates. Tested 2,640 decode schedules and 660 round trips. |
+| 15 | `bzip2` | In progress | jiayaoqijia / bz-decoder | Checked move-to-front, run expansion steps and CRC updates. Tested bounded decoding against Rust, including concatenated streams. Block sort reversal is tested only. |
 | 16 | `lzma-rs` | Open | — | Start with decoding. |
 | 17 | `ruzstd` | Check first | — | Check existing Zstandard decoders for overlap. |
 | 18 | `zip` | Open | — | — |
