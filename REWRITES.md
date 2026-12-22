@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **59 listed · 26 in progress · 7 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **60 listed · 25 in progress · 7 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -157,7 +157,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | ---: | --- | --- | --- | --- |
 | 91 | [data-encoding-rattle](https://github.com/jiayaoqijia/data-encoding-rattle) | Listed | jiayaoqijia | Text, bytes, first error and round trip proved for every alphabet of 1 to 6 bits. No line wrapping. 2.6 to 14 times slower. |
 | 92 | [base32-rattle](https://github.com/jiayaoqijia/base32-rattle) | Listed | jiayaoqijia | Exact text, bytes and errors proved for all alphabets. The round trip for every input is tested. |
-| 93 | `base62` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, after data-encoding. Main use: numbers and bytes in base 62. |
+| 93 | [base62-rattle](https://github.com/jiayaoqijia/base62-rattle) | Listed | jiayaoqijia | Encoding, decoding, each error and the round trip proved for both alphabets. No generic arguments or fmt and io writers. |
 | 94 | [base16ct-rattle](https://github.com/jiayaoqijia/base16ct-rattle) | Listed | jiayaoqijia | All functions proved, with the exact error for every refused text. Timing is not proved. |
 | 95 | `bitstream-io` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, after base62. Main use: reading and writing bits in both orders. |
 | 96 | `smallstr` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, after bitstream-io. Main use: short strings kept inline. |
