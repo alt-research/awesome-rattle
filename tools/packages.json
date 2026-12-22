@@ -517,6 +517,13 @@
     "target": "//p256:p256",
     "url": "https://github.com/jiayaoqijia/p256-rattle"
   },
+  "parity-scale-codec-rattle": {
+    "module": "parity_scale_codec_rattle",
+    "revision": "d3eaf9b5570082fa72ce467ebb485e1397726f89",
+    "skill_sha256": "2663aae8620649ae909be1ad8772cd9de6ccc46b695811bf5b35add7865ced62",
+    "target": "//parity_scale_codec:parity_scale_codec",
+    "url": "https://github.com/jiayaoqijia/parity-scale-codec-rattle"
+  },
   "pathdiff-rattle": {
     "module": "pathdiff_rattle",
     "revision": "bc2ca156f26bcc43842a32a167c9f752a74bcfef",
