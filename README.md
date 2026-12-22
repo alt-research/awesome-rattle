@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-129-0969da" alt="Libraries: 129"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-103_of_129-1a7f37" alt="Core behavior proved in 103 of 129 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-130-0969da" alt="Libraries: 130"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-104_of_130-1a7f37" alt="Core behavior proved in 104 of 130 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **103 libraries (80%)** — The proofs show that each core function returns the result its specification defines.
+  **104 libraries (80%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **21 libraries (16%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -194,6 +194,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | --- | --- | --- |
 | [alloy-rlp-rattle](https://github.com/jiayaoqijia/alloy-rlp-rattle) | 🟢&nbsp;Core | Canonical RLP encoding and decoding for Ethereum. <!-- site-details: Reads and writes RLP, the encoding of Ethereum’s transactions and blocks, and accepts only the one valid encoding of a value. The derive macros are missing. --> |
 | [base16ct-rattle](https://github.com/jiayaoqijia/base16ct-rattle) | 🟢&nbsp;Core | Hexadecimal encoding and decoding written without branches on the data, in lower, upper and mixed case. Timing is not proved. |
+| [base32-rattle](https://github.com/jiayaoqijia/base32-rattle) | 🟢&nbsp;Core | Base32 encoding and decoding in eleven alphabets, RFC 4648, Crockford and Nix among them. The general round trip is tested. |
 | [base64-rattle](https://github.com/jiayaoqijia/base64-rattle) | 🟢&nbsp;Core | SIMD Base64 encoding and decoding. |
 | [borsh-rattle](https://github.com/jiayaoqijia/borsh-rattle) | 🟢&nbsp;Core | Borsh encoding and decoding of integers, strings, vectors, options, results, byte arrays and small tuples. No derive macros, floats or maps. |
 | [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle) | 🟢&nbsp;Core | Base58 with checksums. Variable-time. Use public inputs. <!-- site-details: Base58 text for Bitcoin addresses, Solana keys, and similar formats, with checksums. Not constant-time, so not for secret keys. --> |

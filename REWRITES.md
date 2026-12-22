@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **32 listed · 23 in progress · 38 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **33 listed · 22 in progress · 38 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -156,7 +156,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 91 | `data-encoding` | Open | — | — |
-| 92 | `base32` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, next in its lane. Main use: Base32 of RFC 4648 and Crockford, both ways. |
+| 92 | [base32-rattle](https://github.com/jiayaoqijia/base32-rattle) | Listed | jiayaoqijia | Exact text, bytes and errors proved for all alphabets. The round trip for every input is tested. |
 | 93 | `base62` | Open | — | — |
 | 94 | [base16ct-rattle](https://github.com/jiayaoqijia/base16ct-rattle) | Listed | jiayaoqijia | All functions proved, with the exact error for every refused text. Timing is not proved. |
 | 95 | `bitstream-io` | Open | — | — |
