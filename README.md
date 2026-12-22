@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-134-0969da" alt="Libraries: 134"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-106_of_134-1a7f37" alt="Core behavior proved in 106 of 134 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-135-0969da" alt="Libraries: 135"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-107_of_135-1a7f37" alt="Core behavior proved in 107 of 135 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **106 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
+  **107 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **23 libraries (17%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -220,6 +220,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [ipnet-rattle](https://github.com/jiayaoqijia/ipnet-rattle) | 🟢&nbsp;Core | IPv4 and IPv6 prefix, host, and subnet operations. <!-- site-details: IPv4 and IPv6 networks such as 10.0.0.0/8: which addresses they have, their hosts and subnets, and merging lists of them. --> |
 | [itoa-rattle](https://github.com/jiayaoqijia/itoa-rattle) | 🟢&nbsp;Core | Format integers as decimal text. |
 | [leb128-rattle](https://github.com/jiayaoqijia/leb128-rattle) | 🟢&nbsp;Core | Encode and decode variable-length integers in LEB128. |
+| [lexical-core-rattle](https://github.com/jiayaoqijia/lexical-core-rattle) | 🟢&nbsp;Core | Integers up to 64 bits and floats, read from decimal text and written to it, with exact errors and their places. Default format only. |
 | [lz4_flex-rattle](https://github.com/jiayaoqijia/lz4_flex-rattle) | 🟢&nbsp;Core | Raw LZ4 blocks with bounded decoding and overlapping matches. |
 | [miniz_oxide-rattle](https://github.com/jiayaoqijia/miniz_oxide-rattle) | 🟠&nbsp;Partial | Raw DEFLATE and zlib streams. Huffman construction, bit operations and history updates proved. Rust buffer coordination tested. Fixed-code encoder only. |
 | [num-bigint-rattle](https://github.com/jiayaoqijia/num-bigint-rattle) | 🟢&nbsp;Core | Arbitrary-precision integer arithmetic. Not constant-time, so not for secret keys. |

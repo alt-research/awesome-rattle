@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **37 listed · 20 in progress · 36 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **38 listed · 19 in progress · 36 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -79,7 +79,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 42 | `num-rational` | Open | — | — |
 | 43 | `ryu` | Check first | — | Covered by [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle): the same shortest texts apart from the plus sign in an exponent. Decide whether a second port is useful. |
 | 44 | `fast-float2` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec. Main use: correctly rounded parsing of decimal text to f64 and f32. |
-| 45 | `lexical-core` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec. Main use: reading and writing integers and floats as text. |
+| 45 | [lexical-core-rattle](https://github.com/jiayaoqijia/lexical-core-rattle) | Listed | jiayaoqijia | Reading and writing of integers up to 64 bits, f32 and f64 proved, with the errors and their places. Default decimal format only. |
 | 46 | `rust_decimal` | In progress | jiayaoqijia / claude-time | Claimed 23 Dec. Main use: 96-bit decimal numbers for money, with rounding and text. |
 | 47 | `ordered-float` | Open | — | — |
 | 48 | `crypto-bigint` | In progress | jiayaoqijia / claude-bigint | Claimed 22 Dec. Main use: Fixed-size unsigned integers with modular and Montgomery arithmetic. |
