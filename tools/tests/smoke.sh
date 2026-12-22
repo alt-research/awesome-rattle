@@ -7,7 +7,8 @@ test -f "$compiler/MODULE.bazel"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 cd "$work"
-"$pkg" new demo --rattle "$compiler"
+export RATTLE_HOME="$compiler" RATTLE_BIN="$work/bin"
+"$pkg" new demo
 "$pkg" new example-lib --lib --rattle "$compiler"
 for dir in demo example-lib; do
     if [[ -n "${RATTLE_TEST_CACHE:-}" ]]; then
@@ -22,16 +23,22 @@ done
     sed -i '/fn main() {/a\    assert!(adler2::adler32_slice(b"Wikipedia") == 0x11e6_0398);' main.rt
     "$pkg" build
     "$pkg" run --locked | grep -Fx '20 + 22 = 42'
+    "$pkg" install --dry-run
+    test ! -e "$RATTLE_BIN/demo"
+    "$pkg" install --locked
+    sha256sum "$RATTLE_BIN/demo" > "$work/before"
     cp main.rt "$work/original.rt"
     sed -i 's/a as u16 + b as u16/a as u16 + 0/' main.rt
-    if "$pkg" build --locked > "$work/mutation.log" 2>&1; then
+    if "$pkg" install --locked --force > "$work/mutation.log" 2>&1; then
         echo "unexpected success with the wrong sum" >&2
         exit 1
     fi
     grep -m1 'goal returns.*a + b' "$work/mutation.log"
+    sha256sum -c "$work/before"
     cp "$work/original.rt" main.rt
-    "$pkg" build --locked
+    "$pkg" install //:demo --locked --force
     bazel clean --expunge
+    "$RATTLE_BIN/demo" | grep -Fx '20 + 22 = 42'
 )
 (
     cd example-lib

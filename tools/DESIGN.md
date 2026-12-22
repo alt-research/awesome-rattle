@@ -22,3 +22,9 @@ The initial implementation supports a single public target per package and one r
 - [Conservative updates](https://doc.rust-lang.org/cargo/commands/cargo-update.html) preserve unrelated pins. Previewing and committing use the same validation and rendering path. The manager selects reviewed Git revisions from the catalog. Bazel still resolves the transitive graph.
 - [Versioned metadata](https://doc.rust-lang.org/cargo/commands/cargo-metadata.html) serves editors and automation. The CLI uses the project lock and reports missing proof labels on historical pins. MCP has no project filesystem access and describes the current catalog only.
 - [Locked builds](https://doc.rust-lang.org/cargo/commands/cargo-build.html) matter at two levels. The CLI checks the Rattle lock on every invocation of build or run. The additional locked flag makes Bazel check its own resolution data. Neither file captures the entire compiler environment or certifies a proof.
+
+## Installing commands
+
+[Go install](https://go.dev/ref/mod#go-install) can fetch a command at a revision independently of the caller's project. Here the Go module embeds the CLI sources and both catalog inputs in the same revision. A private temporary directory lets the same Python loader and optional MCP server work from a checkout or an installed snapshot. The standalone Linux distribution freezes the CLI with its interpreter.
+
+For a user's Rattle binary, `install` uses one Bazel build and its [build event stream](https://bazel.build/remote/bep). Following the selected target's output group avoids looking for stale binaries by name or relying on convenience symlinks. The installer stages a copy next to the destination before publishing it. Neither a rule name nor a file signature authenticates a toolchain. Use trusted BUILD files, settings and caches.

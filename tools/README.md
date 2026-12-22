@@ -2,9 +2,43 @@
 
 Find a Rattle library by what it does, inspect its proof scope and add a pinned Bazel dependency. The [catalog](../README.md#libraries) supplies the descriptions and proof labels. [Package metadata](packages.json) adds exact commits, public targets and skill digests. Entries marked **catalog only** remain searchable.
 
-The CLI uses Python 3.10+ and its standard library. Search, planning and project edits work offline. Bazel fetches source at build time. Installing a library skill downloads one file.
+## Install the manager
 
-## Try it
+With Go 1.23+ and Python 3.10+ on Linux or macOS, install a snapshot of the CLI and its catalog. The launcher uses `python3` from your PATH. You can run it outside a checkout.
+
+```sh
+mkdir -p "$HOME/.local/bin"
+export PATH="$HOME/.local/bin:$PATH"
+GOBIN="$HOME/.local/bin" go install github.com/alt-research/awesome-rattle/cmd/rattle-pkg@latest
+rattle-pkg search checksum
+```
+
+Repeat the install command for the latest Go release. Use `@master` for the newest catalog on the default branch. For a fixed version, replace `@latest` with `@` followed by a reviewed commit. `update` selects from the installed snapshot. It never fetches a newer catalog.
+
+The standalone Linux x86-64 build includes Python and the catalog. It runs without Go or a system Python. For MCP use the Go launcher with an activated environment containing the SDK, or use the checkout below. Neither distribution bundles the Rattle compiler or Bazel.
+
+## Install a Rattle program
+
+On x86-64 Linux with Bazel and a bootstrapped Rattle checkout, set `RATTLE_HOME` once to the absolute path of its inner module. The starter records this path. Use `--rattle` for a project-specific path, including a relative path for a shared project.
+
+```sh
+export RATTLE_HOME="$HOME/rattle/rattle"
+rattle-pkg new hello
+cd hello
+rattle-pkg install
+hello
+```
+
+The installed program prints `20 + 22 = 42`. For a real application, use `rattle-pkg add NAME` and import the library in your source. The starter wires its labels into BUILD. `install` checks the managed files, runs a Bazel build that compiles and links the program, and copies the resulting executable. It never runs the program. Only build trusted projects and dependencies.
+
+- Choose the destination with `--bin-dir DIR`, then `RATTLE_BIN`, then `~/.local/bin`. The command prints a PATH hint when needed and never edits your shell configuration.
+- Preview with `rattle-pkg install --dry-run`. Use `--force` to replace an existing regular file after a successful build. An ordinary installed file survives `bazel clean`.
+- Use `rattle-pkg install --locked --force` for a rebuild once the Bazel lock exists. With `--json` before the command, stdout contains the install plan or result and Bazel logs go to stderr.
+- In an initialized project with its own BUILD rules, specify one direct local binary, such as `rattle-pkg install //example:example`. Libraries, aliases, `.dev` targets, target patterns and remote package names are unsupported. The installer expects the Rattle `_binary` rule and one local executable ELF output. It does not bundle runfiles, shared libraries or data files.
+
+## Try the checkout
+
+The checkout CLI needs Python 3.10+ and the standard library. With an installed manager, use `pkg=rattle-pkg` instead of the first two commands. Search, planning and project edits work offline. Bazel fetches source at build time. Installing a library skill downloads one file.
 
 ```sh
 git clone https://github.com/alt-research/awesome-rattle.git
@@ -65,7 +99,7 @@ Commit the managed files alongside your root module, BUILD file and applicable B
 | `sync` | Apply the manifest and regenerate declarations. Retain pins for existing names. |
 | `check` | Compare manifest, lock, source identities and generated declarations without writing. |
 | `outdated` | Preview differences between locked pins and this catalog, including metadata changes. |
-| `update [NAME ...]` | Refresh selected pins, or all if omitted, from this checkout of Awesome Rattle. |
+| `update [NAME ...]` | Refresh selected pins, or all if omitted, from the active catalog snapshot. |
 
 Use `--dry-run` with `add`, `remove`, `sync` or `update`. The preview validates the same declarations as the write and lists the files that would change. `--json` before the command returns before/after pins. Unchanged files keep their timestamps.
 
@@ -83,7 +117,7 @@ Use `--dry-run` with `add`, `remove`, `sync` or `update`. The preview validates 
 
 `--locked` on `build` or `run` additionally requires an existing `MODULE.bazel.lock` and uses [Bazel’s error mode](https://bazel.build/external/lockfile#lockfile-usage). Run an ordinary build to populate that file after a reviewed dependency change. This mode can still fetch sources.
 
-Pull and review catalog changes before updating. The CLI does not resolve version ranges, publish releases, pin the compiler or replace Bazel's transitive dependency resolution. Keep the catalog revision with your project records. Old locks require entries with the same names and sources. `check` permits historical commits. Review lockfile changes and upstream code independently. A consistent lockfile can still point to untrusted code.
+Pull and review catalog changes before updating. The CLI does not resolve version ranges, publish packages, pin the compiler or replace Bazel's transitive dependency resolution. Keep the catalog revision with your project records. Old locks require entries with the same names and sources. `check` permits historical commits. Review lockfile changes and upstream code independently. A consistent lockfile can still point to untrusted code.
 
 ## Skills
 
@@ -142,3 +176,19 @@ git diff --check
 ```
 
 Without the SDK the MCP test skips. On a trusted x86-64 Linux host, run `bash tools/tests/smoke.sh /absolute/path/to/rattle/rattle` for a real binary and library build, dependency import and deliberate proof failure. Project files and upstream dependencies are code inputs. Run Bazel only in a trusted build environment. This tool does no proof checking itself. The research libraries are unaudited.
+
+## Build a standalone manager
+
+From a clean checkout on Ubuntu 24.04 x86-64 with Python 3.12, its shared library and standard package notices installed, run the following in a dedicated environment. Keep the output directory outside the checkout.
+
+```sh
+python3 -m venv ../pkg-build
+. ../pkg-build/bin/activate
+python3 -m pip install pyinstaller==6.22.3
+tools/build-binary.sh ../dist
+cd ../dist
+sha256sum -c rattle-pkg-linux-amd64.sha256
+./rattle-pkg-linux-amd64 --licenses
+```
+
+Use a system with glibc compatible with the build host. The single file extracts its runtime to a temporary directory at startup. Use a writable location that permits execution. Check the bundled shared libraries against the included notices when changing the build environment.
