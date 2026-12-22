@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **46 listed · 26 in progress · 20 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **46 listed · 27 in progress · 19 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -83,7 +83,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 46 | `rust_decimal` | In progress | jiayaoqijia / claude-time | Claimed 23 Dec. Main use: 96-bit decimal numbers for money, with rounding and text. |
 | 47 | `ordered-float` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: floats with a total order, for maps and sorting. |
 | 48 | `crypto-bigint` | In progress | jiayaoqijia / claude-bigint | Claimed 22 Dec. Main use: Fixed-size unsigned integers with modular and Montgomery arithmetic. |
-| 49 | `libm` | Open | — | — |
+| 49 | `libm` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec, next in its lane. Main use: math functions without std; the exact ones proved, the others bit for bit as the crate. |
 
 ## Collections
 
