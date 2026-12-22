@@ -23,4 +23,4 @@ jobs:
           args: >-
             --no-progress --exclude-all-private --max-concurrency 6
             --timeout 20 --max-retries 2
-            README.md CONTRIBUTING.md AGENTS.md
+            README.md CONTRIBUTING.md AGENTS.md PROOF_SOURCES.md

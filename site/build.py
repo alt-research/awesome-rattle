@@ -37,7 +37,7 @@ def render(text):
 
 
 def absolute_repo_links(text):
-    for path in ("CONTRIBUTING.md", "LICENSE"):
+    for path in ("CONTRIBUTING.md", "LICENSE", "PROOF_SOURCES.md"):
         text = text.replace(f"]({path})", f"]({REPO}/blob/master/{path})")
     return text
 
