@@ -90,6 +90,13 @@
     "target": "//bytes:bytes",
     "url": "https://github.com/jiayaoqijia/bytes-rattle"
   },
+  "bzip2-rattle": {
+    "module": "bzip2_rattle",
+    "revision": "496ab7721e7ead267ce60b82c3a179e507c372e8",
+    "skill_sha256": "437b385ba08c92dd607a6210d2cc968ef374e3ae0b63c55063cc6bc8051fb24e",
+    "target": "//bz_window:bz_window",
+    "url": "https://github.com/jiayaoqijia/bzip2-rattle"
+  },
   "c-kzg-rattle": {
     "module": "c_kzg_rattle",
     "revision": "975a9844c375a53972a7b28ee39cd13f9981c0c7",

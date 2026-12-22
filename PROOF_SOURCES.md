@@ -10,6 +10,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [blake2-rattle](https://github.com/jiayaoqijia/blake2-rattle/blob/main/SOUNDNESS.md)
 - [bls12_381-rattle](https://github.com/jiayaoqijia/bls12_381-rattle/blob/main/SOUNDNESS.md)
 - [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle/blob/main/SOUNDNESS.md)
+- [bzip2-rattle](https://github.com/jiayaoqijia/bzip2-rattle/blob/496ab7721e7ead267ce60b82c3a179e507c372e8/SOUNDNESS.md)
 - [c-kzg-rattle](https://github.com/jiayaoqijia/c-kzg-rattle/blob/main/SOUNDNESS.md)
 - [ciborium-rattle](https://github.com/jiayaoqijia/ciborium-rattle/blob/main/SOUNDNESS.md)
 - [cookie-rattle](https://github.com/jiayaoqijia/cookie-rattle/blob/main/SOUNDNESS.md)
