@@ -832,6 +832,13 @@
     "target": "//substrate_bn:substrate_bn",
     "url": "https://github.com/jiayaoqijia/substrate-bn-rattle"
   },
+  "subtle-rattle": {
+    "module": "subtle_rattle",
+    "revision": "b371d9f9482bca11af2664ea64f055388fe3278d",
+    "skill_sha256": "f6633e518f6d60b0c1277fdebf650e49cae074cdad4c7802337a5aa46613640e",
+    "target": "//subtle:subtle",
+    "url": "https://github.com/jiayaoqijia/subtle-rattle"
+  },
   "tar-rattle": {
     "module": "tar_rattle",
     "revision": "2ca2cd033f768429d6df2afb65a2f6edbbfd4930",

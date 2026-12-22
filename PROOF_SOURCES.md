@@ -88,6 +88,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [sm4-rattle](https://github.com/jiayaoqijia/sm4-rattle/blob/39ca298b6e6bc56846168c00a43745a6f73ffd52/SOUNDNESS.md)
 - [snap-rattle](https://github.com/jiayaoqijia/snap-rattle/blob/main/SOUNDNESS.md)
 - [substrate-bn-rattle](https://github.com/jiayaoqijia/substrate-bn-rattle/blob/main/SOUNDNESS.md)
+- [subtle-rattle](https://github.com/jiayaoqijia/subtle-rattle/blob/b371d9f9482bca11af2664ea64f055388fe3278d/SOUNDNESS.md)
 - [tar-rattle](https://github.com/jiayaoqijia/tar-rattle/blob/2ca2cd033f768429d6df2afb65a2f6edbbfd4930/SOUNDNESS.md)
 - [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle/blob/main/SOUNDNESS.md)
 - [tinyvec-rattle](https://github.com/jiayaoqijia/tinyvec-rattle/blob/main/SOUNDNESS.md)
