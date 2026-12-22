@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **10 listed · 6 in progress · 80 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **11 listed · 6 in progress · 79 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -32,7 +32,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 12 | [weezl-rattle](https://github.com/jiayaoqijia/weezl-rattle) | Listed | jiayaoqijia | Raw LZW encoding and decoding. Dictionary steps, width changes and packing proved. Buffer handling tested. No image containers. |
-| 13 | `tar` | In progress | jiayaoqijia / tar-stream | Streaming tar reads and writes. The reader accepts GNU headers, local PAX metadata and binary fields. Field and framing proofs, 1,419 replay cases. No extraction. |
+| 13 | [tar-rattle](https://github.com/jiayaoqijia/tar-rattle) | Listed | jiayaoqijia | Streaming tar reads and writes. Header fields, alignment and accounting proved. Rust I/O and metadata handling tested. No extraction. |
 | 14 | `miniz_oxide` | In progress | jiayaoqijia / deflate-stream | Raw DEFLATE and zlib streams in caller buffers. Proved bit operations, Huffman construction and history updates. Tested 2,640 decode schedules and 660 round trips. |
 | 15 | `bzip2` | In progress | jiayaoqijia / bz-decoder | Checked move-to-front, run expansion steps and CRC updates. Tested bounded decoding against Rust, including concatenated streams. Block sort reversal is tested only. |
 | 16 | `lzma-rs` | Check first | — | Confirm upstream maintenance and compare the existing [XZ and LZMA2 implementation](https://github.com/babang1da/rattle-gz) before claiming. |
@@ -44,7 +44,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 19 | `hound` | In progress | jiayaoqijia / wave-io | Read and write WAV samples incrementally. Check PCM conversion, IEEE float bits, channel alignment and RIFF chunk sizes. |
-| 20 | `gif` | Open | — | — |
+| 20 | `gif` | In progress | jiayaoqijia / gif-frames | Read and write indexed GIF frames. Check palette bounds, interlacing, extensions and frame dimensions. |
 | 21 | `png` | Open | — | — |
 | 22 | `claxon` | Open | — | — |
 | 23 | `zune-jpeg` | Open | — | — |
