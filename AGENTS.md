@@ -9,6 +9,10 @@
 - Keep proof labels tied to the property, functions, and version described by the source. Keep the credit to [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/) for the labels first compiled there. Its Rattle page has moved here, so for new or changed classifications, link the relevant upstream proof notes and keep the summary’s attribution accurate.
 - When library entries or proof labels change, update the coverage summary, percentages, and both metrics badges in the same change. The application examples are outside the library totals.
 
+## Pull requests
+
+Open maintainer-requested pull requests ready for review by default. Use squash merge for maintainer-requested merges.
+
 ## Checking a change
 
 Run `python3 .github/scripts/check-readme.py` and `git diff --check` from the repository root. Preview the changed Markdown on GitHub and open any links you added or changed.
