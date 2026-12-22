@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **43 listed · 24 in progress · 25 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **44 listed · 23 in progress · 25 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -136,7 +136,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 79 | `bip39` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec. Main use: BIP 39 phrases from entropy and back, with checksums, and their seeds. |
 | 80 | `bip32` | Open | — | — |
 | 81 | `alloy-sol-types` | Open | — | — |
-| 82 | `parity-scale-codec` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec, in review. Main use: the SCALE codec of Substrate and Polkadot. |
+| 82 | [parity-scale-codec-rattle](https://github.com/jiayaoqijia/parity-scale-codec-rattle) | Listed | jiayaoqijia | Round trip and one encoding for each value proved for numbers, compacts, strings, lists, options and tuples. No derives, maps or floats. |
 | 83 | `poseidon` | Open | — | Select a maintained crate. |
 | 84 | `schnorrkel` | Open | — | — |
 

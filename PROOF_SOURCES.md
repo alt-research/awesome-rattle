@@ -48,6 +48,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [murmur3-rattle](https://github.com/jiayaoqijia/murmur3-rattle/blob/main/SOUNDNESS.md)
 - [object-rattle](https://github.com/jiayaoqijia/object-rattle/blob/4fbb26ad3f2336abfe82b36d6ece7e59375cbd81/SOUNDNESS.md)
 - [p256-rattle](https://github.com/jiayaoqijia/p256-rattle/blob/main/SOUNDNESS.md)
+- [parity-scale-codec-rattle](https://github.com/jiayaoqijia/parity-scale-codec-rattle/blob/d3eaf9b5570082fa72ce467ebb485e1397726f89/SOUNDNESS.md)
 - [pathdiff-rattle](https://github.com/jiayaoqijia/pathdiff-rattle/blob/bc2ca156f26bcc43842a32a167c9f752a74bcfef/SOUNDNESS.md)
 - [pem-rattle](https://github.com/jiayaoqijia/pem-rattle/blob/main/SOUNDNESS.md)
 - [png-rattle](https://github.com/jiayaoqijia/png-rattle/blob/5dd7e4e0f0daa1ca0efa98e6a4ebea223a02718d/SOUNDNESS.md)

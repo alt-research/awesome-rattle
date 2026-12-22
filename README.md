@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-140-0969da" alt="Libraries: 140"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-111_of_140-1a7f37" alt="Core behavior proved in 111 of 140 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-141-0969da" alt="Libraries: 141"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-112_of_141-1a7f37" alt="Core behavior proved in 112 of 141 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **111 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
+  **112 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **24 libraries (17%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -231,6 +231,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [num-bigint-rattle](https://github.com/jiayaoqijia/num-bigint-rattle) | 🟢&nbsp;Core | Arbitrary-precision integer arithmetic. Not constant-time, so not for secret keys. |
 | [num-traits-rattle](https://github.com/jiayaoqijia/num-traits-rattle) | 🟠&nbsp;Partial | Numeric traits for primitive and wrapping integers. Floating-point types are missing. |
 | [object-rattle](https://github.com/jiayaoqijia/object-rattle) | 🟠&nbsp;Partial | Read ELF, Mach-O, COFF and PE metadata and write x86 ELF and COFF data objects. Selected record readers and emitters are proved. File traversal and multi-section layout are tested. |
+| [parity-scale-codec-rattle](https://github.com/jiayaoqijia/parity-scale-codec-rattle) | 🟢&nbsp;Core | The SCALE codec of Substrate and Polkadot. Each value is proved to have one encoding, and nothing else to be accepted. No derives. |
 | [pem-rattle](https://github.com/jiayaoqijia/pem-rattle) | 🟢&nbsp;Core | Canonical PEM encoding and parsing for one headerless block with CRLF line endings. |
 | [percent-encoding-rattle](https://github.com/jiayaoqijia/percent-encoding-rattle) | 🟢&nbsp;Core | Percent-escape and unescape URL bytes. |
 | [png-rattle](https://github.com/jiayaoqijia/png-rattle) | 🟠&nbsp;Partial | PNG decoding of every color type and depth with Adam7, and encoding. Filters, sizes and pixels are proved, the chunk code is tested. |
