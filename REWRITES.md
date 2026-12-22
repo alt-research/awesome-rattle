@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **6 listed · 5 in progress · 86 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **6 listed · 6 in progress · 85 open · 3 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -32,7 +32,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 12 | `weezl` | In progress | jiayaoqijia / lzw-stream | Encode and decode LZW data incrementally, including GIF and TIFF bit packing. |
-| 13 | `tar` | Open | — | — |
+| 13 | `tar` | In progress | jiayaoqijia / tar-stream | Read and write tar archives incrementally. Iterate over headers and stream member bodies across arbitrary chunk boundaries. |
 | 14 | `miniz_oxide` | Open | — | Check overlap with the Rattle zlib example. |
 | 15 | `bzip2` | Open | — | Start with decoding. |
 | 16 | `lzma-rs` | Open | — | Start with decoding. |
