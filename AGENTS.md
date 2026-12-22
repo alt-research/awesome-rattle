@@ -2,6 +2,10 @@
 
 [README.md](README.md) is the catalog. This repository maintains documentation for the Rattle ecosystem. The upstream Rattle compiler and libraries have their own repositories and test suites.
 
+## Coordinating library rewrites
+
+Read the [rewrite tracker](REWRITES.md) on the latest master and check pending claims before starting a port. Use a unique work label when several contributors share a GitHub account. Claim only an open row, preserve its number and update its progress and the summary counts together. Proposed ports stay out of the library catalog and package index until reviewed.
+
 ## Editing the catalog
 
 - Follow the [contribution guide](CONTRIBUTING.md). Link to the upstream project and confirm its purpose from its documentation.
