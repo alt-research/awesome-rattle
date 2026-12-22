@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-133-0969da" alt="Libraries: 133"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-106_of_133-1a7f37" alt="Core behavior proved in 106 of 133 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-134-0969da" alt="Libraries: 134"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-106_of_134-1a7f37" alt="Core behavior proved in 106 of 134 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,13 +73,13 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **106 libraries (80%)** — The proofs show that each core function returns the result its specification defines.
+  **106 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **22 libraries (17%)** — The proofs show that some core functions return the results their specifications define.
+  **23 libraries (17%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
-  **2 libraries (2%)** — Proofs cover safe memory access, such as staying within array bounds.
+  **2 libraries (1%)** — Proofs cover safe memory access, such as staying within array bounds.
 
 See the [upstream proof notes](PROOF_SOURCES.md) for the evidence behind these labels.
 
@@ -173,6 +173,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | --- | --- | --- |
 | [aho-corasick-rattle](https://github.com/jiayaoqijia/aho-corasick-rattle) | 🟢&nbsp;Core | Search for multiple patterns in a single pass. |
 | [cookie-rattle](https://github.com/jiayaoqijia/cookie-rattle) | 🟢&nbsp;Core | Parse and write a single strict HTTP cookie pair, preserving quotes and embedded equals signs. |
+| [encoding_rs-rattle](https://github.com/jiayaoqijia/encoding_rs-rattle) | 🟠&nbsp;Partial | 33 of the 40 web encodings, UTF-8, UTF-16 and the single-byte ones, with labels, byte order marks and errors. No East Asian ones. |
 | [heck-rattle](https://github.com/jiayaoqijia/heck-rattle) | 🟢&nbsp;Core | Unicode-aware conversion between naming styles such as snake_case and CamelCase. |
 | [idna-rattle](https://github.com/jiayaoqijia/idna-rattle) | 🟠&nbsp;Partial | Punycode conversion and DNS length checks. <!-- site-details: Punycode conversion and DNS length checks. The rest of the crate, such as `domain_to_ascii`, is missing. --> |
 | [memchr-rattle](https://github.com/jiayaoqijia/memchr-rattle) | 🟢&nbsp;Core | SIMD-accelerated search for bytes and substrings. |
