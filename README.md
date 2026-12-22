@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-150-0969da" alt="Libraries: 150"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-117_of_150-1a7f37" alt="Core behavior proved in 117 of 150 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-151-0969da" alt="Libraries: 151"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-117_of_151-1a7f37" alt="Core behavior proved in 117 of 151 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,9 +73,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **117 libraries (78%)** — The proofs show that each core function returns the result its specification defines.
+  **117 libraries (77%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **28 libraries (19%)** — The proofs show that some core functions return the results their specifications define.
+  **29 libraries (19%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -136,6 +136,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | Library | Proof | Details |
 | --- | --- | --- |
 | [adler2-rattle](https://github.com/jiayaoqijia/adler2-rattle) | 🟢&nbsp;Core | Incremental Adler-32 checksums for zlib data. |
+| [ahash-rattle](https://github.com/jiayaoqijia/ahash-rattle) | 🟠&nbsp;Partial | The fallback hasher of ahash, which needs no AES instructions, and RandomState with given seeds. No random seeds or maps yet. |
 | [crc-rattle](https://github.com/jiayaoqijia/crc-rattle) | 🟢&nbsp;Core | All CRCs up to 128 bits, with a catalog of 113 algorithms. They catch accidents, not attackers. |
 | [crc32fast-rattle](https://github.com/jiayaoqijia/crc32fast-rattle) | 🟢&nbsp;Core | CRC-32 checksums for formats such as gzip and ZIP. |
 | [fnv-rattle](https://github.com/jiayaoqijia/fnv-rattle) | 🟢&nbsp;Core | FNV-1a hashing and hash-map adapters. |
