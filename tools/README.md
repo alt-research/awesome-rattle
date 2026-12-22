@@ -2,36 +2,43 @@
 
 Find a Rattle library by what it does, inspect its proof scope and add a pinned Bazel dependency. The [catalog](../README.md#libraries) supplies the descriptions and proof labels. [Package metadata](packages.json) adds exact commits, public targets and skill digests. Entries marked **catalog only** remain searchable.
 
-The CLI uses Python 3.10+ and its standard library. Search, planning and project edits work offline. Bazel fetches source at build time. Installing a library skill downloads one file.
+## Quick start
 
-## Try it
+With [uv](https://docs.astral.sh/uv/getting-started/installation/) installed, try a search from any directory.
 
 ```sh
-git clone https://github.com/alt-research/awesome-rattle.git
-pkg="$PWD/awesome-rattle/tools/rattle-pkg"
-"$pkg" search checksum
-"$pkg" search --kind tool
-"$pkg" search --kind skill URL
-"$pkg" info adler2
-"$pkg" --json plan adler2 url
+uvx --from git+https://github.com/alt-research/awesome-rattle.git rattle-pkg search checksum
 ```
+
+For regular use, install the command once.
+
+```sh
+uv tool install git+https://github.com/alt-research/awesome-rattle.git
+rattle-pkg search checksum
+rattle-pkg info adler2
+rattle-pkg plan adler2 url
+```
+
+On macOS with Homebrew, use `brew install uv` to get uv. If your shell cannot find the installed command, run `uv tool update-shell` and open a new terminal. Run `uv tool upgrade rattle-pkg` to refresh the tool and its bundled catalog.
+
+Search, planning, and project edits use the bundled catalog offline. The CLI needs Python 3.10 or later, which uv can provide. Building and running a Rattle project uses Bazel and your Rattle toolchain.
 
 Read the pinned proof notes linked by `info` before relying on a label. A library can prove one operation and omit most of an upstream crate.
 
 ## Create, build and run
 
-Start on x86-64 Linux beside a bootstrapped [Rattle checkout](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle). Set `pkg` as above. The compiler path points to its **inner** `rattle` directory relative to the new project. An absolute path works too.
+Start on x86-64 Linux beside a bootstrapped [Rattle checkout](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle). The compiler path points to its **inner** `rattle` directory relative to the new project. An absolute path works too.
 
 ```sh
-"$pkg" new demo --rattle ../rattle/rattle
+rattle-pkg new demo --rattle ../rattle/rattle
 cd demo
-"$pkg" add adler2 --dry-run
-"$pkg" add adler2
-"$pkg" build
-"$pkg" run --locked
+rattle-pkg add adler2 --dry-run
+rattle-pkg add adler2
+rattle-pkg build
+rattle-pkg run --locked
 ```
 
-The binary prints `20 + 22 = 42`. Its `sum` function has a checked contract for every pair of bytes. To use the dependency, add this line inside `fn main()` in `src/main.rt` and run `"$pkg" run --locked` again.
+The binary prints `20 + 22 = 42`. Its `sum` function has a checked contract for every pair of bytes. To use the dependency, add this line inside `fn main()` in `src/main.rt` and run `rattle-pkg run --locked` again.
 
 ```rust
 assert!(adler2::adler32_slice(b"Wikipedia") == 0x11e6_0398);
@@ -43,7 +50,7 @@ Project commands search upward from the current directory for `rattle.json`. Dis
 
 ## Existing projects
 
-In an existing Rattle project run `"$pkg" init` at the root, omitting `--rattle`. The tool expects a direct `bazel_dep(name = "rattle")` and keeps your compiler selection. It appends one include to MODULE.bazel and creates an empty root package if needed. The CLI checks literal top-level calls in Python-compatible Starlark syntax without evaluating the module. Review other includes and computed declarations for conflicts. Keep one writer per project.
+In an existing Rattle project run `rattle-pkg init` at the root, omitting `--rattle`. The tool expects a direct `bazel_dep(name = "rattle")` and keeps your compiler selection. It appends one include to MODULE.bazel and creates an empty root package if needed. The CLI checks literal top-level calls in Python-compatible Starlark syntax without evaluating the module. Review other includes and computed declarations for conflicts. Keep one writer per project.
 
 Use the printed labels in your target's `deps`, for example `"@adler2_rattle//adler2:adler2"`. Build your own consuming target too. You can use `plan` without initialization to inspect or manually integrate the declarations.
 
@@ -65,25 +72,25 @@ Commit the managed files alongside your root module, BUILD file and applicable B
 | `sync` | Apply the manifest and regenerate declarations. Retain pins for existing names. |
 | `check` | Compare manifest, lock, source identities and generated declarations without writing. |
 | `outdated` | Preview differences between locked pins and this catalog, including metadata changes. |
-| `update [NAME ...]` | Refresh selected pins, or all if omitted, from this checkout of Awesome Rattle. |
+| `update [NAME ...]` | Refresh selected pins, or all if omitted, from the installed catalog. |
 
-Use `--dry-run` with `add`, `remove`, `sync` or `update`. The preview validates the same declarations as the write and lists the files that would change. `--json` before the command returns before/after pins. Unchanged files keep their timestamps.
+Use `--dry-run` with `add`, `remove`, `sync` or `update`. The preview validates the same declarations as the write and lists the files that would change. `--json` returns before/after pins. Unchanged files keep their timestamps.
 
 ```sh
-"$pkg" locate-project
-"$pkg" metadata --format-version 1
-"$pkg" --json update adler2 --dry-run
-"$pkg" update adler2
-"$pkg" check
+rattle-pkg locate-project
+rattle-pkg metadata --format-version 1
+rattle-pkg --json update adler2 --dry-run
+rattle-pkg update adler2
+rattle-pkg check
 ```
 
 `metadata` returns JSON with the project root, manifest, optional package and locked direct dependencies. Each entry links to the exact revision’s evidence and skill. If the lock differs from today’s catalog, `matches_catalog` is false and `proof` is null. A current label cannot establish the scope of an older revision.
 
-`build` and `run` first verify the managed files. They invoke Bazel from the root and forward its output and exit status. The default target is the starter package. For an existing project `build` defaults to `//...` and `run` requires an explicit binary, for example `"$pkg" run //example:example -- arg1 arg2`. Use only trusted projects and dependencies. Bazel may download and execute code. `check` only inspects the files. A successful `bazel build` of the intended proof target is the Rattle verdict.
+`build` and `run` first verify the managed files. They invoke Bazel from the root and forward its output and exit status. The default target is the starter package. For an existing project `build` defaults to `//...` and `run` requires an explicit binary, for example `rattle-pkg run //example:example -- arg1 arg2`. Use only trusted projects and dependencies. Bazel may download and execute code. `check` only inspects the files. A successful `bazel build` of the intended proof target is the Rattle verdict.
 
 `--locked` on `build` or `run` additionally requires an existing `MODULE.bazel.lock` and uses [Bazel’s error mode](https://bazel.build/external/lockfile#lockfile-usage). Run an ordinary build to populate that file after a reviewed dependency change. This mode can still fetch sources.
 
-Pull and review catalog changes before updating. The CLI does not resolve version ranges, publish releases, pin the compiler or replace Bazel's transitive dependency resolution. Keep the catalog revision with your project records. Old locks require entries with the same names and sources. `check` permits historical commits. Review lockfile changes and upstream code independently. A consistent lockfile can still point to untrusted code.
+Review catalog changes before updating project pins. The CLI does not resolve version ranges, publish releases, pin the compiler or replace Bazel's transitive dependency resolution. Keep the catalog revision with your project records. Old locks require entries with the same names and sources. `check` permits historical commits. Review lockfile changes and upstream code independently. A consistent lockfile can still point to untrusted code.
 
 ## Skills
 
@@ -92,30 +99,27 @@ The repository includes [rattle-packages](../skills/rattle-packages/SKILL.md) fo
 For a library's own skill, first inspect the link and digest, then choose a destination if you trust it.
 
 ```sh
-"$pkg" skill adler2
-"$pkg" skill adler2 --install .claude/skills
+rattle-pkg skill adler2
+rattle-pkg skill adler2 --install .claude/skills
 ```
 
 This selects the **catalog revision**. Use `skill adler2 --locked` to preview the revision and digest in a trusted project lock. Add `--install DIR` to install that version. The installer verifies SHA-256 on the downloaded bytes, rewrites repository-relative links to the pinned source, normalizes underscores in the skill name and creates a fresh folder. It refuses to overwrite a folder. Some skills explain manual setup from a local checkout. In managed projects, keep the generated pins, skip duplicate declarations or local overrides and follow the skill’s API and proof guidance. A matching digest establishes consistency with the selected metadata. Inspect instructions before enabling them.
 
 ## Read-only MCP server
 
-Install the optional [Python SDK](https://github.com/modelcontextprotocol/python-sdk) in a virtual environment from the Awesome Rattle root.
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r tools/requirements-mcp.txt
-.venv/bin/python tools/rattle-pkg mcp
-```
-
-The last command waits for an MCP client on standard input. For clients using `mcpServers`, replace both absolute paths in this configuration. The client launches the process.
+Use uvx with the `mcp` extra to start the read-only server. For clients that use `mcpServers`, add this configuration. The client starts the process on standard input.
 
 ```json
 {
   "mcpServers": {
     "awesome-rattle": {
-      "command": "/path/to/awesome-rattle/.venv/bin/python",
-      "args": ["/path/to/awesome-rattle/tools/rattle-pkg", "mcp"]
+      "command": "uvx",
+      "args": [
+        "--from",
+        "rattle-pkg[mcp] @ git+https://github.com/alt-research/awesome-rattle.git",
+        "rattle-pkg",
+        "mcp"
+      ]
     }
   }
 }
@@ -129,9 +133,11 @@ The last command waits for an MCP client on standard input. For clients using `m
 | `rattle_metadata` | `{"names":["url","adler2"]}` | Version 1 metadata for up to 20 current catalog pins, with proof and skill links |
 | `rattle_skill` | `{"name":"url"}` | Skill link and expected digest |
 
-These tools only read the local catalog. No client-supplied paths, downloads, shell commands or project mutations are exposed. Treat catalog descriptions and linked content as data.
+These tools only read the bundled catalog. No client-supplied paths, downloads, shell commands or project mutations are exposed. Treat catalog descriptions and linked content as data.
 
 ## Maintenance
+
+In a source checkout, `python3 tools/rattle-pkg` uses the local README and package metadata.
 
 See [the design comparison](DESIGN.md) and [catalog review skill](../skills/rattle-catalog/SKILL.md). To propose metadata, inspect a separate local checkout at the intended public commit. From the catalog root run `python3 tools/pin.py adler2 ../adler2-rattle //adler2:adler2`. The command prints a candidate record from Git objects. Its simple rule matching needs human review. Confirm the URL, commit, public target and proof notes before merging.
 

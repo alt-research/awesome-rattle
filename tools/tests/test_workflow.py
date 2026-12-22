@@ -29,6 +29,14 @@ class Workflow(unittest.TestCase):
     def snapshot(self):
         return {p.name: (p.stat().st_mtime_ns, p.read_bytes()) for p in self.root.iterdir() if p.is_file()}
 
+    def test_help_and_trailing_options(self):
+        self.assertIn("rattle-pkg search checksum", self.call())
+        before = json.loads(self.call("--json", "search", "checksum", cwd=self.base))
+        after = json.loads(self.call("search", "checksum", "--json", cwd=self.base))
+        self.assertEqual(before, after)
+        manifest = self.call("locate-project", "--project", self.root, cwd=self.base)
+        self.assertEqual(manifest.strip(), str(self.root / "rattle.json"))
+
     def test_new_templates(self):
         self.assertIn("rattle_binary(", (self.root / "BUILD.bazel").read_text())
         self.assertIn("ensures", (self.root / "src/main.rt").read_text())

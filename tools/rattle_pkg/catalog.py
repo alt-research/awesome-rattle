@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 import re
 
-TOOLS = Path(__file__).resolve().parent.parent
+PACKAGE_DIR = Path(__file__).resolve().parent
+TOOLS = PACKAGE_DIR.parent
 PIN = re.compile(r"[0-9a-f]{40}")
 PACKAGE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
 MODULE = re.compile(r"[a-z][a-z0-9_]*")
@@ -30,15 +31,23 @@ def key(name):
 
 
 class Catalog:
-    def __init__(self, root=TOOLS):
-        pins = json.loads((root / "packages.json").read_text(encoding="utf-8"))
+    def __init__(self, root=None):
+        bundled = PACKAGE_DIR / "data"
+        if root is None and bundled.is_dir():
+            index = bundled / "packages.json"
+            readme = bundled / "README.md"
+        else:
+            tools = TOOLS if root is None else root
+            index = tools / "packages.json"
+            readme = tools.parent / "README.md"
+        pins = json.loads(index.read_text(encoding="utf-8"))
         if not isinstance(pins, dict):
             raise ValueError("Expected a package index object")
         self.libraries = {}
         self.items = []
         labels = {}
         section = category = ""
-        for line in (root.parent / "README.md").read_text(encoding="utf-8").splitlines():
+        for line in readme.read_text(encoding="utf-8").splitlines():
             if line.startswith("## "):
                 section = line[3:]
             if line.startswith("### "):

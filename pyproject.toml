@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rattle-pkg"
+version = "0.1.0"
+description = "Search Awesome Rattle and pin Rattle libraries for Bazel"
+readme = "tools/README.md"
+requires-python = ">=3.10"
+license = "CC0-1.0"
+license-files = ["LICENSE"]
+
+[project.urls]
+Homepage = "https://rattle.to/"
+Source = "https://github.com/alt-research/awesome-rattle"
+
+[project.scripts]
+rattle-pkg = "rattle_pkg.cli:main"
+
+[project.optional-dependencies]
+mcp = ["mcp==1.30.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["tools/rattle_pkg"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"README.md" = "rattle_pkg/data/README.md"
+"tools/packages.json" = "rattle_pkg/data/packages.json"
+
+[tool.hatch.build.targets.sdist]
+include = ["/pyproject.toml", "/LICENSE", "/README.md", "/tools/README.md", "/tools/packages.json", "/tools/rattle_pkg"]

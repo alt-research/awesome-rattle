@@ -2,6 +2,7 @@
 import argparse
 import json
 import sys
+from importlib.metadata import PackageNotFoundError, version
 
 from .catalog import Catalog, bazel, metadata
 from .workflow import create, locate, execute
@@ -9,20 +10,42 @@ from .project import Project, install_skill
 
 
 def parser():
-    p = argparse.ArgumentParser(prog="rattle-pkg", description="Browse and pin Awesome Rattle libraries")
-    p.add_argument("--json", action="store_true", help="emit structured output")
-    p.add_argument("--project", metavar="DIR", help="exact Bazel root (default search parents)")
-    commands = p.add_subparsers(dest="command", required=True)
-    search = commands.add_parser("search", help="search descriptions, names, proof labels and categories")
+    options = argparse.ArgumentParser(add_help=False, argument_default=argparse.SUPPRESS)
+    options.add_argument("--json", action="store_true", help="emit structured output")
+    options.add_argument("--project", metavar="DIR", help="select an exact project root")
+    p = argparse.ArgumentParser(
+        prog="rattle-pkg",
+        usage="%(prog)s [options] COMMAND [args]",
+        description="Find Rattle packages and pin their Bazel dependencies.",
+        epilog=(
+            "Start here:\n"
+            "  rattle-pkg search checksum\n"
+            "  rattle-pkg info adler2\n"
+            "  rattle-pkg plan adler2"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        parents=[options],
+    )
+    try:
+        release = version("rattle-pkg")
+    except PackageNotFoundError:
+        release = "(source checkout)"
+    p.add_argument("--version", action="version", version=f"%(prog)s {release}")
+    commands = p.add_subparsers(dest="command", metavar="COMMAND", required=True)
+
+    def add_command(name, help):
+        return commands.add_parser(name, help=help, parents=[options])
+
+    search = add_command("search", help="search descriptions, names, proof labels and categories")
     search.add_argument("query", nargs="*", help="all terms must match")
     search.add_argument("--kind", choices=["library", "tool", "skill", "all"], default="all")
-    info = commands.add_parser("info", help="show a library's metadata and evidence link")
+    info = add_command("info", help="show a library's metadata and evidence link")
     info.add_argument("name")
-    skill = commands.add_parser("skill", help="show the pinned skill or install it in a chosen directory")
+    skill = add_command("skill", help="show the pinned skill or install it in a chosen directory")
     skill.add_argument("name")
     skill.add_argument("--locked", action="store_true", help="use the project's revision and digest")
     skill.add_argument("--install", metavar="DIR", help="fetch, verify and write a new skill folder")
-    new = commands.add_parser("new", help="create a buildable Rattle package in a fresh directory")
+    new = add_command("new", help="create a buildable Rattle package in a fresh directory")
     new.add_argument("path")
     new.add_argument("--name", help="crate name, defaults to the directory name")
     new.add_argument("--rattle", metavar="PATH", help="compiler module path relative to the new package")
@@ -30,28 +53,28 @@ def parser():
     kind.add_argument("--lib", dest="kind", action="store_const", const="lib")
     kind.add_argument("--bin", dest="kind", action="store_const", const="bin")
     new.set_defaults(kind="bin")
-    commands.add_parser("locate-project", help="print the path to the project manifest")
-    meta = commands.add_parser("metadata", help="emit project and locked dependency metadata as JSON")
+    add_command("locate-project", help="print the path to the project manifest")
+    meta = add_command("metadata", help="emit project and locked dependency metadata as JSON")
     meta.add_argument("--format-version", type=int, default=1, choices=[1])
     for action in ("build", "run"):
-        cmd = commands.add_parser(action, help=f"verify managed files and invoke bazel {action}")
+        cmd = add_command(action, help=f"verify managed files and invoke bazel {action}")
         cmd.add_argument("--locked", action="store_true", help="also require a current Bazel lock")
         cmd.add_argument("target", nargs="?", help="local Bazel target, e.g. //example:example")
-    init = commands.add_parser("init", help="initialize a new or existing Rattle project")
+    init = add_command("init", help="initialize a new or existing Rattle project")
     init.add_argument("--rattle", metavar="PATH", help="path to the compiler module for new projects")
     for name, desc in [("plan", "preview Bazel declarations without writing"),
                        ("add", "pin new dependencies"), ("remove", "drop dependencies"),
                        ("update", "refresh selected or all pins from this catalog")]:
-        cmd = commands.add_parser(name, help=desc)
+        cmd = add_command(name, help=desc)
         cmd.add_argument("names", nargs="*" if name == "update" else "+")
         if name != "plan":
             cmd.add_argument("--dry-run", action="store_true", help="preview changes without writing")
-    commands.add_parser("outdated", help="compare project pins to this catalog")
-    commands.add_parser("list", help="list locked dependencies")
-    commands.add_parser("check", help="check local file consistency without writing")
-    sync = commands.add_parser("sync", help="apply manifest edits and regenerate Bazel declarations")
+    add_command("outdated", help="compare project pins to this catalog")
+    add_command("list", help="list locked dependencies")
+    add_command("check", help="check local file consistency without writing")
+    sync = add_command("sync", help="apply manifest edits and regenerate Bazel declarations")
     sync.add_argument("--dry-run", action="store_true", help="preview changes without writing")
-    commands.add_parser("mcp", help="start the read-only stdio MCP server")
+    add_command("mcp", help="start the read-only stdio MCP server")
     return p
 
 
@@ -148,9 +171,15 @@ def main():
             first = first[2:] if first[0] == "--project" else first[1:]
         if first[:1] == ["run"]:
             passthrough, argv = argv[sep + 1:], argv[:sep]
-    args = parser().parse_args(argv)
+    cli = parser()
+    if not argv:
+        cli.print_help()
+        return 0
+    args = cli.parse_args(argv)
+    args.json = getattr(args, "json", False)
+    args.project = getattr(args, "project", None)
     if passthrough and args.command != "run":
-        parser().error("program arguments require run")
+        cli.error("program arguments require run")
     try:
         if args.command in ("build", "run"):
             if args.json:
@@ -161,7 +190,7 @@ def main():
             try:
                 from .server import serve
             except ImportError as error:
-                raise ValueError("Install tools/requirements-mcp.txt to run the server") from error
+                raise ValueError("MCP needs the mcp extra. See the Tools README for the install command.") from error
             serve()
         else:
             data, text = run(args)
