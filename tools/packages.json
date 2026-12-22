@@ -216,6 +216,13 @@
     "target": "//csv_core:csv_core",
     "url": "https://github.com/jiayaoqijia/csv-core-rattle"
   },
+  "data-encoding-rattle": {
+    "module": "data_encoding_rattle",
+    "revision": "85cd1a673663d7343908f7ea24d91f4ea048c036",
+    "skill_sha256": "f5f50aed31602c8afae275c2877dc1d6cdf3ed395e97f1e863319f24d9fc702d",
+    "target": "//data_encoding:data_encoding",
+    "url": "https://github.com/jiayaoqijia/data-encoding-rattle"
+  },
   "ed25519-dalek-rattle": {
     "module": "ed25519_dalek_rattle",
     "revision": "602484bb0d1e89a7610787eaef8ea68465e4aa1e",
