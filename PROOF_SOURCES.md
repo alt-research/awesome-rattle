@@ -61,4 +61,5 @@ These upstream references document the scope of the proofs reported by each proj
 - [unicode-bidi-rattle](https://github.com/jiayaoqijia/unicode-bidi-rattle/blob/main/SOUNDNESS.md)
 - [unicode-segmentation-rattle](https://github.com/jiayaoqijia/unicode-segmentation-rattle/blob/main/SOUNDNESS.md)
 - [url-rattle](https://github.com/jiayaoqijia/url-rattle/blob/main/SOUNDNESS.md)
+- [weezl-rattle](https://github.com/jiayaoqijia/weezl-rattle/blob/27ef6d3fde43fc1481841620fa43e00e3c0ed7b5/SOUNDNESS.md)
 - [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md)

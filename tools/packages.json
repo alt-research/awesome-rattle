@@ -664,6 +664,13 @@
     "target": "//uuid:uuid",
     "url": "https://github.com/jiayaoqijia/uuid-rattle"
   },
+  "weezl-rattle": {
+    "module": "weezl_rattle",
+    "revision": "27ef6d3fde43fc1481841620fa43e00e3c0ed7b5",
+    "skill_sha256": "29d68f35ce854eda677ea5bfc92c7dca421dff8aba8fce12d2e9b3b8cb275d6c",
+    "target": "//weezl:weezl",
+    "url": "https://github.com/jiayaoqijia/weezl-rattle"
+  },
   "x25519-dalek-rattle": {
     "module": "x25519_dalek_rattle",
     "revision": "dfebfe20910df773034c4a8795cb7296be8b1f21",
