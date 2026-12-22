@@ -18,7 +18,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 1 | [cookie](https://github.com/jiayaoqijia/cookie-rattle) | Listed | jiayaoqijia | Single strict cookie pair. |
 | 2 | [mime](https://github.com/jiayaoqijia/mime-rattle) | Listed | jiayaoqijia | Parameter-free media type. |
 | 3 | [hickory-proto](https://github.com/jiayaoqijia/hickory-proto-rattle) | Listed | jiayaoqijia | DNS header only. |
-| 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Proved stream credit, ACK range decoding and loss timers. Tested paired plaintext streams with dropped data and ACKs. Handshake, protection and congestion control remain. |
+| 4 | `quinn-proto` | In progress | jiayaoqijia / quinn | Proved packet accounting, NewReno window updates and pacing. Tested paired plaintext streams under loss. Handshake, packet protection and interoperability remain. |
 | 5 | `h2` | Open | — | HTTP/2 streams and framing. |
 | 6 | `tungstenite` | Open | — | WebSocket handshake and messages. |
 | 7 | `quick-xml` | Open | — | Streaming XML reader and writer. |
