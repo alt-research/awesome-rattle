@@ -4,16 +4,25 @@ Find a Rattle library by what it does, inspect its proof scope and add a pinned 
 
 ## Install the manager
 
-With Go 1.23+ and Python 3.10+ on Linux or macOS, install a snapshot of the CLI and its catalog. The launcher uses `python3` from your PATH. You can run it outside a checkout.
+With Go 1.23+ and Python 3.10+ on Linux or macOS, try the catalog from any directory.
+
+```sh
+go run github.com/alt-research/awesome-rattle/cmd/rattle-pkg@latest search checksum
+```
+
+For regular use, install the launcher once.
 
 ```sh
 mkdir -p "$HOME/.local/bin"
 export PATH="$HOME/.local/bin:$PATH"
 GOBIN="$HOME/.local/bin" go install github.com/alt-research/awesome-rattle/cmd/rattle-pkg@latest
+rattle-pkg --version
 rattle-pkg search checksum
 ```
 
-Repeat the install command for the latest Go release. Use `@master` for the newest catalog on the default branch. For a fixed version, replace `@latest` with `@` followed by a reviewed commit. `update` selects from the installed snapshot. It never fetches a newer catalog.
+The launcher tries `python3` in your active environment first, then looks for compatible versioned commands such as `python3.13`. To select a specific interpreter, set `RATTLE_PYTHON` to its executable path. The Go launcher’s `--version` shows the installed module version or the checkout revision and works without Python.
+
+Repeat the install command to refresh the installed snapshot. Use `@master` for the newest catalog on the default branch. For a fixed version, replace `@latest` with `@` followed by a reviewed commit. `update` selects from the installed snapshot. It never fetches a newer catalog.
 
 The standalone Linux x86-64 build includes Python and the catalog. It runs without Go or a system Python. For MCP use the Go launcher with an activated environment containing the SDK, or use the checkout below. Neither distribution bundles the Rattle compiler or Bazel.
 

@@ -8,6 +8,7 @@ import (
 	"os/exec"
 	"os/signal"
 	"path/filepath"
+	"runtime/debug"
 	"syscall"
 
 	"github.com/alt-research/awesome-rattle"
@@ -24,10 +25,38 @@ from rattle_pkg.cli import main
 raise SystemExit(main())
 `
 
+func buildVersion() string {
+	if info, ok := debug.ReadBuildInfo(); ok {
+		if info.Main.Version != "" && info.Main.Version != "(devel)" {
+			return info.Main.Version
+		}
+		var revision, modified string
+		for _, setting := range info.Settings {
+			switch setting.Key {
+			case "vcs.revision":
+				revision = setting.Value
+			case "vcs.modified":
+				modified = setting.Value
+			}
+		}
+		if revision != "" {
+			if modified == "true" {
+				return revision + " (modified checkout)"
+			}
+			return revision
+		}
+	}
+	return "(development build)"
+}
+
 func run(args []string, stdout, stderr io.Writer) error {
-	python, err := exec.LookPath("python3")
+	if len(args) == 1 && args[0] == "--version" {
+		_, err := fmt.Fprintln(stdout, "rattle-pkg", buildVersion())
+		return err
+	}
+	python, err := findPython()
 	if err != nil {
-		return fmt.Errorf("Python 3.10 or newer is required: %w", err)
+		return err
 	}
 
 	// The CLI reads the catalog relative to its own files. Keep the project
