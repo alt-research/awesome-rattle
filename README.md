@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-145-0969da" alt="Libraries: 145"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-114_of_145-1a7f37" alt="Core behavior proved in 114 of 145 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-146-0969da" alt="Libraries: 146"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-115_of_146-1a7f37" alt="Core behavior proved in 115 of 146 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **114 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
+  **115 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **26 libraries (18%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -139,6 +139,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [crc32fast-rattle](https://github.com/jiayaoqijia/crc32fast-rattle) | 🟢&nbsp;Core | CRC-32 checksums for formats such as gzip and ZIP. |
 | [fnv-rattle](https://github.com/jiayaoqijia/fnv-rattle) | 🟢&nbsp;Core | FNV-1a hashing and hash-map adapters. |
 | [foldhash-rattle](https://github.com/jiayaoqijia/foldhash-rattle) | 🟢&nbsp;Core | Fast, seeded hashing for hash-map keys. |
+| [highway-rattle](https://github.com/jiayaoqijia/highway-rattle) | 🟢&nbsp;Core | HighwayHash, keyed, with 64, 128 or 256 bits, in pieces or at once. Its vector code is proved equal to the definition. |
 | [murmur3-rattle](https://github.com/jiayaoqijia/murmur3-rattle) | 🟢&nbsp;Core | MurmurHash3 with 32 and 128 bits, for hash tables and Bloom filters. Not a cryptographic hash. |
 | [rustc-hash-rattle](https://github.com/jiayaoqijia/rustc-hash-rattle) | 🟢&nbsp;Core | Fx hashing, as used by the Rust compiler. |
 | [twox-hash-rattle](https://github.com/jiayaoqijia/twox-hash-rattle) | 🟢&nbsp;Core | XXH32 and XXH64 for byte slices and streams. |

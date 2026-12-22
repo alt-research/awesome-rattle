@@ -363,6 +363,13 @@
     "target": "//hickory_proto:hickory_proto",
     "url": "https://github.com/jiayaoqijia/hickory-proto-rattle"
   },
+  "highway-rattle": {
+    "module": "highway_rattle",
+    "revision": "ad863400150d2feb0780d120b4a10b6d8dbd9559",
+    "skill_sha256": "706cee6a5b2c12ed038d2d1b79b93ffe85c58a19c6ef0e630c933f493020ac09",
+    "target": "//highway:highway",
+    "url": "https://github.com/jiayaoqijia/highway-rattle"
+  },
   "hkdf-rattle": {
     "module": "hkdf_rattle",
     "revision": "dcf5b603c1fd0a94376e9dcbb1ba67f425a61de5",
