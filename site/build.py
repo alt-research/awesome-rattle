@@ -76,7 +76,7 @@ def apply_site_library_layout(content):
     libraries = content["Libraries"]
     entry = r"(?m)^(\| \[[^\]]+\]\([^)]+\) \|) [🟢🟠🔴⚪]&nbsp;([\w-]+) \| (.+) \|$"
     def site_row(match):
-        details = re.sub(r"^<details><summary>[^<]+</summary>(.+)</details>$", r"\1", match[3])
+        details = re.sub(r"^.+? <!-- site-details: (.+) -->$", r"\1", match[3])
         return f"{match[1]} {details} (*{full_labels[match[2]]}*) |"
 
     normalized, count = re.subn(entry, site_row, libraries)
