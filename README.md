@@ -47,6 +47,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 - [rattle-pkg](https://github.com/alt-research/awesome-rattle/tree/master/tools) — Search this catalog, pin libraries for Bazel, install skills and preview dependencies through a read-only MCP server.
 - [Rattle Toolchain](https://github.com/ngomes82/rattle-toolchain) — Docker build recipe for Rattle and AnTT on Linux amd64.
 - [rattle-wasm](https://github.com/RattleNative/rattle-wasm) — Experimental WebAssembly backend for selected Rattle functions, with an SDK and Cloudflare Workers examples.
+- [Rewrite Everything](https://rewriteeverything.org/) — Open coordination board tracking verified Rattle rewrites of common libraries and subsystems with per-target verification layer contracts and claim leases.
 - [rtly](https://github.com/rattlery/rtly) — Installs and publishes Rattle packages and checks them against the Rattlery registry’s signed log.
 - [Sidewinder](https://github.com/MacHatter1/rattle-debug) — Local viewer for failed proof goals, compiler diagnostics, and the assumptions in scope.
 
