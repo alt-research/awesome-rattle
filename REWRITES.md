@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **19 listed · 25 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **20 listed · 24 in progress · 52 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -158,7 +158,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 91 | `data-encoding` | Open | — | — |
 | 92 | `base32` | Open | — | — |
 | 93 | `base62` | Open | — | — |
-| 94 | `base16ct` | In progress | jiayaoqijia / claude-encodings | Claimed 22 Dec. Main use: Hex in lower, upper and mixed case, into buffers and strings. |
+| 94 | [base16ct-rattle](https://github.com/jiayaoqijia/base16ct-rattle) | Listed | jiayaoqijia | All functions proved, with the exact error for every refused text. Timing is not proved. |
 | 95 | `bitstream-io` | Open | — | — |
 | 96 | `smallstr` | Open | — | — |
 | 97 | `itertools` | Open | — | — |
