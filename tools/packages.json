@@ -573,6 +573,13 @@
     "target": "//toml_document:toml_document",
     "url": "https://github.com/jiayaoqijia/toml-rattle"
   },
+  "tungstenite-rattle": {
+    "module": "tungstenite_rattle",
+    "revision": "0b27019629b5804c815b59cc551cd9f3de731069",
+    "skill_sha256": "d4cd5405053612035280ca91600794c9d70d7c29de57235f00fe363a3fa993d9",
+    "target": "//tungstenite:tungstenite",
+    "url": "https://github.com/jiayaoqijia/tungstenite-rattle"
+  },
   "twox-hash-rattle": {
     "module": "twox_hash_rattle",
     "revision": "5a97e59291ed872cb72e01a6757ee11758f5b83c",
