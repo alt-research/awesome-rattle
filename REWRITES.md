@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **28 listed · 23 in progress · 42 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **29 listed · 22 in progress · 42 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -120,7 +120,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 71 | `wyhash` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, next in its lane. Main use: wyhash hashes and its random number generator. |
+| 71 | [wyhash-rattle](https://github.com/jiayaoqijia/wyhash-rattle) | Listed | jiayaoqijia | Hash, hasher and random numbers of version 1 proved against the definition. The variant final3 is missing. |
 | 72 | `highway` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, next in its lane. Main use: HighwayHash with 64, 128 and 256 bits, keyed and streamed. |
 | 73 | `ahash` | Open | — | — |
 | 74 | `qrcode` | Open | — | — |

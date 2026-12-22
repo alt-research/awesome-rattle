@@ -811,6 +811,13 @@
     "target": "//weezl:weezl",
     "url": "https://github.com/jiayaoqijia/weezl-rattle"
   },
+  "wyhash-rattle": {
+    "module": "wyhash_rattle",
+    "revision": "a6df83d0915fc09e779ba51ff8ab6596037f9546",
+    "skill_sha256": "859aa1e9d574206c62383d44f7b490ebe625943c3bf6e309d18686b91cd535b6",
+    "target": "//wyhash:wyhash",
+    "url": "https://github.com/jiayaoqijia/wyhash-rattle"
+  },
   "x25519-dalek-rattle": {
     "module": "x25519_dalek_rattle",
     "revision": "dfebfe20910df773034c4a8795cb7296be8b1f21",
