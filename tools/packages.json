@@ -342,6 +342,13 @@
     "target": "//mime:mime",
     "url": "https://github.com/jiayaoqijia/mime-rattle"
   },
+  "miniz_oxide-rattle": {
+    "module": "miniz_oxide_rattle",
+    "revision": "868144478e1e6e6c66d43946e396bb12c7f7e350",
+    "skill_sha256": "6daa8c860c5186e448c4add6fe713193abefe3bf0dc2d1d4787ec1defc0b367f",
+    "target": "//miniz_oxide:miniz_oxide",
+    "url": "https://github.com/jiayaoqijia/miniz_oxide-rattle"
+  },
   "modexp-rattle": {
     "module": "modexp_rattle",
     "revision": "011fdcc2bf5024f88e8c23ab23cf49e4d05f7400",
