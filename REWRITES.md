@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **44 listed · 23 in progress · 25 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **44 listed · 25 in progress · 23 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -75,8 +75,8 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | ---: | --- | --- | --- | --- |
 | 39 | `time` | In progress | jiayaoqijia / claude-time | Claimed 22 Dec. Main use: Crate time selected. Dates, times, offsets, durations and common formats. |
 | 40 | [half-rattle](https://github.com/jiayaoqijia/half-rattle) | Listed | jiayaoqijia | Correct rounding of all eight conversions and the comparisons proved. Arithmetic tested. Text formatting and slice conversions are missing. |
-| 41 | `num-integer` | Open | — | — |
-| 42 | `num-rational` | Open | — | — |
+| 41 | `num-integer` | In progress | jiayaoqijia / claude-bigint | Claimed 23 Dec, in review. Main use: floor division, gcd, lcm and roots of the integer types. |
+| 42 | `num-rational` | In progress | jiayaoqijia / claude-bigint | Claimed 23 Dec, after crypto-bigint and rsa. Main use: exact fractions. |
 | 43 | `ryu` | Check first | — | Covered by [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle): the same shortest texts apart from the plus sign in an exponent. Decide whether a second port is useful. |
 | 44 | `fast-float2` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec. Main use: correctly rounded parsing of decimal text to f64 and f32. |
 | 45 | [lexical-core-rattle](https://github.com/jiayaoqijia/lexical-core-rattle) | Listed | jiayaoqijia | Reading and writing of integers up to 64 bits, f32 and f64 proved, with the errors and their places. Default decimal format only. |
