@@ -321,6 +321,13 @@
     "target": "//hdrhistogram:hdrhistogram",
     "url": "https://github.com/jiayaoqijia/hdrhistogram-rattle"
   },
+  "heapless-rattle": {
+    "module": "heapless_rattle",
+    "revision": "2c6953563b64cc472eeb949820f4cd4467118cba",
+    "skill_sha256": "74e2126e3c8447226583768b420ac227b9262afec604afd818acee003fbeabe7",
+    "target": "//heapless:heapless",
+    "url": "https://github.com/jiayaoqijia/heapless-rattle"
+  },
   "heck-rattle": {
     "module": "heck_rattle",
     "revision": "765e72a578ee39c7e233d78a8afda3ad362638b8",
