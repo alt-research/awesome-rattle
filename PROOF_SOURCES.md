@@ -1,6 +1,6 @@
 # Proof sources
 
-Most labels were first compiled for [PQ Tracker (pqtracker.xyz)](https://pqtracker.xyz/), whose Rattle page has moved here. That review, as of 21 Dec 2026, compared the labels with the repositories without rebuilding the proofs.
+These upstream references document the scope of the proofs reported by each project.
 
 ## Upstream proof notes
 

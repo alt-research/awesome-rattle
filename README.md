@@ -78,7 +78,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🔴 **Memory** — Memory safety\
   **2 libraries (2%)** — Proofs cover safe memory access, such as staying within array bounds.
 
-Proof labels draw on [PQ Tracker](https://pqtracker.xyz/) and [upstream proof notes](PROOF_SOURCES.md).
+See the [upstream proof notes](PROOF_SOURCES.md) for the evidence behind these labels.
 
 ## Libraries
 
