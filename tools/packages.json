@@ -538,6 +538,13 @@
     "target": "//postcard:postcard",
     "url": "https://github.com/jiayaoqijia/postcard-rattle"
   },
+  "priority-queue-rattle": {
+    "module": "priority_queue_rattle",
+    "revision": "8d323206541e1a5b58c5ad8950589e1721b4c644",
+    "skill_sha256": "c5149b958d950302b495a092c07e8642485483114dee4ab8f6c92f939dba1c18",
+    "target": "//priority_queue:priority_queue",
+    "url": "https://github.com/jiayaoqijia/priority-queue-rattle"
+  },
   "qoi-rattle": {
     "module": "qoi_rattle",
     "revision": "5ff7c8f7124692aec5105216597195a6b07c20cd",

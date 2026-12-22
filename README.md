@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-137-0969da" alt="Libraries: 137"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-108_of_137-1a7f37" alt="Core behavior proved in 108 of 137 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-138-0969da" alt="Libraries: 138"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-109_of_138-1a7f37" alt="Core behavior proved in 109 of 138 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,9 +73,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **108 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
+  **109 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **24 libraries (18%)** — The proofs show that some core functions return the results their specifications define.
+  **24 libraries (17%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -158,6 +158,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [indexmap-rattle](https://github.com/jiayaoqijia/indexmap-rattle) | 🟢&nbsp;Core | Hash maps and sets that preserve insertion order. |
 | [lru-rattle](https://github.com/jiayaoqijia/lru-rattle) | 🟢&nbsp;Core | A bounded cache that evicts the least recently used item. |
 | [once_cell-rattle](https://github.com/jiayaoqijia/once_cell-rattle) | 🟠&nbsp;Specific | Write-once cells and lazy values. Data-race freedom is proved. <!-- site-details: Write-once cells and values initialized on first use. Freedom from data races is proved. That `get` finds what `set` stored is tested, not proved. --> |
+| [priority-queue-rattle](https://github.com/jiayaoqijia/priority-queue-rattle) | 🟢&nbsp;Core | A priority queue whose priorities can change. pop and peek are proved to give a greatest one, for any order and hash function. |
 | [rattle-dataframe](https://github.com/alexvresearch/rattle-dataframe) | 🟠&nbsp;Partial | Typed tables, joins, grouping, and Arrow and Parquet I/O. <!-- site-details: Typed tables and nullable batches with joins, grouping, and Arrow and Parquet I/O. Proofs cover selected transforms and byte reads. --> |
 | [rattle-parallel](https://github.com/alexvresearch/rattle-parallel) | 🟠&nbsp;Specific | Rayon-style parallel collections. Proofs cover layout and gathering. <!-- site-details: Rayon-style data-parallel collections and algorithms. Proofs cover partition layout and ordered gathering. --> |
 | [rbtree-rattle](https://github.com/jiayaoqijia/rbtree-rattle) | 🟢&nbsp;Core | Sorted map backed by a red-black tree, with double-ended range iterators. |

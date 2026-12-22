@@ -50,6 +50,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [pem-rattle](https://github.com/jiayaoqijia/pem-rattle/blob/main/SOUNDNESS.md)
 - [png-rattle](https://github.com/jiayaoqijia/png-rattle/blob/5dd7e4e0f0daa1ca0efa98e6a4ebea223a02718d/SOUNDNESS.md)
 - [postcard-rattle](https://github.com/jiayaoqijia/postcard-rattle/blob/main/SOUNDNESS.md)
+- [priority-queue-rattle](https://github.com/jiayaoqijia/priority-queue-rattle/blob/8d323206541e1a5b58c5ad8950589e1721b4c644/SOUNDNESS.md)
 - [qoi-rattle](https://github.com/jiayaoqijia/qoi-rattle/blob/main/SOUNDNESS.md)
 - [qpack-rattle](https://github.com/jiayaoqijia/qpack-rattle/blob/main/SOUNDNESS.md)
 - [quick-xml-rattle](https://github.com/jiayaoqijia/quick-xml-rattle/blob/df0a220f3c3c2bc11e0ca26f8f8f6ace6707ef8a/SOUNDNESS.md)

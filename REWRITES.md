@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **40 listed · 23 in progress · 29 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **41 listed · 22 in progress · 29 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -90,7 +90,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
 | 50 | [slotmap-rattle](https://github.com/jiayaoqijia/slotmap-rattle) | Listed | jiayaoqijia | SlotMap with the default key: removed keys never find a value again, and no key is given twice. Other maps are missing. |
-| 51 | `priority-queue` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: a priority queue whose priorities can change. |
+| 51 | [priority-queue-rattle](https://github.com/jiayaoqijia/priority-queue-rattle) | Listed | jiayaoqijia | pop, peek, push, change_priority and remove proved for any items, order and hash function. No DoublePriorityQueue. |
 | 52 | `heapless` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec, next in its lane. Main use: collections of fixed capacity without a heap. |
 | 53 | `ringbuf` | Check first | — | Its main use is a lock-free queue between two threads. In Rattle that needs long proofs by hand over atomics. |
 | 54 | `bitvec` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: slices and vectors of bits. |
