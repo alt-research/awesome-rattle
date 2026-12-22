@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **40 listed · 22 in progress · 31 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **40 listed · 23 in progress · 29 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -92,16 +92,16 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 50 | [slotmap-rattle](https://github.com/jiayaoqijia/slotmap-rattle) | Listed | jiayaoqijia | SlotMap with the default key: removed keys never find a value again, and no key is given twice. Other maps are missing. |
 | 51 | `priority-queue` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: a priority queue whose priorities can change. |
 | 52 | `heapless` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec, next in its lane. Main use: collections of fixed capacity without a heap. |
-| 53 | `ringbuf` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: a ring buffer with a fixed capacity. |
+| 53 | `ringbuf` | Check first | — | Its main use is a lock-free queue between two threads. In Rattle that needs long proofs by hand over atomics. |
 | 54 | `bitvec` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: slices and vectors of bits. |
 | 55 | `radix_trie` | In progress | jiayaoqijia / claude-trees | A first version proves insertion, lookup, removal and prefix queries over a sorted map. The radix tree itself is being written. |
 | 56 | `fst` | Open | — | — |
 | 57 | `petgraph` | Open | — | — |
 | 58 | [hashbrown-rattle](https://github.com/jiayaoqijia/hashbrown-rattle) | Listed | jiayaoqijia | HashMap and HashSet proved to act as a mathematical map for every steady hasher. No iter_mut, retain, set algebra or SIMD. |
-| 59 | `im` | Open | — | — |
+| 59 | `im` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: persistent maps and vectors that share structure. |
 | 60 | `tdigest` | Open | — | — |
 | 61 | `hyperloglogplus` | Open | — | — |
-| 62 | `rstar` | Open | — | — |
+| 62 | `rstar` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, after im. Main use: an R*-tree with bulk loading and nearest neighbours. |
 
 ## Text and search
 
