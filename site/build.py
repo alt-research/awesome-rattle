@@ -75,9 +75,11 @@ def apply_site_library_layout(content):
     full_labels = dict(re.findall(legend, coverage))
     libraries = content["Libraries"]
     entry = r"(?m)^(\| \[[^\]]+\]\([^)]+\) \|) [🟢🟠🔴⚪]&nbsp;([\w-]+) \| (.+) \|$"
-    normalized, count = re.subn(
-        entry, lambda match: f"{match[1]} {match[3]} (*{full_labels[match[2]]}*) |", libraries
-    )
+    def site_row(match):
+        details = re.sub(r"^<details><summary>[^<]+</summary>(.+)</details>$", r"\1", match[3])
+        return f"{match[1]} {details} (*{full_labels[match[2]]}*) |"
+
+    normalized, count = re.subn(entry, site_row, libraries)
     if count != sum(line.startswith("| [") for line in libraries.splitlines()):
         raise ValueError("A library row does not match the GitHub catalog format.")
     content["Libraries"] = (
