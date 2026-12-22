@@ -419,6 +419,13 @@
     "target": "//once_cell:once_cell",
     "url": "https://github.com/jiayaoqijia/once_cell-rattle"
   },
+  "openssl-rattle": {
+    "module": "openssl_rattle",
+    "revision": "331dda2e6a51fffd98bdea25e8156dcd8d9fd769",
+    "skill_sha256": "cd4227d274482bd83efbd90fe638183b65cf70736f050ad6bb68a47fbcf2c68e",
+    "target": "//openssl:openssl",
+    "url": "https://github.com/jiayaoqijia/openssl-rattle"
+  },
   "p256-rattle": {
     "module": "p256_rattle",
     "revision": "4e7228af839fcf79f6dfa78d1a72acbc0143d337",
