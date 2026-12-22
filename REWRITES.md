@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **30 listed · 21 in progress · 42 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **31 listed · 20 in progress · 42 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -37,7 +37,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 15 | [bzip2-rattle](https://github.com/jiayaoqijia/bzip2-rattle) | Listed | jiayaoqijia | Streaming bzip2 decoder. Bit fields, move-to-front, run expansion and CRC steps proved. Rust stream handling and inverse block sorting tested. No encoder or randomized blocks. |
 | 16 | `lzma-rs` | Check first | — | Confirm upstream maintenance and compare the existing [XZ and LZMA2 implementation](https://github.com/babang1da/rattle-gz) before claiming. |
 | 17 | `ruzstd` | Check first | — | Check existing Zstandard decoders for overlap. |
-| 18 | `zip` | In progress | jiayaoqijia / claude-finish | Seekable ZIP32 reads and incremental writes with stored and DEFLATE members. Tested 660 schedules and 660 upstream readbacks. Final review under way. |
+| 18 | [zip-rattle](https://github.com/jiayaoqijia/zip-rattle) | Listed | jiayaoqijia | Seekable ZIP32 reads and streamed writes, stored and DEFLATE. Record fields, extents, limits and CRC proved. Archive handling tested. No ZIP64, encryption or extraction. |
 
 ## Images and audio
 
