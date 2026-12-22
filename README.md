@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-121-0969da" alt="Libraries: 121"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-96_of_121-1a7f37" alt="Core behavior proved in 96 of 121 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-122-0969da" alt="Libraries: 122"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-97_of_122-1a7f37" alt="Core behavior proved in 97 of 122 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,9 +73,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **96 libraries (79%)** — The proofs show that each core function returns the result its specification defines.
+  **97 libraries (80%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **20 libraries (17%)** — The proofs show that some core functions return the results their specifications define.
+  **20 libraries (16%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -119,6 +119,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [sha1-rattle](https://github.com/jiayaoqijia/sha1-rattle) | 🟢&nbsp;Core | SHA-1 digests for compatibility with legacy formats. |
 | [siphasher-rattle](https://github.com/jiayaoqijia/siphasher-rattle) | 🟢&nbsp;Core | SipHash-1-3 and SipHash-2-4 for keyed hashing. |
 | [sm3-rattle](https://github.com/jiayaoqijia/sm3-rattle) | 🟢&nbsp;Core | SM3 digests of GB/T 32905-2016, for whole messages and streams. |
+| [sm4-rattle](https://github.com/jiayaoqijia/sm4-rattle) | 🟢&nbsp;Core | SM4 block encryption and decryption of GB/T 32907-2016. Table based, so its timing depends on the key. No modes of operation. |
 | [substrate-bn-rattle](https://github.com/jiayaoqijia/substrate-bn-rattle) | 🟢&nbsp;Core | BN254 G1 arithmetic for Ethereum. Variable-time. <!-- site-details: Adds and multiplies points in the first group of BN254, as Ethereum’s contracts 0x06 and 0x07 do. It has no pairing. Not constant-time. --> |
 | [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle) | 🟢&nbsp;Core | Keccak, SHA-3, and SHAKE-family hashes. Use test keys for KMAC. <!-- site-details: Keccak-256, SHA-3, SHAKE, cSHAKE, KMAC, TupleHash, and ParallelHash. Nothing is proved about timing, so never use KMAC with a real key. --> |
 | [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle) | 🟢&nbsp;Core | X25519 agreement proof. Timing is unverified. Use test keys. <!-- site-details: X25519 key exchange, with a proof that both sides get the same secret. Not known to be constant-time, so never use it with real keys. --> |

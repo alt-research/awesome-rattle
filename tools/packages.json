@@ -636,6 +636,13 @@
     "target": "//sm3:sm3",
     "url": "https://github.com/jiayaoqijia/sm3-rattle"
   },
+  "sm4-rattle": {
+    "module": "sm4_rattle",
+    "revision": "39ca298b6e6bc56846168c00a43745a6f73ffd52",
+    "skill_sha256": "19b64979239618d16c5cb5023e1f0e3235c70f952c5d27b3aa9152b501ccb3f7",
+    "target": "//sm4:sm4",
+    "url": "https://github.com/jiayaoqijia/sm4-rattle"
+  },
   "smallvec-rattle": {
     "module": "smallvec_rattle",
     "revision": "e98caa3e374ebb8bd132dcb5a2162407c1f32510",

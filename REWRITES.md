@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **24 listed · 23 in progress · 49 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **25 listed · 22 in progress · 49 open · 4 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -62,7 +62,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 30 | `subtle` | Open | — | Value semantics only. No timing claim. |
 | 31 | `bcrypt` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, next in its lane. Main use: bcrypt password hashes and their check. |
 | 32 | [sm3-rattle](https://github.com/jiayaoqijia/sm3-rattle) | Listed | jiayaoqijia | Digest and streaming proved against GB/T 32905-2016. HMAC and state serialization are missing. |
-| 33 | `sm4` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec. Main use: SM4 block encryption and decryption. |
+| 33 | [sm4-rattle](https://github.com/jiayaoqijia/sm4-rattle) | Listed | jiayaoqijia | Key expansion, encryption and decryption proved against GB/T 32907-2016. The round trip is tested. No modes of operation. |
 | 34 | `hpke` | Open | — | — |
 | 35 | `vsss-rs` | Open | — | — |
 | 36 | `rsa` | In progress | jiayaoqijia / claude-bigint | Claimed 23 Dec, next in its lane. Main use: RSA signatures of RFC 8017 on given keys. |
