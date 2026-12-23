@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **92 listed · 2 in progress · 0 open · 6 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **93 listed · 1 in progress · 0 open · 6 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -147,7 +147,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 85 | `linked_list_allocator` | Check first | — | Reviewed 23 Dec: open to anyone who wants to prove code on raw memory by hand. A version over an array could not serve as a global allocator. |
 | 86 | [virtio-queue-rattle](https://github.com/jiayaoqijia/virtio-queue-rattle) | Listed | jiayaoqijia | Every function proved against virtio 1.2 for any guest memory. Flat memory only: no atomics, no packed queues. |
 | 87 | `write-ahead log` | Check first | — | Reviewed 23 Dec: not claimed. No widely used, maintained crate was found. [rattle-wal](https://github.com/PraxisGrove/rattle-wal) has a log, and `redb` in row 88 covers commits that survive a crash. |
-| 88 | `redb` | In progress | jiayaoqijia / claude-finish | Claimed 23 Dec. Main use: an embedded key-value store in one file, with tables, write transactions that commit or leave no trace, and range reads. |
+| 88 | [redb-rattle](https://github.com/jiayaoqijia/redb-rattle) | Listed | jiayaoqijia | Tables, write transactions, range reads and commits proved to survive a crash at any point, under a stated model of the disk. Own file format; no savepoints, typed keys or freeing of pages. |
 | 89 | [smoltcp-rattle](https://github.com/jiayaoqijia/smoltcp-rattle) | Listed | jiayaoqijia | TCP, UDP and ICMP sockets, buffers and formats proved. The interface tested. No IPv6 there, fragments or congestion control. |
 | 90 | [raft-rattle](https://github.com/jiayaoqijia/raft-rattle) | Listed | jiayaoqijia | Elections, log replication and commits of one node proved, with one vote per term. No snapshots or membership changes. Cluster safety is not proved. |
 
