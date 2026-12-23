@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **74 listed · 15 in progress · 3 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **75 listed · 14 in progress · 3 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -135,7 +135,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 78 | [rs_merkle-rattle](https://github.com/jiayaoqijia/rs_merkle-rattle) | Listed | jiayaoqijia | Trees, roots, proofs, multiproofs and rollbacks proved against the definition. That an accepted proof implies membership is not proved. |
 | 79 | [bip39-rattle](https://github.com/jiayaoqijia/bip39-rattle) | Listed | jiayaoqijia | Words, checksum, NFKD, seed and the round trip proved. English only. Not constant-time, wipes nothing, and makes no random words. |
 | 80 | [bip32-rattle](https://github.com/jiayaoqijia/bip32-rattle) | Listed | jiayaoqijia | Master key, children, paths and texts proved against BIP 32. That public and private children agree is tested. Not constant time. |
-| 81 | `alloy-sol-types` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec. Main use: encoding and strict decoding of contract calls by the Solidity ABI. |
+| 81 | [alloy-sol-types-rattle](https://github.com/jiayaoqijia/alloy-sol-types-rattle) | Listed | jiayaoqijia | Values, parameters, calls, errors and returns proved, strict reading. No fixed arrays, events, EIP-712 or sol! macro. |
 | 82 | [parity-scale-codec-rattle](https://github.com/jiayaoqijia/parity-scale-codec-rattle) | Listed | jiayaoqijia | Round trip and one encoding for each value proved for numbers, compacts, strings, lists, options and tuples. No derives, maps or floats. |
 | 83 | `poseidon` | In progress | jiayaoqijia / claude-bigint | Claimed 23 Dec. The crate light-poseidon 0.5: Poseidon over the scalar field of BN254 with the Circom parameters. |
 | 84 | [schnorrkel-rattle](https://github.com/jiayaoqijia/schnorrkel-rattle) | Listed | jiayaoqijia | Merlin, Ristretto255, keys, signing and checking proved, and that signatures verify. No batches, derivation or multi-signatures. |

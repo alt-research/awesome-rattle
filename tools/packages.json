@@ -41,6 +41,13 @@
     "target": "//alloy_rlp:alloy_rlp",
     "url": "https://github.com/jiayaoqijia/alloy-rlp-rattle"
   },
+  "alloy-sol-types-rattle": {
+    "module": "alloy_sol_types_rattle",
+    "revision": "851192c5ba98e5011c562c53bfe7add6795f4b49",
+    "skill_sha256": "8554332ec2f6f7d973a24ae8c64226f9b2d988ced23422bafcae394b661c99d9",
+    "target": "//alloy_sol_types:alloy_sol_types",
+    "url": "https://github.com/jiayaoqijia/alloy-sol-types-rattle"
+  },
   "argon2-rattle": {
     "module": "argon2_rattle",
     "revision": "9b93cac8be0a0bc78bb30e6f7eec445f755ecd73",
