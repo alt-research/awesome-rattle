@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **69 listed · 18 in progress · 5 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **70 listed · 17 in progress · 5 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -93,7 +93,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 51 | [priority-queue-rattle](https://github.com/jiayaoqijia/priority-queue-rattle) | Listed | jiayaoqijia | pop, peek, push, change_priority and remove proved for any items, order and hash function. No DoublePriorityQueue. |
 | 52 | [heapless-rattle](https://github.com/jiayaoqijia/heapless-rattle) | Listed | jiayaoqijia | Vec, String, Deque, LinearMap and BinaryHeap proved for every element type and capacity. No IndexMap, spsc or pools. |
 | 53 | `ringbuf` | Check first | — | Its main use is a lock-free queue between two threads. In Rattle that needs long proofs by hand over atomics. |
-| 54 | `bitvec` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: slices and vectors of bits. |
+| 54 | [bitvec-rattle](https://github.com/jiayaoqijia/bitvec-rattle) | Listed | jiayaoqijia | BitVec, and views of u8 to u64 words in both orders, read and write, proved. BitVec itself has one word size and order. |
 | 55 | `radix_trie` | In progress | jiayaoqijia / claude-trees | A first version proves insertion, lookup, removal and prefix queries over a sorted map. The radix tree itself is being written. |
 | 56 | `fst` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec, after x448. Main use: sets and maps of sorted keys as compact automata. |
 | 57 | [petgraph-rattle](https://github.com/jiayaoqijia/petgraph-rattle) | Listed | jiayaoqijia | Searches, topological order and shortest paths proved. That the last two end is tested. Directed only, nothing can be removed. |
