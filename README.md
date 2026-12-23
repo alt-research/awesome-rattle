@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-189-0969da" alt="Libraries: 189"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-137_of_189-1a7f37" alt="Core behavior proved in 137 of 189 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-190-0969da" alt="Libraries: 190"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-138_of_190-1a7f37" alt="Core behavior proved in 138 of 190 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **137 libraries (72%)** — The proofs show that each core function returns the result its specification defines.
+  **138 libraries (73%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **47 libraries (25%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -112,6 +112,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [chacha20poly1305-rattle](https://github.com/jiayaoqijia/chacha20poly1305-rattle) | 🟢&nbsp;Core | ChaCha20-Poly1305 of RFC 8439 and XChaCha20-Poly1305. Sealing, opening and the refusal of altered messages proved. No claim about timing. |
 | [crypto-bigint-rattle](https://github.com/jiayaoqijia/crypto-bigint-rattle) | 🟢&nbsp;Core | Fixed-size big integers with modular arithmetic and Montgomery form, proved exact and written without secret branches. |
 | [ed25519-dalek-rattle](https://github.com/jiayaoqijia/ed25519-dalek-rattle) | 🟢&nbsp;Core | Ed25519 signing and verification with the Rust crate’s API. |
+| [fastrand-rattle](https://github.com/jiayaoqijia/fastrand-rattle) | 🟢&nbsp;Core | Fast random numbers, ranges, shuffles and choices, proved against definitions over the seed. Predictable, so not for secrets. |
 | [frost-ristretto255-rattle](https://github.com/jiayaoqijia/frost-ristretto255-rattle) | 🟠&nbsp;Partial | Threshold signatures by RFC 9591 with a trusted dealer. Proved: enough honest signers always make a valid signature. |
 | [getrandom-rattle](https://github.com/jiayaoqijia/getrandom-rattle) | 🟢&nbsp;Core | Fills byte buffers using Linux kernel randomness. <!-- site-details: Fills byte buffers with randomness supplied by Linux. That the bytes are random is the kernel’s promise, not something proved here. --> |
 | [hkdf-rattle](https://github.com/jiayaoqijia/hkdf-rattle) | 🟢&nbsp;Core | HKDF with SHA-256 for byte slices, streamed inputs and multipart context. |

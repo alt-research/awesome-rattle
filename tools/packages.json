@@ -314,6 +314,13 @@
     "target": "//fast_float2:fast_float2",
     "url": "https://github.com/jiayaoqijia/fast-float2-rattle"
   },
+  "fastrand-rattle": {
+    "module": "fastrand_rattle",
+    "revision": "1298073da48ace328785a0238071313d735b6788",
+    "skill_sha256": "fafd398336269d3df25d9390d09f8785eb7c961f47d907684a34e7c9b6d692ba",
+    "target": "//fastrand:fastrand",
+    "url": "https://github.com/jiayaoqijia/fastrand-rattle"
+  },
   "fdt-rattle": {
     "module": "fdt_rattle",
     "revision": "92b8603ff1d390f9ac0add8aae84e05c40912f19",
