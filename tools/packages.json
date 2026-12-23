@@ -1329,6 +1329,13 @@
     "target": "//x448:x448",
     "url": "https://github.com/jiayaoqijia/x448-rattle"
   },
+  "x509-cert-rattle": {
+    "module": "x509_cert_rattle",
+    "revision": "aa607360736bbf8a1f68d4784ee75fe8edda9414",
+    "skill_sha256": "26f6c071036e7006c81df65da59bf9b4942024117ad4227f4414852bac3671ec",
+    "target": "//x509:x509",
+    "url": "https://github.com/jiayaoqijia/x509-cert-rattle"
+  },
   "xxhash-rust-rattle": {
     "module": "xxhash_rust_rattle",
     "revision": "9beb28108a9854eac490da1fb5a6215176be24b1",
