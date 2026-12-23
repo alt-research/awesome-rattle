@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **66 listed · 19 in progress · 7 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **67 listed · 18 in progress · 7 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -148,7 +148,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 86 | [virtio-queue-rattle](https://github.com/jiayaoqijia/virtio-queue-rattle) | Listed | jiayaoqijia | Every function proved against virtio 1.2 for any guest memory. Flat memory only: no atomics, no packed queues. |
 | 87 | `write-ahead log` | Check first | — | Choose a maintained write-ahead log crate. |
 | 88 | `redb` | Open | — | — |
-| 89 | `smoltcp` | In progress | jiayaoqijia / claude-finish | Claimed 23 Dec. Main use: Ethernet, IPv4, ARP, ICMP, UDP and TCP packets and sockets. |
+| 89 | [smoltcp-rattle](https://github.com/jiayaoqijia/smoltcp-rattle) | Listed | jiayaoqijia | TCP, UDP and ICMP sockets, buffers and formats proved. The interface tested. No IPv6 there, fragments or congestion control. |
 | 90 | `raft` | Open | — | — |
 
 ## Additional candidates

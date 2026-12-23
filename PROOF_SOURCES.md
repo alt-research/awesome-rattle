@@ -98,6 +98,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [slotmap-rattle](https://github.com/jiayaoqijia/slotmap-rattle/blob/e1085e50cd65e3149a66422381ad4ae5e3a78f26/SOUNDNESS.md)
 - [sm3-rattle](https://github.com/jiayaoqijia/sm3-rattle/blob/83a47cca8bd37262c205f1cb9efb4ef30e135bc3/SOUNDNESS.md)
 - [sm4-rattle](https://github.com/jiayaoqijia/sm4-rattle/blob/39ca298b6e6bc56846168c00a43745a6f73ffd52/SOUNDNESS.md)
+- [smoltcp-rattle](https://github.com/jiayaoqijia/smoltcp-rattle/blob/df7f30dddf7426d305edb1f0cebfff3079ba16f6/SOUNDNESS.md)
 - [snap-rattle](https://github.com/jiayaoqijia/snap-rattle/blob/main/SOUNDNESS.md)
 - [substrate-bn-rattle](https://github.com/jiayaoqijia/substrate-bn-rattle/blob/main/SOUNDNESS.md)
 - [subtle-rattle](https://github.com/jiayaoqijia/subtle-rattle/blob/b371d9f9482bca11af2664ea64f055388fe3278d/SOUNDNESS.md)

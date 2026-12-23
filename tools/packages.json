@@ -895,6 +895,13 @@
     "target": "//smallvec:smallvec",
     "url": "https://github.com/jiayaoqijia/smallvec-rattle"
   },
+  "smoltcp-rattle": {
+    "module": "smoltcp_rattle",
+    "revision": "df7f30dddf7426d305edb1f0cebfff3079ba16f6",
+    "skill_sha256": "7f9f73bc855be1e9b357e3c76f8928ab8611d7af00de5ff506b4e67aea0c3cd7",
+    "target": "//iface:iface",
+    "url": "https://github.com/jiayaoqijia/smoltcp-rattle"
+  },
   "snap-rattle": {
     "module": "snap_rattle",
     "revision": "a366f9a111a348e93a9a701949a470c2b1db3fed",
