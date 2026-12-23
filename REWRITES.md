@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **90 listed · 3 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **91 listed · 2 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -95,7 +95,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 53 | `ringbuf` | Check first | — | Its main use is a lock-free queue between two threads. In Rattle that needs long proofs by hand over atomics. |
 | 54 | [bitvec-rattle](https://github.com/jiayaoqijia/bitvec-rattle) | Listed | jiayaoqijia | BitVec, and views of u8 to u64 words in both orders, read and write, proved. BitVec itself has one word size and order. |
 | 55 | [radix_trie-rattle](https://github.com/jiayaoqijia/radix_trie-rattle) | Listed | jiayaoqijia | The tree itself, with insertion, removal and longest-prefix lookups, proved for every key. No iteration or listing of the keys under a prefix. |
-| 56 | `fst` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec, after x448. Main use: sets and maps of sorted keys as compact automata. |
+| 56 | [fst-rattle](https://github.com/jiayaoqijia/fst-rattle) | Listed | jiayaoqijia | Building, lookups and ordered streams proved over the bytes, safe on any buffer. That a lookup gives the inserted value is tested, not proved yet. |
 | 57 | [petgraph-rattle](https://github.com/jiayaoqijia/petgraph-rattle) | Listed | jiayaoqijia | Searches, topological order and shortest paths proved. That the last two end is tested. Directed only, nothing can be removed. |
 | 58 | [hashbrown-rattle](https://github.com/jiayaoqijia/hashbrown-rattle) | Listed | jiayaoqijia | HashMap and HashSet proved to act as a mathematical map for every steady hasher. No iter_mut, retain, set algebra or SIMD. |
 | 59 | [im-rattle](https://github.com/jiayaoqijia/im-rattle) | Listed | jiayaoqijia | HashMap with shared nodes proved for every key and hasher. Vector, OrdMap, the sets and iterators are missing. |
