@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **76 listed · 13 in progress · 3 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **76 listed · 14 in progress · 2 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -114,7 +114,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 67 | [globset-rattle](https://github.com/jiayaoqijia/globset-rattle) | Listed | jiayaoqijia | Matching, each shortcut and the index of a set proved. Reading a glob tested on 30,000 random ones. No GlobMatcher or Windows paths. |
 | 68 | `textwrap` | In progress | jiayaoqijia / claude-text | Claimed 23 Dec, after globset. Main use: wrapping text to a width, with indents. |
 | 69 | `regex-automata` | In progress | jiayaoqijia / claude-unicode | Claimed 23 Dec. A proved PikeVM with the leftmost-first matches of the regex crate. Existing: coilregex (leftmost-longest), rattle-libs. |
-| 70 | `pulldown-cmark` | Open | — | — |
+| 70 | `pulldown-cmark` | In progress | jiayaoqijia / claude-text | Claimed 23 Dec, after textwrap. Main use: parse CommonMark into events and write them as HTML. |
 
 ## Hashes and codes
 
