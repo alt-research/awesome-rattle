@@ -14,7 +14,7 @@
   <title>Fang — Package manager for Rattle</title>
   <meta name="description" content="Find Rattle libraries, inspect their proof scope, and pin exact revisions for Bazel with Fang.">
   <meta name="robots" content="max-image-preview:large">
-  <meta name="theme-color" content="#003020">
+  <meta name="theme-color" content="#fbfaf6">
   <link rel="canonical" href="https://fang.rattle.to/">
   <link rel="icon" type="image/svg+xml" href="./fang-favicon.svg">
   <meta property="og:type" content="website">
@@ -60,77 +60,176 @@
     ]
   }
   </script>
+  <link rel="preload" href="./fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
-  <script src="./copy.js" defer></script>
+  <script src="./navigation.js" defer></script>
+  <script src="./commands.js" defer></script>
 </head>
-<body>
-  <header class="masthead">
-    <div class="wrap topbar">
-      <a class="brand" href="./" aria-label="Fang home">
-        <img src="./fang-horizontal-reverse.svg" width="148" height="48" alt="Fang">
+<body id="top">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="mark" href="#top" aria-label="Fang home">
+        <img src="./fang-favicon.svg" width="34" height="34" alt="">
+        <span>Fang</span>
       </a>
-      <nav aria-label="Main navigation">
-        <a href="https://rattle.to/">Catalog</a>
-        <a href="https://github.com/alt-research/awesome-rattle/tree/master/tools">GitHub ↗</a>
-      </nav>
-    </div>
-    <div class="wrap hero">
-      <div>
-        <h1>Package manager for Rattle</h1>
-        <p>Fang is an open-source command-line tool for Linux and macOS. Find Rattle libraries, see what their proofs cover, and pin exact revisions in Bazel.</p>
-        <div class="hero-links">
-          <a class="button" href="#install">Install Fang</a>
-          <a href="https://github.com/alt-research/awesome-rattle/tree/master/tools">Documentation ↗</a>
-        </div>
+      <button type="button" class="menu" aria-controls="navigation" aria-expanded="false" hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M2 6.5h16"/><path d="M2 13.5h16"/>
+        </svg>
+        Menu
+      </button>
+      <div id="navigation">
+        <a href="#install" aria-current="location">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          Install
+        </a>
+        <a href="#commands">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m8 0h8"/></svg>
+          Commands
+        </a>
+        <a href="#questions">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1-1.5 2.4m0 3h.01"/></svg>
+          FAQ
+        </a>
+        <a href="https://rattle.to/">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h4V4zM3 8h4M10.5 3v17M14 5l4-1 4 15-4 1zM15 9l4-1"/></svg>
+          Awesome Rattle <span aria-hidden="true">↗</span>
+        </a>
       </div>
-      <div class="preview" aria-label="Fang command examples">
-        <img class="preview-mark" src="./fang-icon-primary.svg" width="100" height="100" alt="">
-        <pre><code><span aria-hidden="true">$ </span>fang search checksum
-<span aria-hidden="true">$ </span>fang info adler2
-<span aria-hidden="true">$ </span>fang add adler2</code></pre>
-      </div>
-    </div>
+      <a class="github" href="https://github.com/alt-research/awesome-rattle/tree/master/tools" aria-label="Fang on GitHub">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.57v-2.25c-3.25.71-3.94-1.4-3.94-1.4-.54-1.35-1.3-1.7-1.3-1.7-1.06-.74.08-.72.08-.72 1.17.08 1.79 1.21 1.79 1.21 1.04 1.8 2.73 1.28 3.4.98.11-.75.41-1.27.75-1.56-2.6-.29-5.33-1.3-5.33-5.79 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.49.12-3.1 0 0 .99-.32 3.22 1.2A11 11 0 0 1 12 6.16a11 11 0 0 1 2.91.39c2.24-1.52 3.22-1.2 3.22-1.2.64 1.61.24 2.8.12 3.1.75.82 1.2 1.87 1.2 3.15 0 4.5-2.73 5.5-5.34 5.79.42.36.8 1.07.8 2.17v3.27c0 .32.21.68.81.57A11.7 11.7 0 0 0 12 .6Z"/>
+        </svg>
+        <span>GitHub</span>
+        <svg class="outbound" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M3.2 12.8 12.8 3.2M4.3 3.2h8.5v8.5"/>
+        </svg>
+      </a>
+    </nav>
   </header>
-  <main class="wrap content">
-    <section id="install" aria-labelledby="install-title">
-      <h2 id="install-title">Install</h2>
-      <p>On Linux or macOS, install Fang with Go 1.23 or later. Running the CLI requires Python 3.10 or later.</p>
-      <div class="command">
-        <pre><code id="install-command">go install github.com/alt-research/awesome-rattle/cmd/fang@master</code></pre>
-        <button class="copy-button" data-copy="install-command" hidden>Copy</button>
+  <main class="wrap" id="content">
+    <section class="intro" id="install" aria-labelledby="title">
+      <div>
+        <h1 id="title">Package manager<br> for <i>Rattle</i></h1>
+        <p class="lead">Use Fang to find libraries, see what their proofs cover, and pin exact revisions in Bazel from the command line.</p>
+        <div class="install-line">
+          <span aria-hidden="true">$</span>
+          <code id="install-command">go install github.com/<wbr>alt-research/<wbr>awesome-rattle/<wbr>cmd/fang@master</code>
+        </div>
+        <p class="requirements">Linux or macOS <span>·</span> Go 1.23+ <span>·</span> Python 3.10+</p>
+        <details class="notes">
+          <summary>Verify installation</summary>
+          <p>Run <code>fang --version</code>. If your shell can’t find Fang, add Go’s bin directory to your <code>PATH</code>. To update Fang, run the install command again.</p>
+        </details>
       </div>
-      <p class="hint">Add Go’s bin directory to your PATH if needed, then run <code>fang --version</code>.</p>
-      <p class="hint">Upgrading from <code>rattle-pkg</code>? Existing projects, caches, and MCP configurations work with Fang.</p>
+      <img class="plate" src="./package.svg" width="540" height="410" alt="Fang project files, from the manifest rattle.json to the lockfile rattle.lock.json and Bazel declarations in rattle.MODULE.bazel.">
     </section>
-    <section class="commands" aria-labelledby="commands-title">
-      <h2 id="commands-title">Common commands</h2>
-      <dl>
-        <div><dt><code>fang search checksum</code></dt><dd>Find libraries, tools, and skills.</dd></div>
-        <div><dt><code>fang info adler2</code></dt><dd>Inspect proof scope and available pins.</dd></div>
-        <div><dt><code>fang catalog refresh</code></dt><dd>Refresh listings and pins without reinstalling.</dd></div>
-      </dl>
-    </section>
-    <section class="questions" id="questions" aria-labelledby="questions-title">
-      <h2 id="questions-title">Common questions</h2>
-      <div class="question-grid">
-        <div>
-          <h3>Can Fang search the catalog offline?</h3>
-          <p>Yes. Fang ships with a catalog snapshot for offline search, package details, and pin previews. Run <code>fang catalog refresh</code> when online to fetch current listings and pins.</p>
+
+    <section class="catalog" id="commands" aria-labelledby="commands-title">
+      <div class="filters">
+        <h2 id="commands-title">Commands</h2>
+        <div id="groups" role="group" aria-label="Filter commands by task" hidden></div>
+        <a class="guide-link" href="https://github.com/alt-research/awesome-rattle/tree/master/tools">Full CLI guide ↗</a>
+      </div>
+      <div>
+        <div id="catalog-controls" hidden>
+          <div class="fields">
+            <label class="search">
+              <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.3" cy="10.3" r="7.3"/><path d="m16 16 5 5"/>
+              </svg>
+              <input type="search" aria-label="Search commands" placeholder="Search commands" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+              <kbd aria-hidden="true">/</kbd>
+            </label>
+            <label class="select category">
+              <select aria-label="Filter commands by task"></select>
+            </label>
+          </div>
+          <p class="visually-hidden" id="results" role="status"></p>
         </div>
-        <div>
-          <h3>Do I need Rattle or Bazel to use Fang?</h3>
-          <p>You can search the catalog and preview pins without either. Building and installing a Rattle program requires Bazel and a bootstrapped Rattle checkout on x86-64 Linux.</p>
-        </div>
-        <div>
-          <h3>Where can I see what a library proves?</h3>
-          <p>Run <code>fang info NAME</code> to see its proof scope and any evidence links. To check a program’s proofs, build its proof target with the Rattle toolchain.</p>
-        </div>
+        <p id="empty" hidden>No commands match. <button type="button">Clear filters</button></p>
+        <section class="library-group">
+          <h3>Find libraries</h3>
+          <dl>
+            <div><dt><code>fang search checksum</code></dt><dd>Search libraries, tools, and skills by keyword.</dd></div>
+            <div><dt><code>fang info adler2</code></dt><dd>Inspect proof scope, evidence links, and available pins.</dd></div>
+            <div><dt><code>fang plan adler2</code></dt><dd>Preview Bazel declarations without changing files.</dd></div>
+            <div><dt><code>fang skill adler2</code></dt><dd>Inspect the library’s skill URL and digest.</dd></div>
+          </dl>
+        </section>
+        <section class="library-group">
+          <h3>Manage dependencies</h3>
+          <p>Run these commands in a Fang project. For an existing Rattle project, run <code>fang init</code> at its root first.</p>
+          <dl>
+            <div><dt><code>fang add adler2 --dry-run</code></dt><dd>Preview the pin and the files that would change.</dd></div>
+            <div><dt><code>fang add adler2</code></dt><dd>Add the dependency and lock its revision.</dd></div>
+            <div><dt><code>fang check</code></dt><dd>Compare the manifest, lockfile, and generated files.</dd></div>
+            <div><dt><code>fang outdated</code></dt><dd>Compare project pins with the active catalog.</dd></div>
+            <div><dt><code>fang update --dry-run</code></dt><dd>Preview changes before updating dependencies.</dd></div>
+            <div><dt><code>fang update adler2</code></dt><dd>Update one library to its current catalog pin.</dd></div>
+          </dl>
+        </section>
+        <section class="library-group">
+          <h3>Build and run</h3>
+          <p>Use x86-64 Linux with Bazel and a bootstrapped Rattle checkout. Set <code>RATTLE_HOME</code> to the absolute path of its inner <code>rattle</code> directory. Build only trusted code.</p>
+          <dl>
+            <div><dt><code>fang new demo</code></dt><dd>Create a starter project. Then run <code>cd demo</code>.</dd></div>
+            <div><dt><code>fang build</code></dt><dd>Check managed files and build the project with Bazel.</dd></div>
+            <div><dt><code>fang run --locked</code></dt><dd>Run the starter using the existing Bazel lockfile.</dd></div>
+            <div><dt><code>fang install --dry-run</code></dt><dd>Preview where the binary would be installed.</dd></div>
+          </dl>
+        </section>
+        <section class="library-group">
+          <h3>Maintain the catalog</h3>
+          <dl>
+            <div><dt><code>fang catalog status</code></dt><dd>Show the active catalog and entry counts.</dd></div>
+            <div><dt><code>fang catalog refresh</code></dt><dd>Download current listings and pins. Project files stay unchanged.</dd></div>
+            <div><dt><code>fang catalog reset</code></dt><dd>Switch back to the bundled or checkout catalog.</dd></div>
+          </dl>
+        </section>
       </div>
     </section>
+
+    <section id="questions" aria-labelledby="faq-title">
+      <h2 id="faq-title">Common questions</h2>
+      <div>
+        <details>
+          <summary>Can I use Fang offline?</summary>
+          <p>Yes. Fang includes a snapshot for search, package details, and pin previews. It can lag behind the website. Run <code>fang catalog status</code> to see which catalog is active. When you’re online, run <code>fang catalog refresh</code> to get the latest listings and pins.</p>
+        </details>
+        <details>
+          <summary>When do I need Rattle and Bazel?</summary>
+          <p>You can search and preview pins without either. To build, run, or install a Rattle program, you need Bazel and a bootstrapped Rattle checkout on x86-64 Linux.</p>
+        </details>
+        <details>
+          <summary>How do I check what a library proves?</summary>
+          <p>Run <code>fang info NAME</code> and review the evidence for the pinned revision. To check your program’s proofs, build its proof target with the Rattle toolchain. <code>fang check</code> only checks project files.</p>
+        </details>
+        <details>
+          <summary>Which files does Fang manage?</summary>
+          <p><code>rattle.json</code> lists direct dependencies. <code>rattle.lock.json</code> records exact revisions and source URLs. Fang generates Bazel declarations in <code>rattle.MODULE.bazel</code> and direct dependency labels in <code>rattle_deps.bzl</code> for starter projects.</p>
+        </details>
+        <details>
+          <summary>Can I keep my rattle-pkg projects?</summary>
+          <p>Yes. Both commands share project files, lockfiles, and the catalog cache. Existing MCP configurations still work. Install Fang and switch your scripts when convenient.</p>
+        </details>
+      </div>
+    </section>
+    <p class="visually-hidden" id="copy-status" role="status"></p>
+    <template id="copy">
+      <button type="button" class="copy">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+          <g><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></g>
+          <path class="check" d="m4 12 5 5L20 6"/>
+        </svg>
+      </button>
+    </template>
   </main>
-  <footer class="wrap footer">
+  <footer class="wrap">
+    <a class="wordmark" href="#top">Fang</a>
     <a href="https://rattle.to/">Awesome Rattle</a>
-    <a href="https://github.com/alt-research/awesome-rattle/tree/master/tools">Fang source and docs</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
 </body>
 </html>

@@ -1,6 +1,6 @@
 const menu = document.querySelector(".menu");
 const nav = document.querySelector("#navigation");
-const current = nav.querySelector("[aria-current]");
+let current = nav.querySelector("[aria-current]");
 menu.hidden = false;
 
 function toggleMenu(open) {
@@ -50,3 +50,23 @@ function positionNavigation() {
 new ResizeObserver(positionNavigation).observe(nav);
 window.addEventListener("pageshow", positionNavigation);
 positionNavigation();
+
+// Single-page guides mark a location instead of a separate page.
+if (current.getAttribute("aria-current") === "location") {
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  function trackSection() {
+    const header = nav.parentElement.offsetHeight;
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= header + 4);
+    // A short final section cannot scroll all the way to the header.
+    const next = atEnd ? links.at(-1) : links[Math.max(0, index)];
+    if (current === next) return;
+    current.removeAttribute("aria-current");
+    current = next;
+    current.setAttribute("aria-current", "location");
+    indicate(current);
+  }
+  window.addEventListener("scroll", trackSection, { passive: true });
+  new ResizeObserver(trackSection).observe(document.body);
+}
