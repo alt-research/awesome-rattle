@@ -286,6 +286,13 @@
     "target": "//crypto_bigint:crypto_bigint",
     "url": "https://github.com/jiayaoqijia/crypto-bigint-rattle"
   },
+  "cssparser-rattle": {
+    "module": "cssparser_rattle",
+    "revision": "1ade81ba83099b4455adbd654b53be17dd5389b0",
+    "skill_sha256": "66ec53cbe0e6379bd173657473440f09dbb953bce64e076f253232685949da11",
+    "target": "//cssparser:cssparser",
+    "url": "https://github.com/jiayaoqijia/cssparser-rattle"
+  },
   "csv-core-rattle": {
     "module": "csv_core_rattle",
     "revision": "09e4cdc1e8093f083c09c47147f7f8267ac80478",
