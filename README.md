@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-174-0969da" alt="Libraries: 174"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-133_of_174-1a7f37" alt="Core behavior proved in 133 of 174 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-175-0969da" alt="Libraries: 175"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-133_of_175-1a7f37" alt="Core behavior proved in 133 of 175 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -75,7 +75,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **133 libraries (76%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **36 libraries (21%)** — The proofs show that some core functions return the results their specifications define.
+  **37 libraries (21%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -270,6 +270,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [qrcode-rattle](https://github.com/jiayaoqijia/qrcode-rattle) | 🟠&nbsp;Partial | QR codes of versions 1 to 40, as text or SVG. Error correction and data bits are proved, placement and masks tested. |
 | [quick-xml-rattle](https://github.com/jiayaoqijia/quick-xml-rattle) | 🟢&nbsp;Core | Pull UTF-8 XML events from slices or chunks, resolve namespaces and write bounded output. No full document validation. Deep or wide inputs can take quadratic time. |
 | [rand_core-rattle](https://github.com/jiayaoqijia/rand_core-rattle) | 🟢&nbsp;Core | Random-generator traits, seed expansion, and block buffering. It makes no random numbers itself. |
+| [raptorq-rattle](https://github.com/jiayaoqijia/raptorq-rattle) | 🟠&nbsp;Partial | Restores data from any large enough set of packets (RFC 6330). A block that decodes is proved to be the original. Slow. |
 | [rattle-machine-learning](https://github.com/alexvresearch/rattle-machine-learning) | 🟠&nbsp;Specific | Classical ML with preprocessing, estimators, and cross-validation. <!-- site-details: Classical machine learning with preprocessing, estimators, and cross-validation. Proofs cover fold indexing. --> |
 | [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf) | 🟠&nbsp;Partial | Protobuf wire decoder with a proof for variable-length integers. <!-- site-details: Protocol Buffers wire decoder with a result proof for variable-length integers and reference tests for message traversal. --> |
 | [reed-solomon-erasure-rattle](https://github.com/jiayaoqijia/reed-solomon-erasure-rattle) | 🟢&nbsp;Core | Reed-Solomon recovery from any k intact shards in a GF(256) stripe of up to 256 shards. <!-- site-details: Proved systematic encoding, acceptance of valid stripes and recovery after known erasures. Tested rejection of inconsistent parity and comparisons with Rust. No detection of silent corruption from k rows or 16-bit field. --> |
