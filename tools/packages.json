@@ -825,6 +825,13 @@
     "target": "//webpki:webpki",
     "url": "https://github.com/jiayaoqijia/rustls-webpki-rattle"
   },
+  "schnorrkel-rattle": {
+    "module": "schnorrkel_rattle",
+    "revision": "14782ef73a7940b75be3d2051a79660d46ba7c7f",
+    "skill_sha256": "74d45bc4822a18b6dd4ac37af0e551c1f3ff014324ee7371a6f9c03759b2efd6",
+    "target": "//schnorrkel:schnorrkel",
+    "url": "https://github.com/jiayaoqijia/schnorrkel-rattle"
+  },
   "scrypt-rattle": {
     "module": "scrypt_rattle",
     "revision": "dae58aa49f17921f9f603ea529bc283a8d332582",

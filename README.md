@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-167-0969da" alt="Libraries: 167"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-128_of_167-1a7f37" alt="Core behavior proved in 128 of 167 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-168-0969da" alt="Libraries: 168"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-129_of_168-1a7f37" alt="Core behavior proved in 129 of 168 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **128 libraries (77%)** — The proofs show that each core function returns the result its specification defines.
+  **129 libraries (77%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **34 libraries (20%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -125,6 +125,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle) | 🟢&nbsp;Core | RIPEMD-160 digests for Bitcoin addresses and similar formats. <!-- site-details: RIPEMD-160 digests for Bitcoin addresses and other formats that need them. RIPEMD-128, RIPEMD-256, and RIPEMD-320 are missing. --> |
 | [rsa-rattle](https://github.com/jiayaoqijia/rsa-rattle) | 🟢&nbsp;Core | RSA signatures with PKCS#1 v1.5 and PSS. Checking accepts exactly what RFC 8017 accepts. No encryption or key generation. |
 | [rustls-webpki-rattle](https://github.com/jiayaoqijia/rustls-webpki-rattle) | 🟢&nbsp;Core | ASCII DNS name matching for certificate subject alternative names. <!-- site-details: ASCII DNS name matching on certificate subject alternative names, with exact names and one-label wildcards. --> |
+| [schnorrkel-rattle](https://github.com/jiayaoqijia/schnorrkel-rattle) | 🟢&nbsp;Core | Schnorr signatures of Polkadot (sr25519) with Merlin transcripts. Every signature that it makes is proved to verify. |
 | [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle) | 🟢&nbsp;Core | scrypt and PBKDF2-HMAC-SHA-256. Variable-time. Use test passwords. <!-- site-details: Keys from passwords with scrypt and PBKDF2-HMAC-SHA-256. Not constant-time, so never use it with real passwords. --> |
 | [sha1-rattle](https://github.com/jiayaoqijia/sha1-rattle) | 🟢&nbsp;Core | SHA-1 digests for compatibility with legacy formats. |
 | [siphasher-rattle](https://github.com/jiayaoqijia/siphasher-rattle) | 🟢&nbsp;Core | SipHash-1-3 and SipHash-2-4 for keyed hashing. |
