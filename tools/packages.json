@@ -776,6 +776,13 @@
     "target": "//radix_trie:radix_trie",
     "url": "https://github.com/jiayaoqijia/radix_trie-rattle"
   },
+  "raft-rattle": {
+    "module": "raft_rattle",
+    "revision": "b5429930d6da0eec9d88142dd19043ebd045748f",
+    "skill_sha256": "72a69ea8395562142dfa5183c963d1323c3c11b6bcaeb5d94c12456527c5758c",
+    "target": "//raft:raft",
+    "url": "https://github.com/jiayaoqijia/raft-rattle"
+  },
   "rand_chacha-rattle": {
     "module": "rand_chacha_rattle",
     "revision": "86ac226627da00e9bccc5077ee8fa64aae13503c",

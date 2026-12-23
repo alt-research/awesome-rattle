@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **82 listed · 10 in progress · 1 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **83 listed · 9 in progress · 1 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -149,7 +149,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 87 | `write-ahead log` | Check first | — | Choose a maintained write-ahead log crate. |
 | 88 | `redb` | Open | — | — |
 | 89 | [smoltcp-rattle](https://github.com/jiayaoqijia/smoltcp-rattle) | Listed | jiayaoqijia | TCP, UDP and ICMP sockets, buffers and formats proved. The interface tested. No IPv6 there, fragments or congestion control. |
-| 90 | `raft` | In progress | jiayaoqijia / claude-finish | Claimed 23 Dec, after smoltcp. Main use: the Raft consensus of one node, with elections, log replication and commit, as in the crate raft. |
+| 90 | [raft-rattle](https://github.com/jiayaoqijia/raft-rattle) | Listed | jiayaoqijia | Elections, log replication and commits of one node proved, with one vote per term. No snapshots or membership changes. Cluster safety is not proved. |
 
 ## Additional candidates
 
