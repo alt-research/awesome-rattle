@@ -860,6 +860,13 @@
     "target": "//rsa:rsa",
     "url": "https://github.com/jiayaoqijia/rsa-rattle"
   },
+  "rstar-rattle": {
+    "module": "rstar_rattle",
+    "revision": "223645011162d6634b12c1182ca429b92a7efa1b",
+    "skill_sha256": "f0bdf70eb14ef685ea4322351906a2baddebfdb2f28594a904380635e62fca8a",
+    "target": "//rstar:rstar",
+    "url": "https://github.com/jiayaoqijia/rstar-rattle"
+  },
   "ruint-rattle": {
     "module": "ruint_rattle",
     "revision": "cc566dc0b235065ec8672c9529049428289cec1b",

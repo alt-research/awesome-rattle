@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **83 listed · 10 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **84 listed · 9 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -101,7 +101,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 59 | [im-rattle](https://github.com/jiayaoqijia/im-rattle) | Listed | jiayaoqijia | HashMap with shared nodes proved for every key and hasher. Vector, OrdMap, the sets and iterators are missing. |
 | 60 | `tdigest` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec, after hyperloglogplus. Main use: quantiles of a stream in little memory. |
 | 61 | [hyperloglogplus-rattle](https://github.com/jiayaoqijia/hyperloglogplus-rattle) | Listed | jiayaoqijia | What a sketch holds proved: order and repeats do not matter, a merge is the union. The estimate tested. No HyperLogLogPF. |
-| 62 | `rstar` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, after im. Main use: an R*-tree with bulk loading and nearest neighbours. |
+| 62 | [rstar-rattle](https://github.com/jiayaoqijia/rstar-rattle) | Listed | jiayaoqijia | Insertion, removal, box search and nearest neighbor proved for 2D integer points. That calls end is tested. No rectangles or bulk load. |
 
 ## Text and search
 
