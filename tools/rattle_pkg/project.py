@@ -148,7 +148,7 @@ class Project:
 
     def read(self, check=True):
         if not self.module.exists():
-            raise ValueError("Missing module include. Run rattle-pkg init in a Rattle project")
+            raise ValueError("Missing module include. Run the init command in a Rattle project")
         if not any((self.root / name).is_file() for name in ("BUILD", "BUILD.bazel")):
             raise ValueError("Root BUILD file required by the module include")
         manifest = read_json(self.manifest)

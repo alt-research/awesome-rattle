@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fang — Package manager for Rattle</title>
+  <meta name="description" content="Find Rattle libraries, inspect their proof scope, and pin exact revisions for Bazel with Fang.">
+  <meta name="theme-color" content="#003020">
+  <link rel="canonical" href="https://fang.rattle.to/">
+  <link rel="icon" type="image/svg+xml" href="./fang-favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fang — Package manager for Rattle">
+  <meta property="og:description" content="Find Rattle libraries, inspect their proof scope, and pin exact revisions for Bazel.">
+  <meta property="og:url" content="https://fang.rattle.to/">
+  <meta property="og:image" content="https://fang.rattle.to/fang-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fang package manager for Rattle">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./copy.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap topbar">
+      <a class="brand" href="./" aria-label="Fang home">
+        <img src="./fang-horizontal-reverse.svg" width="148" height="48" alt="Fang">
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="https://rattle.to/">Catalog</a>
+        <a href="https://github.com/alt-research/awesome-rattle/tree/master/tools">GitHub ↗</a>
+      </nav>
+    </div>
+    <div class="wrap hero">
+      <div>
+        <h1>Package manager for Rattle</h1>
+        <p>Find libraries by what they do, see what their proofs cover, and pin exact revisions in your Bazel project.</p>
+        <div class="hero-links">
+          <a class="button" href="#install">Install Fang</a>
+          <a href="https://github.com/alt-research/awesome-rattle/tree/master/tools">Documentation ↗</a>
+        </div>
+      </div>
+      <div class="preview" aria-label="Fang command examples">
+        <img class="preview-mark" src="./fang-icon-primary.svg" width="100" height="100" alt="">
+        <pre><code><span aria-hidden="true">$ </span>fang search checksum
+<span aria-hidden="true">$ </span>fang info adler2
+<span aria-hidden="true">$ </span>fang add adler2</code></pre>
+      </div>
+    </div>
+  </header>
+  <main class="wrap content">
+    <section id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Install</h2>
+      <p>On Linux or macOS, install Fang with Go 1.23 or later. Running the CLI requires Python 3.10 or later.</p>
+      <div class="command">
+        <pre><code id="install-command">go install github.com/alt-research/awesome-rattle/cmd/fang@latest</code></pre>
+        <button class="copy-button" data-copy="install-command" hidden>Copy</button>
+      </div>
+      <p class="hint">Add Go’s bin directory to your PATH if needed, then run <code>fang --version</code>.</p>
+      <p class="hint">Upgrading from <code>rattle-pkg</code>? Existing projects, caches, and MCP configurations work with Fang.</p>
+    </section>
+    <section class="commands" aria-labelledby="commands-title">
+      <h2 id="commands-title">Common commands</h2>
+      <dl>
+        <div><dt><code>fang search checksum</code></dt><dd>Find libraries, tools, and skills.</dd></div>
+        <div><dt><code>fang info adler2</code></dt><dd>Inspect proof scope and available pins.</dd></div>
+        <div><dt><code>fang catalog refresh</code></dt><dd>Refresh listings and pins without reinstalling.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <a href="https://rattle.to/">Awesome Rattle</a>
+    <a href="https://github.com/alt-research/awesome-rattle/tree/master/tools">Fang source and docs</a>
+  </footer>
+</body>
+</html>

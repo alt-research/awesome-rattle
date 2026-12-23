@@ -29,9 +29,9 @@ class TestRefresh(unittest.TestCase):
         self.pins["adler2-rattle"]["revision"] = "c" * 40
         self.ref = json.dumps({"object": {"type": "commit", "sha": "a" * 40}})
 
-    def cli(self, *args):
+    def cli(self, *args, launcher="fang"):
         text = subprocess.check_output(
-            [sys.executable, TOOLS / "rattle-pkg", "--json", *args], cwd=self.root, text=True
+            [sys.executable, TOOLS / launcher, "--json", *args], cwd=self.root, text=True
         )
         return json.loads(text)
 
@@ -48,6 +48,7 @@ class TestRefresh(unittest.TestCase):
             call(refresh.MASTER), call(base + "/README.md"), call(base + "/tools/packages.json")
         ])
         self.assertEqual(self.cli("catalog", "status")["revision"], catalog.revision)
+        self.assertEqual(self.cli("catalog", "status", launcher="rattle-pkg")["revision"], catalog.revision)
         self.assertEqual(self.cli("info", "adler2")["revision"], "c" * 40)
         self.assertIn("adler2-rattle", self.cli("outdated"))
         self.assertEqual((self.root / "rattle.lock.json").read_bytes(), before)

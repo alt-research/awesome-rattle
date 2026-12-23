@@ -3,7 +3,7 @@ package catalog
 
 import "embed"
 
-// Snapshot contains only the files needed by rattle-pkg at runtime.
+// Snapshot contains only the files needed by Fang at runtime.
 //
 //go:embed README.md tools/packages.json tools/rattle_pkg/*.py
 var Snapshot embed.FS

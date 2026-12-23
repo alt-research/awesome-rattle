@@ -8,7 +8,8 @@ out=$(cd "$1" && pwd)
 cd "$(dirname "$0")/.."
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-name=rattle-pkg-linux-amd64
+name=fang-linux-amd64
+legacy_name=rattle-pkg-linux-amd64
 # Record licenses for the Ubuntu 24.04 runtime libraries in the release.
 # Recheck this list with pyi-archive_viewer when changing build environments.
 notices=$work/NOTICES.txt
@@ -23,8 +24,10 @@ print(distribution("pyinstaller").read_text("licenses/COPYING.txt").strip())' >>
 python3 -m PyInstaller --onefile --noupx --name "$name" \
     --distpath "$out" --specpath "$work" --workpath "$work/build" \
     --add-data "$PWD/README.md:." --add-data "$PWD/tools/packages.json:tools" \
-    --add-data "$notices:." --exclude-module rattle_pkg.server "$PWD/tools/rattle-pkg"
+    --add-data "$notices:." --exclude-module rattle_pkg.server "$PWD/tools/fang"
 cd "$out"
 "./$name" --json search --kind library >/dev/null
 "./$name" --licenses | cmp - "$notices"
 sha256sum "$name" > "$name.sha256"
+cp "$name" "$legacy_name"
+sha256sum "$legacy_name" > "$legacy_name.sha256"

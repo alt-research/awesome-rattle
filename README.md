@@ -41,11 +41,11 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 
 ## Tools
 
+- [Fang](https://github.com/alt-research/awesome-rattle/tree/master/tools) — Package manager for Rattle. Search the catalog, pin libraries for Bazel, install skills, and preview dependencies through a read-only MCP server. Formerly rattle-pkg.
 - [Maraca](https://github.com/apenugon/maraca) — Package manager, build system, and registry ([maraca.dev](https://maraca.dev/)) for Rattle with lockfiles, trust policies, contract-strength auditing, and server-side proof checks.
 - [rattle-arm](https://github.com/jiayaoqijia/rattle-arm) — Port of Rattle to Apple silicon Macs and Linux on ARM. Its proofs stop at MIR, the compiler’s intermediate code, and don’t cover the ARM executable.
 - [Rattle Index](https://github.com/safdafang/rattle-index) — Searchable Rattle and AnTT catalog with JSON exports, static analysis, and automated Linux build and proof checks for supported projects.
 - [rattle-lsp](https://github.com/Maokami/rattle-lsp) — Neovim integration for jumping from Rattle contracts to AnTT definitions and inspecting proof goals.
-- [rattle-pkg](https://github.com/alt-research/awesome-rattle/tree/master/tools) — Search this catalog, pin libraries for Bazel, install skills and preview dependencies through a read-only MCP server.
 - [Rattle Toolchain](https://github.com/ngomes82/rattle-toolchain) — Docker build recipe for Rattle and AnTT on Linux amd64.
 - [rattle-wasm](https://github.com/RattleNative/rattle-wasm) — Experimental WebAssembly backend for selected Rattle functions, with an SDK and Cloudflare Workers examples.
 - [Rewrite Everything](https://rewriteeverything.org/) — Open coordination board tracking verified Rattle rewrites of common libraries and subsystems with per-target verification layer contracts and claim leases.
