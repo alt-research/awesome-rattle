@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-204-0969da" alt="Libraries: 204"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-148_of_204-1a7f37" alt="Core behavior proved in 148 of 204 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-205-0969da" alt="Libraries: 205"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-149_of_205-1a7f37" alt="Core behavior proved in 149 of 205 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -75,7 +75,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **148 libraries (73%)** — The proofs show that each core function returns the result its specification defines.
+  **149 libraries (73%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **53 libraries (26%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -102,6 +102,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | --- | --- | --- |
 | [aes-gcm-rattle](https://github.com/jiayaoqijia/aes-gcm-rattle) | 🟢&nbsp;Core | AES-128-GCM and AES-256-GCM. Sealing, opening and the refusal of altered messages proved. Without AES instructions, and no claim about timing. |
 | [aes-gcm-siv-rattle](https://github.com/jiayaoqijia/aes-gcm-siv-rattle) | 🟢&nbsp;Core | AES-128 and AES-256-GCM-SIV of RFC 8452, which survives a repeated nonce. Sealing, opening and refusing are proved. |
+| [aes-rattle](https://github.com/jiayaoqijia/aes-rattle) | 🟢&nbsp;Core | AES of FIPS 197 for all three key lengths, with counter mode and CBC with PKCS #7 padding: every block, both modes and their round trips proved. No AES-NI, and neither mode detects tampering. |
 | [argon2-rattle](https://github.com/jiayaoqijia/argon2-rattle) | 🟢&nbsp;Core | Single-threaded Argon2id v19 with configurable lanes, passes, memory and tag length. |
 | [bcrypt-rattle](https://github.com/jiayaoqijia/bcrypt-rattle) | 🟢&nbsp;Core | The bcrypt password hash, its text format and the check of a password proved. Random salts tested. Its timing depends on the password. |
 | [bip32-rattle](https://github.com/jiayaoqijia/bip32-rattle) | 🟢&nbsp;Core | Hierarchical keys of BIP 32 on secp256k1, with paths and xprv and xpub texts. Each key is proved. Not constant time. |

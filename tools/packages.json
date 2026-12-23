@@ -20,6 +20,13 @@
     "target": "//aes_gcm_siv:aes_gcm_siv",
     "url": "https://github.com/jiayaoqijia/aes-gcm-siv-rattle"
   },
+  "aes-rattle": {
+    "module": "aes_rattle",
+    "revision": "81974288035725e44ccb3f90fce13c96d4772ead",
+    "skill_sha256": "1bda723ae54f3bada739104a03e45ee34c0370fa155182109c10d0c4d4ec505b",
+    "target": "//aes:aes",
+    "url": "https://github.com/jiayaoqijia/aes-rattle"
+  },
   "ahash-rattle": {
     "module": "ahash_rattle",
     "revision": "afd0f45b10ac3105e609f5e07629033b8916e308",
