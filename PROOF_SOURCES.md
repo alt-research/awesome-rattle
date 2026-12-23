@@ -38,6 +38,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [encoding_rs-rattle](https://github.com/jiayaoqijia/encoding_rs-rattle/blob/274ce5113e8b7b8bc1b8c988df792cbf18cbb80c/SOUNDNESS.md)
 - [ethereum_ssz-rattle](https://github.com/jiayaoqijia/ethereum_ssz-rattle/blob/main/SOUNDNESS.md)
 - [fast-float2-rattle](https://github.com/jiayaoqijia/fast-float2-rattle/blob/06adf4771e4d46c1a8153409bdbe1d95c77c5f4d/SOUNDNESS.md)
+- [fastrand-rattle](https://github.com/jiayaoqijia/fastrand-rattle/blob/1298073da48ace328785a0238071313d735b6788/SOUNDNESS.md)
 - [fdt-rattle](https://github.com/jiayaoqijia/fdt-rattle/blob/main/SOUNDNESS.md)
 - [frost-ristretto255-rattle](https://github.com/jiayaoqijia/frost-ristretto255-rattle/blob/07f649dc8b3af52a05d0d22e486e1405f5d14e37/SOUNDNESS.md)
 - [gif-rattle](https://github.com/jiayaoqijia/gif-rattle/blob/78605e321908322970c41c162f9b32ffeb7d2787/SOUNDNESS.md)
