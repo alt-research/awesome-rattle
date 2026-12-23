@@ -769,6 +769,13 @@
     "target": "//quick_xml:quick_xml",
     "url": "https://github.com/jiayaoqijia/quick-xml-rattle"
   },
+  "radix_trie-rattle": {
+    "module": "radix_trie_rattle",
+    "revision": "69e998568129a205ac0f624a2bd8c4a8adc64058",
+    "skill_sha256": "df75a34a38dec9d0230e002dda94caf797f43e75a9ca363d3e1effb92056a9fd",
+    "target": "//radix_trie:radix_trie",
+    "url": "https://github.com/jiayaoqijia/radix_trie-rattle"
+  },
   "rand_chacha-rattle": {
     "module": "rand_chacha_rattle",
     "revision": "86ac226627da00e9bccc5077ee8fa64aae13503c",
