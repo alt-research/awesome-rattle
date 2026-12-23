@@ -335,6 +335,13 @@
     "target": "//ssz:ssz",
     "url": "https://github.com/jiayaoqijia/ethereum_ssz-rattle"
   },
+  "etherparse-rattle": {
+    "module": "etherparse_rattle",
+    "revision": "e81147fe831a13e187bf2f371384c9882fd9c286",
+    "skill_sha256": "637b32255ddbeb14330c420608bf48b2e2ac19a050127d54ba7abe749878b4d7",
+    "target": "//etherparse:etherparse",
+    "url": "https://github.com/jiayaoqijia/etherparse-rattle"
+  },
   "fast-float2-rattle": {
     "module": "fast_float2_rattle",
     "revision": "06adf4771e4d46c1a8153409bdbe1d95c77c5f4d",
