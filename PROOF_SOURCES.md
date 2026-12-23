@@ -6,6 +6,7 @@ These upstream references document the scope of the proofs reported by each proj
 
 - [aes-gcm-rattle](https://github.com/jiayaoqijia/aes-gcm-rattle/blob/36101e681b62c9dbc4531ad763824a7d12bc2d04/SOUNDNESS.md)
 - [aes-gcm-siv-rattle](https://github.com/jiayaoqijia/aes-gcm-siv-rattle/blob/1896470fc2bb746a0b100abb46d4292ef20576e5/SOUNDNESS.md)
+- [aes-rattle](https://github.com/jiayaoqijia/aes-rattle/blob/81974288035725e44ccb3f90fce13c96d4772ead/SOUNDNESS.md)
 - [ahash-rattle](https://github.com/jiayaoqijia/ahash-rattle/blob/afd0f45b10ac3105e609f5e07629033b8916e308/SOUNDNESS.md)
 - [alloy-rlp-rattle](https://github.com/jiayaoqijia/alloy-rlp-rattle/blob/main/SOUNDNESS.md)
 - [alloy-sol-types-rattle](https://github.com/jiayaoqijia/alloy-sol-types-rattle/blob/851192c5ba98e5011c562c53bfe7add6795f4b49/SOUNDNESS.md)
