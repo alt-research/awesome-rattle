@@ -454,6 +454,13 @@
     "target": "//hkdf:hkdf",
     "url": "https://github.com/jiayaoqijia/hkdf-rattle"
   },
+  "hmac-rattle": {
+    "module": "hmac_rattle",
+    "revision": "dd08f9389d09cda6af8ef1a5d7c8fa71fd450f41",
+    "skill_sha256": "f60c9ac38bda419252a54a61de13868debd945a38924bfc8b3dcc366ad5bb3e5",
+    "target": "//hmac:hmac",
+    "url": "https://github.com/jiayaoqijia/hmac-rattle"
+  },
   "hound-rattle": {
     "module": "hound_rattle",
     "revision": "ed9b2e7933c3d439b721105ce8566161d4e70a8f",
