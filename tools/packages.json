@@ -461,6 +461,13 @@
     "target": "//idna:idna",
     "url": "https://github.com/jiayaoqijia/idna-rattle"
   },
+  "im-rattle": {
+    "module": "im_rattle",
+    "revision": "c428b678529a6f6111082aaac17a8b12c101040e",
+    "skill_sha256": "71ed6f8497e2c3f5c73c8b1760c470945d5ca877d0e1b031fd283e20a29f1367",
+    "target": "//im:im",
+    "url": "https://github.com/jiayaoqijia/im-rattle"
+  },
   "image-webp-rattle": {
     "module": "image_webp_rattle",
     "revision": "b33a5ab03f5d165e8d04fe863ba4c318147f2365",
