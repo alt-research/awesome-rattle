@@ -107,6 +107,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle/blob/main/SOUNDNESS.md)
 - [serde_json-rattle](https://github.com/jiayaoqijia/serde_json-rattle/blob/69861dcd5e390f3bb5dcf24d21a10e44b9dc6077/SOUNDNESS.md)
 - [sfv-rattle](https://github.com/jiayaoqijia/sfv-rattle/blob/main/SOUNDNESS.md)
+- [sha2-rattle](https://github.com/jiayaoqijia/sha2-rattle/blob/e30a26669caa516c92889c4d80cb4bae61eb1580/SOUNDNESS.md)
 - [shlex-rattle](https://github.com/jiayaoqijia/shlex-rattle/blob/main/SOUNDNESS.md)
 - [similar-rattle](https://github.com/jiayaoqijia/similar-rattle/blob/7121dc92b5e257876153ce086c425db8b5832bf6/SOUNDNESS.md)
 - [slotmap-rattle](https://github.com/jiayaoqijia/slotmap-rattle/blob/e1085e50cd65e3149a66422381ad4ae5e3a78f26/SOUNDNESS.md)
