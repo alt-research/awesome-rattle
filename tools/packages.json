@@ -762,6 +762,13 @@
     "target": "//priority_queue:priority_queue",
     "url": "https://github.com/jiayaoqijia/priority-queue-rattle"
   },
+  "pulldown-cmark-rattle": {
+    "module": "pulldown_cmark_rattle",
+    "revision": "4fe533d2aeb8a3e4b85641d916e92ef5cfd59a8d",
+    "skill_sha256": "ad118de10878cc3fa509764e342650d4cf6a9678e95f2feb090ae9e4a20aa1f8",
+    "target": "//pulldown_cmark:pulldown_cmark",
+    "url": "https://github.com/jiayaoqijia/pulldown-cmark-rattle"
+  },
   "qoi-rattle": {
     "module": "qoi_rattle",
     "revision": "5ff7c8f7124692aec5105216597195a6b07c20cd",
