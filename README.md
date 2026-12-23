@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-181-0969da" alt="Libraries: 181"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-135_of_181-1a7f37" alt="Core behavior proved in 135 of 181 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-182-0969da" alt="Libraries: 182"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-136_of_182-1a7f37" alt="Core behavior proved in 136 of 182 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **135 libraries (75%)** — The proofs show that each core function returns the result its specification defines.
+  **136 libraries (75%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **41 libraries (23%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -130,6 +130,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [schnorrkel-rattle](https://github.com/jiayaoqijia/schnorrkel-rattle) | 🟢&nbsp;Core | Schnorr signatures of Polkadot (sr25519) with Merlin transcripts. Every signature that it makes is proved to verify. |
 | [scrypt-rattle](https://github.com/jiayaoqijia/scrypt-rattle) | 🟢&nbsp;Core | scrypt and PBKDF2-HMAC-SHA-256. Variable-time. Use test passwords. <!-- site-details: Keys from passwords with scrypt and PBKDF2-HMAC-SHA-256. Not constant-time, so never use it with real passwords. --> |
 | [sha1-rattle](https://github.com/jiayaoqijia/sha1-rattle) | 🟢&nbsp;Core | SHA-1 digests for compatibility with legacy formats. |
+| [sha2-rattle](https://github.com/jiayaoqijia/sha2-rattle) | 🟢&nbsp;Core | SHA-224, SHA-256, SHA-384, SHA-512 and SHA-512/224 and /256, proved equal to FIPS 180-4 for messages in any pieces. No SHA instructions. |
 | [siphasher-rattle](https://github.com/jiayaoqijia/siphasher-rattle) | 🟢&nbsp;Core | SipHash-1-3 and SipHash-2-4 for keyed hashing. |
 | [sm3-rattle](https://github.com/jiayaoqijia/sm3-rattle) | 🟢&nbsp;Core | SM3 digests of GB/T 32905-2016, for whole messages and streams. |
 | [sm4-rattle](https://github.com/jiayaoqijia/sm4-rattle) | 🟢&nbsp;Core | SM4 block encryption and decryption of GB/T 32907-2016. Table based, so its timing depends on the key. No modes of operation. |

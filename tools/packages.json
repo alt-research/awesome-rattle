@@ -937,6 +937,13 @@
     "target": "//sha1:sha1",
     "url": "https://github.com/jiayaoqijia/sha1-rattle"
   },
+  "sha2-rattle": {
+    "module": "sha2_rattle",
+    "revision": "e30a26669caa516c92889c4d80cb4bae61eb1580",
+    "skill_sha256": "c6f8e78de46c1f56d551c1daf99559578fa3b49e3aa4fe9a8c9d7eaee1ecbf6e",
+    "target": "//sha2:sha2",
+    "url": "https://github.com/jiayaoqijia/sha2-rattle"
+  },
   "shlex-rattle": {
     "module": "shlex_rattle",
     "revision": "55fb63eec108f0f018d0faf95c716211c883ecdf",
