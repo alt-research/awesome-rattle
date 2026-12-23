@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **73 listed · 15 in progress · 4 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **74 listed · 14 in progress · 4 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -83,7 +83,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 46 | [rust_decimal-rattle](https://github.com/jiayaoqijia/rust_decimal-rattle) | Listed | jiayaoqijia | Sums, products, order, rounding, conversions and text proved for every value. Division and reading from text tested. |
 | 47 | [ordered-float-rattle](https://github.com/jiayaoqijia/ordered-float-rattle) | Listed | jiayaoqijia | Order, equality, hashing and arithmetic of OrderedFloat and NotNan proved for f64. No f32 or num-traits. |
 | 48 | [crypto-bigint-rattle](https://github.com/jiayaoqijia/crypto-bigint-rattle) | Listed | jiayaoqijia | Arithmetic, division, modular arithmetic, Montgomery form and bytes proved. No inverses or constant-time division yet. |
-| 49 | `libm` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec, next in its lane. Main use: math functions without std; the exact ones proved, the others bit for bit as the crate. |
+| 49 | [libm-rattle](https://github.com/jiayaoqijia/libm-rattle) | Listed | jiayaoqijia | 18 exact functions proved. sin, exp, log, pow and 62 more only tested, 19 of them on every 32-bit float. No erf or gamma. |
 
 ## Collections
 

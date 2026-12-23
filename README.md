@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-170-0969da" alt="Libraries: 170"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-131_of_170-1a7f37" alt="Core behavior proved in 131 of 170 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-171-0969da" alt="Libraries: 171"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-131_of_171-1a7f37" alt="Core behavior proved in 131 of 171 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -75,7 +75,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **131 libraries (77%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **34 libraries (20%)** — The proofs show that some core functions return the results their specifications define.
+  **35 libraries (20%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -248,6 +248,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [itoa-rattle](https://github.com/jiayaoqijia/itoa-rattle) | 🟢&nbsp;Core | Format integers as decimal text. |
 | [leb128-rattle](https://github.com/jiayaoqijia/leb128-rattle) | 🟢&nbsp;Core | Encode and decode variable-length integers in LEB128. |
 | [lexical-core-rattle](https://github.com/jiayaoqijia/lexical-core-rattle) | 🟢&nbsp;Core | Integers up to 64 bits and floats, read from decimal text and written to it, with exact errors and their places. Default format only. |
+| [libm-rattle](https://github.com/jiayaoqijia/libm-rattle) | 🟠&nbsp;Partial | The C math functions. 18 exact ones such as sqrt and floor are proved, 66 others give the bits of the Rust crate in tests. |
 | [lz4_flex-rattle](https://github.com/jiayaoqijia/lz4_flex-rattle) | 🟢&nbsp;Core | Raw LZ4 blocks with bounded decoding and overlapping matches. |
 | [miniz_oxide-rattle](https://github.com/jiayaoqijia/miniz_oxide-rattle) | 🟠&nbsp;Partial | Raw DEFLATE and zlib streams. Huffman construction, bit operations and history updates proved. Rust buffer coordination tested. Fixed-code encoder only. |
 | [num-bigint-rattle](https://github.com/jiayaoqijia/num-bigint-rattle) | 🟢&nbsp;Core | Arbitrary-precision integer arithmetic. Not constant-time, so not for secret keys. |
