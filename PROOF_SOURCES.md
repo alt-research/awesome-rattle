@@ -17,6 +17,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [bip32-rattle](https://github.com/jiayaoqijia/bip32-rattle/blob/6f42ccc687bfd6dc04d0e0083a61c1f37378b8ea/SOUNDNESS.md)
 - [bip39-rattle](https://github.com/jiayaoqijia/bip39-rattle/blob/c2beb3a0ed99b4ea9005d8f285f810a87c04248d/SOUNDNESS.md)
 - [bit-vec-rattle](https://github.com/jiayaoqijia/bit-vec-rattle/blob/main/SOUNDNESS.md)
+- [bitvec-rattle](https://github.com/jiayaoqijia/bitvec-rattle/blob/194c8d5ed254b17cf82e1b68c58e23bbbee24d27/SOUNDNESS.md)
 - [blake2-rattle](https://github.com/jiayaoqijia/blake2-rattle/blob/main/SOUNDNESS.md)
 - [bls12_381-rattle](https://github.com/jiayaoqijia/bls12_381-rattle/blob/main/SOUNDNESS.md)
 - [borsh-rattle](https://github.com/jiayaoqijia/borsh-rattle/blob/9b59b732f69807417596db2c62656a988b8da28d/SOUNDNESS.md)
