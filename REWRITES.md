@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **84 listed · 9 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **85 listed · 8 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -58,7 +58,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 26 | [aes-gcm-rattle](https://github.com/jiayaoqijia/aes-gcm-rattle) | Listed | jiayaoqijia | Sealing, opening and refusal of altered messages proved against SP 800-38D and FIPS 197. 96-bit nonces. No claim about timing. |
 | 27 | [rand_chacha-rattle](https://github.com/jiayaoqijia/rand_chacha-rattle) | Listed | jiayaoqijia | Every word, seek, stream and fill proved for all seeds, with the traits of rand_core. Seeds are not erased. |
 | 28 | [aes-gcm-siv-rattle](https://github.com/jiayaoqijia/aes-gcm-siv-rattle) | Listed | jiayaoqijia | Sealing, opening and refusing proved against RFC 8452 for all keys and messages. No aead traits, no AES instructions. |
-| 29 | `p384` | In progress | jiayaoqijia / claude-time | Claimed 23 Dec, after raptorq. Main use: ECDSA signatures on P-384, as in web certificates. |
+| 29 | [p384-rattle](https://github.com/jiayaoqijia/p384-rattle) | Listed | jiayaoqijia | Reading keys and signatures and verifying them proved against FIPS 186-5. The group law is not proved. No signing, since the code is not constant-time. |
 | 30 | [subtle-rattle](https://github.com/jiayaoqijia/subtle-rattle) | Listed | jiayaoqijia | Equality, order, selection and CtOption proved for all values, written with masks. No claim about compiled timing. |
 | 31 | [bcrypt-rattle](https://github.com/jiayaoqijia/bcrypt-rattle) | Listed | jiayaoqijia | Hash, text format and password check proved. Random salts tested. Timing depends on the password. |
 | 32 | [sm3-rattle](https://github.com/jiayaoqijia/sm3-rattle) | Listed | jiayaoqijia | Digest and streaming proved against GB/T 32905-2016. HMAC and state serialization are missing. |
