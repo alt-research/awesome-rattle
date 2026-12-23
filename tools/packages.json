@@ -230,6 +230,13 @@
     "target": "//chacha20poly1305:chacha20poly1305",
     "url": "https://github.com/jiayaoqijia/chacha20poly1305-rattle"
   },
+  "chrono-rattle": {
+    "module": "chrono_rattle",
+    "revision": "200f75204cd55899a607c2dc9ddf6837b381f173",
+    "skill_sha256": "f8dead181bdec81599352b6d4da0256f07af1d877c97ec173a8dccfe14d40f2b",
+    "target": "//chrono:chrono",
+    "url": "https://github.com/jiayaoqijia/chrono-rattle"
+  },
   "ciborium-rattle": {
     "module": "ciborium_ll_rattle",
     "revision": "80fbe8e4799814ac7272e10a3a7666a6b892f202",

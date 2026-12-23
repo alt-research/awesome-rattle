@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-198-0969da" alt="Libraries: 198"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-144_of_198-1a7f37" alt="Core behavior proved in 144 of 198 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-199-0969da" alt="Libraries: 199"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-145_of_199-1a7f37" alt="Core behavior proved in 145 of 199 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **144 libraries (73%)** — The proofs show that each core function returns the result its specification defines.
+  **145 libraries (73%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **49 libraries (25%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -248,6 +248,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle) | 🟢&nbsp;Core | Base58 with checksums. Variable-time. Use public inputs. <!-- site-details: Base58 text for Bitcoin addresses, Solana keys, and similar formats, with checksums. Not constant-time, so not for secret keys. --> |
 | [byteorder-rattle](https://github.com/jiayaoqijia/byteorder-rattle) | 🟢&nbsp;Core | Read and write integers in big-endian or little-endian byte order. |
 | [bzip2-rattle](https://github.com/jiayaoqijia/bzip2-rattle) | 🟠&nbsp;Partial | Streaming bzip2 decoder. Bit fields, move-to-front, run expansion and CRC steps proved. Inverse block sorting and stream I/O tested. No encoder or randomized blocks. |
+| [chrono-rattle](https://github.com/jiayaoqijia/chrono-rattle) | 🟢&nbsp;Core | Dates, times, spans, UTC offsets, strftime formats and RFC 3339 for the years -262143 to 262142, proved by one definition of the calendar. No local time zones, current time or serde. |
 | [ciborium-rattle](https://github.com/jiayaoqijia/ciborium-rattle) | 🟢&nbsp;Core | CBOR header encoding and decoding for all eight major types, including raw floating-point bits. |
 | [claxon-rattle](https://github.com/jiayaoqijia/claxon-rattle) | 🟠&nbsp;Partial | FLAC decoding with tags. Checksums, Rice values, predictors and stereo are proved, the reading of the stream is tested. |
 | [csv-core-rattle](https://github.com/jiayaoqijia/csv-core-rattle) | 🟢&nbsp;Core | CSV records with a strict byte reader and an always-quoted writer. |
