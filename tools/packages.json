@@ -986,6 +986,13 @@
     "target": "//ruzstd:ruzstd",
     "url": "https://github.com/jiayaoqijia/ruzstd-rattle"
   },
+  "safetensors-rattle": {
+    "module": "safetensors_rattle",
+    "revision": "ede0bb229a0771beb54c328513d8106707e976d1",
+    "skill_sha256": "969c025a78275410f8e3da2f33ee05cd374e8fec6f0e6494b08e624706ff5450",
+    "target": "//safetensors:safetensors",
+    "url": "https://github.com/jiayaoqijia/safetensors-rattle"
+  },
   "schnorrkel-rattle": {
     "module": "schnorrkel_rattle",
     "revision": "14782ef73a7940b75be3d2051a79660d46ba7c7f",
