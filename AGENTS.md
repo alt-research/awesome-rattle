@@ -8,7 +8,7 @@ Read the [rewrite tracker](REWRITES.md) on the latest master and check pending c
 
 ## Editing the catalog
 
-- Follow the [contribution guide](CONTRIBUTING.md). Link to the upstream project and confirm its purpose from its documentation.
+- Apply the [catalog review standard](CONTRIBUTING.md#review-a-new-repository) and [review outcomes](CONTRIBUTING.md#review-outcomes) to inclusion requests and corrections. Link to the upstream project and confirm its purpose from its documentation.
 - Use the existing sections and keep library entries alphabetical within each section. Preserve the centered header and update the contents when headings change.
 - Keep proof labels tied to the property, functions, and version described by the source. For new or changed classifications, record the upstream evidence in [Proof sources](PROOF_SOURCES.md).
 - When library entries or proof labels change, update the coverage summary, percentages, and both metrics badges in the same change. The application examples are outside the library totals.
