@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-196-0969da" alt="Libraries: 196"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-142_of_196-1a7f37" alt="Core behavior proved in 142 of 196 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-197-0969da" alt="Libraries: 197"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-143_of_197-1a7f37" alt="Core behavior proved in 143 of 197 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **142 libraries (72%)** — The proofs show that each core function returns the result its specification defines.
+  **143 libraries (73%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **49 libraries (25%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -183,6 +183,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [lru-rattle](https://github.com/jiayaoqijia/lru-rattle) | 🟢&nbsp;Core | A bounded cache that evicts the least recently used item. |
 | [once_cell-rattle](https://github.com/jiayaoqijia/once_cell-rattle) | 🟠&nbsp;Specific | Write-once cells and lazy values. Data-race freedom is proved. <!-- site-details: Write-once cells and values initialized on first use. Freedom from data races is proved. That `get` finds what `set` stored is tested, not proved. --> |
 | [petgraph-rattle](https://github.com/jiayaoqijia/petgraph-rattle) | 🟠&nbsp;Partial | Directed graphs with breadth-first and depth-first search, topological order and shortest paths, proved. Nothing undirected yet. |
+| [phf-rattle](https://github.com/jiayaoqijia/phf-rattle) | 🟢&nbsp;Core | Maps and sets without collisions for keys known in advance, with proved lookups and a checked generator. No phf_map! macro. |
 | [priority-queue-rattle](https://github.com/jiayaoqijia/priority-queue-rattle) | 🟢&nbsp;Core | A priority queue whose priorities can change. pop and peek are proved to give a greatest one, for any order and hash function. |
 | [radix_trie-rattle](https://github.com/jiayaoqijia/radix_trie-rattle) | 🟠&nbsp;Partial | A map from byte strings with longest-prefix lookups. Proved: insert and remove change that key and leave every other key alone. |
 | [raft-rattle](https://github.com/jiayaoqijia/raft-rattle) | 🟠&nbsp;Partial | The Raft core of one node. Proved: one vote per term, commits never go back, and only with a majority. Not about whole clusters. |
