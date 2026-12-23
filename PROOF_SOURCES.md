@@ -35,6 +35,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [crypto-bigint-rattle](https://github.com/jiayaoqijia/crypto-bigint-rattle/blob/d25060e4831bc34763ba4b8609417f70321935bc/SOUNDNESS.md)
 - [csv-core-rattle](https://github.com/jiayaoqijia/csv-core-rattle/blob/main/SOUNDNESS.md)
 - [data-encoding-rattle](https://github.com/jiayaoqijia/data-encoding-rattle/blob/85cd1a673663d7343908f7ea24d91f4ea048c036/SOUNDNESS.md)
+- [der-rattle](https://github.com/jiayaoqijia/der-rattle/blob/644782390923b31a0326259cac1d5daaa2b15f99/SOUNDNESS.md)
 - [encoding_rs-rattle](https://github.com/jiayaoqijia/encoding_rs-rattle/blob/274ce5113e8b7b8bc1b8c988df792cbf18cbb80c/SOUNDNESS.md)
 - [ethereum_ssz-rattle](https://github.com/jiayaoqijia/ethereum_ssz-rattle/blob/main/SOUNDNESS.md)
 - [fast-float2-rattle](https://github.com/jiayaoqijia/fast-float2-rattle/blob/06adf4771e4d46c1a8153409bdbe1d95c77c5f4d/SOUNDNESS.md)
