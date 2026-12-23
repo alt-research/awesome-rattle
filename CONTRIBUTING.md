@@ -35,6 +35,21 @@ gh repo view OWNER/REPO --json url,owner,isPrivate,isFork,isArchived,licenseInfo
 
 [OpenSSF Scorecard](https://scorecard.dev/) can provide additional signals about project practices. Use it alongside review of the source and history.
 
+## GitHub inclusion automation
+
+Opening an inclusion request triggers [Inclusion intake](.github/workflows/inclusion-intake.yml).
+It applies the `inclusion-request` label and reports the upstream link, detected license, and
+revision to inspect in the workflow summary.
+
+The [catalog review workflow](.github/workflows/inclusion-review.md) can also run when a
+labeled inclusion request opens. It follows the source review above and may open one PR
+limited to catalog documentation. A maintainer reviews and merges the PR.
+
+To enable automatic review, configure the repository's `OPENAI_API_KEY` Actions secret
+(or an authorized `CODEX_API_KEY`) and set the `INCLUSION_REVIEW_ENABLED` Actions variable
+to `true`. This uses the configured OpenAI project's API budget. Review runs recorded
+under the repository's Actions tab contain the decision and evidence.
+
 ## Report a correction
 
 Use the [catalog issue form](https://github.com/alt-research/awesome-rattle/issues/new?template=catalog-correction.yml). Include the affected entry, the proposed correction, and a source if you have one.
