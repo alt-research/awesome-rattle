@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-163-0969da" alt="Libraries: 163"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-127_of_163-1a7f37" alt="Core behavior proved in 127 of 163 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-164-0969da" alt="Libraries: 164"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-127_of_164-1a7f37" alt="Core behavior proved in 127 of 164 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,9 +73,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **127 libraries (78%)** — The proofs show that each core function returns the result its specification defines.
+  **127 libraries (77%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **31 libraries (19%)** — The proofs show that some core functions return the results their specifications define.
+  **32 libraries (20%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -269,6 +269,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [semver-rattle](https://github.com/jiayaoqijia/semver-rattle) | 🟢&nbsp;Core | Semantic versions and Cargo-style version constraints. |
 | [serde_json-rattle](https://github.com/jiayaoqijia/serde_json-rattle) | 🟢&nbsp;Core | Owned JSON reader and writer with a proved value round trip. Raw validation also supported. <!-- site-details: Read and write owned JSON with a proved value round trip. Numbers retain their spelling and the last value wins for duplicate keys. Typed navigation is tested. No streaming or Serde integration. --> |
 | [sfv-rattle](https://github.com/jiayaoqijia/sfv-rattle) | 🟢&nbsp;Core | Reads and writes structured HTTP header values (RFC 9651), as in `Priority` and `Signature-Input`. |
+| [smoltcp-rattle](https://github.com/jiayaoqijia/smoltcp-rattle) | 🟠&nbsp;Partial | A TCP/IP stack for small devices. The sockets and formats are proved, the interface that moves packets is tested. IPv4 only there. |
 | [snap-rattle](https://github.com/jiayaoqijia/snap-rattle) | 🟢&nbsp;Core | Snappy compression. Round trips are proved. Exact bytes are tested. <!-- site-details: Snappy compression, for single blocks and framed streams. Compressed data is proved to decompress to the input, but its exact bytes are only tested. The stream reader and writer are missing. --> |
 | [tar-rattle](https://github.com/jiayaoqijia/tar-rattle) | 🟠&nbsp;Partial | Streaming tar reader and writer. Header fields, alignment and byte accounting proved. Rust I/O and local metadata handling tested. No extraction. |
 | [time-rattle](https://github.com/jiayaoqijia/time-rattle) | 🟢&nbsp;Core | Dates, times, UTC offsets and durations for the years -9999 to 9999. Calendar, arithmetic, order and written text are proved. |
