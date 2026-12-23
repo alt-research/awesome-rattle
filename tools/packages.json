@@ -762,6 +762,13 @@
     "target": "//petgraph:petgraph",
     "url": "https://github.com/jiayaoqijia/petgraph-rattle"
   },
+  "phf-rattle": {
+    "module": "phf_rattle",
+    "revision": "823ba979682169f8dc69f1c67e7a48147caa73ba",
+    "skill_sha256": "cff6eab94d9b109ce78b34c526273297157a512bfadc19c0033fae93547e7b87",
+    "target": "//phf:phf",
+    "url": "https://github.com/jiayaoqijia/phf-rattle"
+  },
   "png-rattle": {
     "module": "png_rattle",
     "revision": "5dd7e4e0f0daa1ca0efa98e6a4ebea223a02718d",
