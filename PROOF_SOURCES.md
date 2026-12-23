@@ -53,6 +53,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [hound-rattle](https://github.com/jiayaoqijia/hound-rattle/blob/ed9b2e7933c3d439b721105ce8566161d4e70a8f/SOUNDNESS.md)
 - [hpack-rattle](https://github.com/jiayaoqijia/hpack-rattle/blob/main/SOUNDNESS.md)
 - [hpke-rattle](https://github.com/jiayaoqijia/hpke-rattle/blob/8eec31834489c7cc5d9fb300954b162c8628a81a/SOUNDNESS.md)
+- [hyperloglogplus-rattle](https://github.com/jiayaoqijia/hyperloglogplus-rattle/blob/2c7095abe9713e95090bbfb163d95e4f17f7dc10/SOUNDNESS.md)
 - [im-rattle](https://github.com/jiayaoqijia/im-rattle/blob/c428b678529a6f6111082aaac17a8b12c101040e/SOUNDNESS.md)
 - [image-webp-rattle](https://github.com/jiayaoqijia/image-webp-rattle/blob/b33a5ab03f5d165e8d04fe863ba4c318147f2365/SOUNDNESS.md)
 - [ipnet-rattle](https://github.com/jiayaoqijia/ipnet-rattle/blob/main/SOUNDNESS.md)

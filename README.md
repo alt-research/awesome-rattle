@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-172-0969da" alt="Libraries: 172"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-132_of_172-1a7f37" alt="Core behavior proved in 132 of 172 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-173-0969da" alt="Libraries: 173"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-132_of_173-1a7f37" alt="Core behavior proved in 132 of 173 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,9 +73,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **132 libraries (77%)** — The proofs show that each core function returns the result its specification defines.
+  **132 libraries (76%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **35 libraries (20%)** — The proofs show that some core functions return the results their specifications define.
+  **36 libraries (21%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -168,6 +168,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [hashbrown-rattle](https://github.com/jiayaoqijia/hashbrown-rattle) | 🟢&nbsp;Core | Hash map and set with control bytes and groups. Insertion, lookup, removal, entries, growth and iteration proved for every steady hasher. Fixed seed, no SIMD. |
 | [hdrhistogram-rattle](https://github.com/jiayaoqijia/hdrhistogram-rattle) | 🟢&nbsp;Core | High-dynamic-range histograms for values such as response times. <!-- site-details: Histograms of high dynamic range, which count values such as response times and answer for percentiles. --> |
 | [heapless-rattle](https://github.com/jiayaoqijia/heapless-rattle) | 🟠&nbsp;Partial | Five collections of fixed capacity that need no allocator: Vec, String, Deque, LinearMap and BinaryHeap. No hash maps or queues. |
+| [hyperloglogplus-rattle](https://github.com/jiayaoqijia/hyperloglogplus-rattle) | 🟠&nbsp;Partial | Estimates how many distinct items a stream has. What the sketch holds and merges is proved, the estimate only tested. |
 | [im-rattle](https://github.com/jiayaoqijia/im-rattle) | 🟠&nbsp;Partial | A hash map whose old versions stay valid and share their memory, proved for every key type. No vector or sorted map yet. |
 | [indexmap-rattle](https://github.com/jiayaoqijia/indexmap-rattle) | 🟢&nbsp;Core | Hash maps and sets that preserve insertion order. |
 | [lru-rattle](https://github.com/jiayaoqijia/lru-rattle) | 🟢&nbsp;Core | A bounded cache that evicts the least recently used item. |
