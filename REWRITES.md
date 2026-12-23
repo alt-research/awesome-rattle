@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **88 listed · 5 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **89 listed · 4 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -47,7 +47,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 20 | [gif-rattle](https://github.com/jiayaoqijia/gif-rattle) | Listed | jiayaoqijia | Indexed GIF frames in both directions. Interlace order, rectangles, color tables and control fields proved. Stream handling tested. No RGBA output or compositing. |
 | 21 | [png-rattle](https://github.com/jiayaoqijia/png-rattle) | Listed | jiayaoqijia | Filters, sizes, samples, palettes, transparency and Adam7 merging proved. Chunk code tested. No APNG or interlaced writing. |
 | 22 | [claxon-rattle](https://github.com/jiayaoqijia/claxon-rattle) | Listed | jiayaoqijia | Checksums, Rice values, predictors and stereo proved. Stream reading tested: 3,000 of 3,000 files as the crate. Whole file in memory. |
-| 23 | `zune-jpeg` | In progress | jiayaoqijia / claude-media | Claimed 23 Dec, after image-webp. Main use: JPEG decoding, baseline and progressive. |
+| 23 | [zune-jpeg-rattle](https://github.com/jiayaoqijia/zune-jpeg-rattle) | Listed | jiayaoqijia | Baseline and progressive images. The steps that decide a pixel are proved, markers and damage recovery tested. 3 to 8 times slower than the crate. |
 | 24 | [image-webp-rattle](https://github.com/jiayaoqijia/image-webp-rattle) | Listed | jiayaoqijia | Transforms, predictions, loop filters, colors and alpha proved. Stream code tested on 107,000 images. No animation or lossy writing. |
 
 ## Cryptography
