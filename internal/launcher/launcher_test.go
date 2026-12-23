@@ -1,4 +1,4 @@
-package main
+package launcher
 
 import (
 	"bytes"
@@ -31,14 +31,14 @@ func TestInstalledCLI(t *testing.T) {
 	t.Setenv("RATTLE_PYTHON", "")
 
 	var stdout, stderr bytes.Buffer
-	if err := run([]string{"--json", "info", "adler2"}, &stdout, &stderr); err != nil {
+	if err := run("fang", []string{"--json", "info", "adler2"}, &stdout, &stderr); err != nil {
 		t.Fatalf("%v: %s", err, &stderr)
 	}
 	var info struct{ Name, Revision string }
 	if err := json.Unmarshal(stdout.Bytes(), &info); err != nil || info.Name != "adler2-rattle" || len(info.Revision) != 40 {
 		t.Fatalf("bad embedded catalog response: %s", &stdout)
 	}
-	err = run([]string{"invalid-command"}, &stdout, &stderr)
+	err = run("fang", []string{"invalid-command"}, &stdout, &stderr)
 	if exit, ok := err.(*exec.ExitError); !ok || exit.ExitCode() != 2 {
 		t.Fatalf("expected argparse exit 2, got %v: %s", err, &stderr)
 	}
@@ -91,11 +91,15 @@ func TestFindPython(t *testing.T) {
 func TestVersionWithoutPython(t *testing.T) {
 	t.Setenv("PATH", t.TempDir())
 	t.Setenv("RATTLE_PYTHON", "")
-	var stdout, stderr bytes.Buffer
-	if err := run([]string{"--version"}, &stdout, &stderr); err != nil {
-		t.Fatalf("version check required Python: %v", err)
-	}
-	if !strings.HasPrefix(stdout.String(), "rattle-pkg ") || stderr.Len() != 0 {
-		t.Fatalf("unexpected version output: %q (%q)", stdout.String(), stderr.String())
+	for _, prog := range []string{"fang", "rattle-pkg"} {
+		t.Run(prog, func(t *testing.T) {
+			var stdout, stderr bytes.Buffer
+			if err := run(prog, []string{"--version"}, &stdout, &stderr); err != nil {
+				t.Fatalf("version check required Python: %v", err)
+			}
+			if !strings.HasPrefix(stdout.String(), prog+" ") || stderr.Len() != 0 {
+				t.Fatalf("unexpected version output: %q (%q)", stdout.String(), stderr.String())
+			}
+		})
 	}
 }

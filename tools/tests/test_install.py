@@ -7,7 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-CLI = Path(__file__).resolve().parents[1] / "rattle-pkg"
+CLI = Path(__file__).resolve().parents[1] / "fang"
 STUB = """import json, os, sys
 from pathlib import Path
 args = sys.argv[1:]

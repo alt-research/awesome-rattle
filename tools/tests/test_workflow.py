@@ -18,8 +18,8 @@ class Workflow(unittest.TestCase):
         self.root = self.base / "first-demo"
         self.call("new", self.root, cwd=self.base)
 
-    def call(self, *args, cwd=None, code=0, env=None):
-        result = subprocess.run([sys.executable, TOOLS / "rattle-pkg", *args],
+    def call(self, *args, cwd=None, code=0, env=None, launcher="fang"):
+        result = subprocess.run([sys.executable, TOOLS / launcher, *args],
                                 capture_output=True, text=True, cwd=cwd or self.root,
                                 timeout=15, env=dict(env or os.environ, XDG_CACHE_HOME=str(self.base / "cache")))
         self.assertEqual(result.returncode, code, result.stdout + result.stderr)
@@ -32,11 +32,20 @@ class Workflow(unittest.TestCase):
     def test_first_run_help(self):
         help_text = self.call()
         self.assertEqual(help_text, self.call("--help"))
-        self.assertIn("rattle-pkg search http", help_text)
-        self.assertIn("rattle-pkg --json plan adler2", help_text)
-        self.assertIn("usage: rattle-pkg search ", self.call("search", "--help"))
-        self.assertIn("rattle-pkg add NAME", self.call("install", "--help"))
+        self.assertIn("fang search http", help_text)
+        self.assertIn("fang --json plan adler2", help_text)
+        self.assertIn("usage: fang search ", self.call("search", "--help"))
+        self.assertIn("fang add NAME", self.call("install", "--help"))
         self.assertIn("invalid choice", self.call("unknown-command", code=2))
+
+    def test_legacy_command_shares_project(self):
+        self.assertIn("usage: rattle-pkg ", self.call("--help", launcher="rattle-pkg"))
+        self.call("add", "adler2", launcher="rattle-pkg")
+        before = self.snapshot()
+        self.assertEqual(self.call("--json", "metadata"), self.call("--json", "metadata", launcher="rattle-pkg"))
+        self.call("check")
+        self.call("check", launcher="rattle-pkg")
+        self.assertEqual(self.snapshot(), before)
 
     def test_new_templates(self):
         self.assertIn("rattle_binary(", (self.root / "BUILD.bazel").read_text())

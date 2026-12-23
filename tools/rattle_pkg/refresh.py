@@ -18,6 +18,7 @@ def cache_path():
     base = Path(os.environ.get("XDG_CACHE_HOME", ""))
     if not base.is_absolute():
         base = Path.home() / ".cache"
+    # Keep the shared cache readable by existing rattle-pkg installs.
     return base / "rattle-pkg" / "catalog-v1.json"
 
 
@@ -32,7 +33,7 @@ def active_catalog():
         return Catalog()
     except ValueError as error:
         raise ValueError(
-            f"Invalid cached catalog at {path}. Run rattle-pkg catalog refresh or rattle-pkg catalog reset"
+            f"Invalid cached catalog at {path}. Run the catalog refresh or catalog reset command"
         ) from error
 
 

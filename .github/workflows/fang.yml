@@ -1,0 +1,59 @@
+name: Fang checks
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/fang.yml"
+      - README.md
+      - cmd/**
+      - embed.go
+      - go.mod
+      - internal/launcher/**
+      - site/fang/**
+      - tools/**
+
+permissions:
+  contents: read
+
+jobs:
+  cli:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Check the Go and Python entry points
+        run: |
+          python3.12 -m venv "$RUNNER_TEMP/fang-venv"
+          export PATH="$RUNNER_TEMP/fang-venv/bin:$PATH"
+          python -m pip install -r tools/requirements-mcp.txt
+          go test ./...
+          python -B -m unittest discover -s tools/tests
+          export GOBIN="$RUNNER_TEMP/fang-bin"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/fang-cache"
+          go install ./cmd/fang ./cmd/rattle-pkg
+          "$GOBIN/fang" --version | grep '^fang '
+          "$GOBIN/rattle-pkg" --version | grep '^rattle-pkg '
+          "$GOBIN/fang" --json info adler2 > "$RUNNER_TEMP/fang.json"
+          "$GOBIN/rattle-pkg" --json info adler2 > "$RUNNER_TEMP/rattle-pkg.json"
+          cmp "$RUNNER_TEMP/fang.json" "$RUNNER_TEMP/rattle-pkg.json"
+      - name: Build and check both standalone filenames
+        run: |
+          export PATH="$RUNNER_TEMP/fang-venv/bin:$PATH"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/fang-cache"
+          python -m pip install pyinstaller==6.22.3
+          tools/build-binary.sh "$RUNNER_TEMP/fang-dist"
+          cd "$RUNNER_TEMP/fang-dist"
+          sha256sum -c fang-linux-amd64.sha256 rattle-pkg-linux-amd64.sha256
+          ./fang-linux-amd64 --help | grep '^usage: fang '
+          ./rattle-pkg-linux-amd64 --help | grep '^usage: rattle-pkg '
+      - name: Build the standalone Fang site
+        run: |
+          sh site/fang/build.sh "$RUNNER_TEMP/fang-site"
+          test -s "$RUNNER_TEMP/fang-site/index.html"
+          test -s "$RUNNER_TEMP/fang-site/fang-favicon.svg"

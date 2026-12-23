@@ -1,13 +1,21 @@
-# rattle-pkg
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/fang-icon-reverse.svg">
+    <img src="assets/fang-icon-primary.svg" alt="" width="50" height="50">
+  </picture>
+  Fang
+</h1>
 
 Find a Rattle library by what it does, inspect its proof scope and add a pinned Bazel dependency. The [catalog](../README.md#libraries) supplies the descriptions and proof labels. [Package metadata](packages.json) adds exact commits, public targets and skill digests. Entries marked **catalog only** remain searchable.
 
-## Install the manager
+[Fang website](https://fang.rattle.to/)
+
+## Install Fang
 
 With Go 1.23+ and Python 3.10+ on Linux or macOS, try the catalog from any directory.
 
 ```sh
-go run github.com/alt-research/awesome-rattle/cmd/rattle-pkg@latest search checksum
+go run github.com/alt-research/awesome-rattle/cmd/fang@latest search checksum
 ```
 
 For regular use, install the launcher once.
@@ -15,12 +23,19 @@ For regular use, install the launcher once.
 ```sh
 mkdir -p "$HOME/.local/bin"
 export PATH="$HOME/.local/bin:$PATH"
-GOBIN="$HOME/.local/bin" go install github.com/alt-research/awesome-rattle/cmd/rattle-pkg@latest
-rattle-pkg --version
-rattle-pkg search checksum
+GOBIN="$HOME/.local/bin" go install github.com/alt-research/awesome-rattle/cmd/fang@latest
+fang --version
+fang search checksum
 ```
 
 The launcher tries `python3` in your active environment first, then looks for compatible versioned commands such as `python3.13`. To select a specific interpreter, set `RATTLE_PYTHON` to its executable path. The Go launcher’s `--version` shows the installed module version or the checkout revision and works without Python.
+
+### Upgrading from rattle-pkg
+
+Install `fang` with the command above and switch scripts to `fang` when convenient.
+The `rattle-pkg` Go install path and `tools/rattle-pkg` checkout command remain
+available for existing scripts. Both commands share the catalog cache and accept
+the same project files and locks. MCP server and tool names are unchanged.
 
 Repeat the install command to upgrade the CLI itself. For a fixed version, replace `@latest` with `@` followed by a reviewed commit.
 
@@ -31,33 +46,33 @@ The standalone Linux x86-64 build includes Python and the catalog. It runs witho
 Run this from any directory to get the latest listings and package pins.
 
 ```sh
-rattle-pkg catalog refresh
+fang catalog refresh
 ```
 
 The manager downloads the README and package index from the same commit on Awesome Rattle’s `master` branch. It validates both files before replacing the local snapshot. If the download fails, the previous snapshot stays available. Searches and pin previews work offline.
 
-Use `rattle-pkg catalog status` to see the active catalog and counts, or `rattle-pkg --json catalog status` for the full cached commit ID. Use `rattle-pkg catalog reset` to return to the bundled or checkout catalog.
+Use `fang catalog status` to see the active catalog and counts, or `fang --json catalog status` for the full cached commit ID. Use `fang catalog reset` to return to the bundled or checkout catalog.
 
-The cache lives in `$XDG_CACHE_HOME/rattle-pkg` (default `~/.cache/rattle-pkg`). It is shared across CLI installs and checkouts for this user. Restart any running MCP server to load a new snapshot.
+The cache lives in `$XDG_CACHE_HOME/rattle-pkg` (default `~/.cache/rattle-pkg`) for compatibility with earlier installs. It is shared across CLI installs and checkouts for this user. Restart any running MCP server to load a new snapshot.
 
 Refresh leaves project files alone. Inside a project, preview dependency changes before applying them.
 
 ```sh
-rattle-pkg outdated
-rattle-pkg update --dry-run
-rattle-pkg update
+fang outdated
+fang update --dry-run
+fang update
 ```
 
 ## Search the catalog
 
-Run `rattle-pkg` for a quick start or `rattle-pkg search --help` for search examples.
+Run `fang` for a quick start or `fang search --help` for search examples.
 Search matches all terms across names, descriptions, categories and proof labels.
 Exact names and name prefixes rank first. A search with no terms lists entries in catalog order.
 
 ```sh
-rattle-pkg search http
-rattle-pkg search --kind library http headers
-rattle-pkg --json search --kind skill checksum
+fang search http
+fang search --kind library http headers
+fang --json search --kind skill checksum
 ```
 
 ## Install a Rattle program
@@ -66,26 +81,26 @@ On x86-64 Linux with Bazel and a bootstrapped Rattle checkout, set `RATTLE_HOME`
 
 ```sh
 export RATTLE_HOME="$HOME/rattle/rattle"
-rattle-pkg new hello
+fang new hello
 cd hello
-rattle-pkg install
+fang install
 hello
 ```
 
-The installed program prints `20 + 22 = 42`. For a real application, use `rattle-pkg add NAME` and import the library in your source. The starter wires its labels into BUILD. `install` checks the managed files, runs a Bazel build that compiles and links the program, and copies the resulting executable. It never runs the program. Only build trusted projects and dependencies.
+The installed program prints `20 + 22 = 42`. For a real application, use `fang add NAME` and import the library in your source. The starter wires its labels into BUILD. `install` checks the managed files, runs a Bazel build that compiles and links the program, and copies the resulting executable. It never runs the program. Only build trusted projects and dependencies.
 
 - Choose the destination with `--bin-dir DIR`, then `RATTLE_BIN`, then `~/.local/bin`. The command prints a PATH hint when needed and never edits your shell configuration.
-- Preview with `rattle-pkg install --dry-run`. Use `--force` to replace an existing regular file after a successful build. An ordinary installed file survives `bazel clean`.
-- Use `rattle-pkg install --locked --force` for a rebuild once the Bazel lock exists. With `--json` before the command, stdout contains the install plan or result and Bazel logs go to stderr.
-- In an initialized project with its own BUILD rules, specify one direct local binary, such as `rattle-pkg install //example:example`. Libraries, aliases, `.dev` targets, target patterns and remote package names are unsupported. The installer expects the Rattle `_binary` rule and one local executable ELF output. It does not bundle runfiles, shared libraries or data files.
+- Preview with `fang install --dry-run`. Use `--force` to replace an existing regular file after a successful build. An ordinary installed file survives `bazel clean`.
+- Use `fang install --locked --force` for a rebuild once the Bazel lock exists. With `--json` before the command, stdout contains the install plan or result and Bazel logs go to stderr.
+- In an initialized project with its own BUILD rules, specify one direct local binary, such as `fang install //example:example`. Libraries, aliases, `.dev` targets, target patterns and remote package names are unsupported. The installer expects the Rattle `_binary` rule and one local executable ELF output. It does not bundle runfiles, shared libraries or data files.
 
 ## Try the checkout
 
-The checkout CLI needs Python 3.10+ and the standard library. With an installed manager, use `pkg=rattle-pkg` instead of the first two commands. Search, planning and project edits work offline. Bazel fetches source at build time. Installing a library skill downloads one file.
+The checkout CLI needs Python 3.10+ and the standard library. With an installed manager, use `pkg=fang` instead of the first two commands. Search, planning and project edits work offline. Bazel fetches source at build time. Installing a library skill downloads one file.
 
 ```sh
 git clone https://github.com/alt-research/awesome-rattle.git
-pkg="$PWD/awesome-rattle/tools/rattle-pkg"
+pkg="$PWD/awesome-rattle/tools/fang"
 "$pkg" search checksum
 "$pkg" search --kind tool
 "$pkg" search --kind skill URL
@@ -182,7 +197,7 @@ Install the optional [Python SDK](https://github.com/modelcontextprotocol/python
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r tools/requirements-mcp.txt
-.venv/bin/python tools/rattle-pkg mcp
+.venv/bin/python tools/fang mcp
 ```
 
 The last command waits for an MCP client on standard input. For clients using `mcpServers`, replace both absolute paths in this configuration. The client launches the process.
@@ -192,7 +207,7 @@ The last command waits for an MCP client on standard input. For clients using `m
   "mcpServers": {
     "awesome-rattle": {
       "command": "/path/to/awesome-rattle/.venv/bin/python",
-      "args": ["/path/to/awesome-rattle/tools/rattle-pkg", "mcp"]
+      "args": ["/path/to/awesome-rattle/tools/fang", "mcp"]
     }
   }
 }
@@ -230,8 +245,10 @@ python3 -m venv ../pkg-build
 python3 -m pip install pyinstaller==6.22.3
 tools/build-binary.sh ../dist
 cd ../dist
-sha256sum -c rattle-pkg-linux-amd64.sha256
-./rattle-pkg-linux-amd64 --licenses
+sha256sum -c fang-linux-amd64.sha256
+./fang-linux-amd64 --licenses
 ```
 
-Use a system with glibc compatible with the build host. The single file extracts its runtime to a temporary directory at startup. Use a writable location that permits execution. Check the bundled shared libraries against the included notices when changing the build environment.
+The build also writes a copy and checksum under the legacy `rattle-pkg-linux-amd64` name. Use a system with glibc compatible with the build host. The single file extracts its runtime to a temporary directory at startup. Use a writable location that permits execution. Check the bundled shared libraries against the included notices when changing the build environment.
+
+The [Fang site setup](../site/fang/README.md) describes the separate Cloudflare Pages deployment.

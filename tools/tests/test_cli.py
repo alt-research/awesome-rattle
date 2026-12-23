@@ -25,7 +25,7 @@ class TestPackages(unittest.TestCase):
         self.project = Project(self.catalog, self.root)
 
     def cli(self, *args, success=True):
-        result = subprocess.run([sys.executable, str(TOOLS / "rattle-pkg"), "--json", *args],
+        result = subprocess.run([sys.executable, str(TOOLS / "fang"), "--json", *args],
                                 cwd=self.root, text=True, capture_output=True, timeout=15,
                                 env=dict(os.environ, XDG_CACHE_HOME=str(self.root / "cache")))
         self.assertEqual(result.returncode, 0 if success else 1, result.stderr)
@@ -37,6 +37,9 @@ class TestPackages(unittest.TestCase):
         self.assertEqual(len(libs), len(self.catalog.libraries))
         self.assertEqual(len(skills), sum(row["installable"] for row in libs))
         self.assertTrue(self.cli("search", "--kind", "tool", "rtly"))
+        for name in ("fang", "rattle-pkg"):
+            result, = self.cli("search", "--kind", "tool", name)
+            self.assertEqual(result["name"], "Fang")
         self.assertTrue(self.cli("search", "adler", "checksum"))
         self.assertEqual(self.cli("info", "url_rattle")["label"], "@url_rattle//url:url")
         names = [e["name"] for e in skills]
@@ -225,7 +228,7 @@ class TestPackages(unittest.TestCase):
         pins = self.project.change("add", ["url"])
         pins["url-rattle"]["target"] = "//url:old"
         self.project.save(pins)
-        result = subprocess.check_output([sys.executable, str(TOOLS / "rattle-pkg"), "outdated"],
+        result = subprocess.check_output([sys.executable, str(TOOLS / "fang"), "outdated"],
                                          cwd=self.root, text=True)
         self.assertIn("target  //url:old -> //url:url", result)
         self.assertNotIn("revision", result)
