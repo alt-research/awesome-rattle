@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **68 listed · 18 in progress · 6 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **68 listed · 19 in progress · 5 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -137,7 +137,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 80 | [bip32-rattle](https://github.com/jiayaoqijia/bip32-rattle) | Listed | jiayaoqijia | Master key, children, paths and texts proved against BIP 32. That public and private children agree is tested. Not constant time. |
 | 81 | `alloy-sol-types` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec. Main use: encoding and strict decoding of contract calls by the Solidity ABI. |
 | 82 | [parity-scale-codec-rattle](https://github.com/jiayaoqijia/parity-scale-codec-rattle) | Listed | jiayaoqijia | Round trip and one encoding for each value proved for numbers, compacts, strings, lists, options and tuples. No derives, maps or floats. |
-| 83 | `poseidon` | Open | — | Select a maintained crate. |
+| 83 | `poseidon` | In progress | jiayaoqijia / claude-bigint | Claimed 23 Dec. The crate light-poseidon 0.5: Poseidon over the scalar field of BN254 with the Circom parameters. |
 | 84 | `schnorrkel` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, after vsss-rs. Main use: Schnorr signatures on Ristretto. |
 
 ## Systems
