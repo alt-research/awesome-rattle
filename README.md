@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-193-0969da" alt="Libraries: 193"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-139_of_193-1a7f37" alt="Core behavior proved in 139 of 193 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-194-0969da" alt="Libraries: 194"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-140_of_194-1a7f37" alt="Core behavior proved in 140 of 194 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **139 libraries (72%)** — The proofs show that each core function returns the result its specification defines.
+  **140 libraries (72%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **49 libraries (25%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -160,6 +160,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [rustc-hash-rattle](https://github.com/jiayaoqijia/rustc-hash-rattle) | 🟢&nbsp;Core | Fx hashing, as used by the Rust compiler. |
 | [twox-hash-rattle](https://github.com/jiayaoqijia/twox-hash-rattle) | 🟢&nbsp;Core | XXH32 and XXH64 for byte slices and streams. |
 | [wyhash-rattle](https://github.com/jiayaoqijia/wyhash-rattle) | 🟢&nbsp;Core | The fast hash wyhash version 1, its hasher for hash maps and its random numbers. No defence against chosen keys. |
+| [xxhash-rust-rattle](https://github.com/jiayaoqijia/xxhash-rust-rattle) | 🟢&nbsp;Core | XXH3 with 64 and 128 bits, one-shot and streaming, proved against the xxHash specification. No XXH32 or XXH64. |
 
 ### Collections
 
