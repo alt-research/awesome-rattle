@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-201-0969da" alt="Libraries: 201"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-146_of_201-1a7f37" alt="Core behavior proved in 146 of 201 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-202-0969da" alt="Libraries: 202"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-146_of_202-1a7f37" alt="Core behavior proved in 146 of 202 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,9 +73,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **146 libraries (73%)** — The proofs show that each core function returns the result its specification defines.
+  **146 libraries (72%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **50 libraries (25%)** — The proofs show that some core functions return the results their specifications define.
+  **51 libraries (25%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (1%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -314,6 +314,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [uuid-rattle](https://github.com/jiayaoqijia/uuid-rattle) | 🟢&nbsp;Core | UUID handling based on RFC 9562. |
 | [wasmparser-rattle](https://github.com/jiayaoqijia/wasmparser-rattle) | 🟢&nbsp;Core | Incremental WebAssembly core reader. Parser transitions and bounded scalar validation with memories, tables and indirect calls proved. No components, SIMD or general reference signatures. |
 | [weezl-rattle](https://github.com/jiayaoqijia/weezl-rattle) | 🟠&nbsp;Partial | Incremental LZW encoding and decoding. Dictionary steps, width changes and bit packing proved. Rust buffer handling tested. No image containers. |
+| [x509-cert-rattle](https://github.com/jiayaoqijia/x509-cert-rattle) | 🟠&nbsp;Partial | X.509 certificates read and written in DER, each proved to have exactly one encoding. No checking of signatures, chains or dates, and no website names yet. |
 | [zip-rattle](https://github.com/jiayaoqijia/zip-rattle) | 🟠&nbsp;Partial | ZIP archives with stored and DEFLATE members, read by name or index and written as a stream. Record fields, extents, limits and CRC proved. Archive handling tested. No ZIP64 or encryption. |
 | [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle) | 🟢&nbsp;Core | Format floating-point numbers as the shortest decimal strings that round-trip. |
 | [zune-jpeg-rattle](https://github.com/jiayaoqijia/zune-jpeg-rattle) | 🟠&nbsp;Partial | Baseline and progressive JPEG to RGB or gray. Every step that decides a pixel is proved, and the decoder around it is memory-safe and tested. |
