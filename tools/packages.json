@@ -552,6 +552,13 @@
     "target": "//libm:libm",
     "url": "https://github.com/jiayaoqijia/libm-rattle"
   },
+  "light-poseidon-rattle": {
+    "module": "light_poseidon_rattle",
+    "revision": "887d2560d9dd6be2742b300f9bfd39cc08807215",
+    "skill_sha256": "d1a0f3a91a26d04202810929b63b98a0fb0c7fc97f51cf148259fce103446850",
+    "target": "//light_poseidon:light_poseidon",
+    "url": "https://github.com/jiayaoqijia/light-poseidon-rattle"
+  },
   "lru-rattle": {
     "module": "lru_rattle",
     "revision": "9986301821710c966c874cd82bd203a74ba1714e",
