@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-183-0969da" alt="Libraries: 183"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-136_of_183-1a7f37" alt="Core behavior proved in 136 of 183 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-184-0969da" alt="Libraries: 184"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-136_of_184-1a7f37" alt="Core behavior proved in 136 of 184 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -75,7 +75,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **136 libraries (74%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **42 libraries (23%)** — The proofs show that some core functions return the results their specifications define.
+  **43 libraries (23%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -175,6 +175,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [hyperloglogplus-rattle](https://github.com/jiayaoqijia/hyperloglogplus-rattle) | 🟠&nbsp;Partial | Estimates how many distinct items a stream has. What the sketch holds and merges is proved, the estimate only tested. |
 | [im-rattle](https://github.com/jiayaoqijia/im-rattle) | 🟠&nbsp;Partial | A hash map whose old versions stay valid and share their memory, proved for every key type. No vector or sorted map yet. |
 | [indexmap-rattle](https://github.com/jiayaoqijia/indexmap-rattle) | 🟢&nbsp;Core | Hash maps and sets that preserve insertion order. |
+| [itertools-rattle](https://github.com/jiayaoqijia/itertools-rattle) | 🟠&nbsp;Partial | Twenty-three iterator adaptors, such as unique, merge, join and cartesian_product, each proved against a definition on lists. |
 | [lru-rattle](https://github.com/jiayaoqijia/lru-rattle) | 🟢&nbsp;Core | A bounded cache that evicts the least recently used item. |
 | [once_cell-rattle](https://github.com/jiayaoqijia/once_cell-rattle) | 🟠&nbsp;Specific | Write-once cells and lazy values. Data-race freedom is proved. <!-- site-details: Write-once cells and values initialized on first use. Freedom from data races is proved. That `get` finds what `set` stored is tested, not proved. --> |
 | [petgraph-rattle](https://github.com/jiayaoqijia/petgraph-rattle) | 🟠&nbsp;Partial | Directed graphs with breadth-first and depth-first search, topological order and shortest paths, proved. Nothing undirected yet. |

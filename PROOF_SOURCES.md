@@ -58,6 +58,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [im-rattle](https://github.com/jiayaoqijia/im-rattle/blob/c428b678529a6f6111082aaac17a8b12c101040e/SOUNDNESS.md)
 - [image-webp-rattle](https://github.com/jiayaoqijia/image-webp-rattle/blob/b33a5ab03f5d165e8d04fe863ba4c318147f2365/SOUNDNESS.md)
 - [ipnet-rattle](https://github.com/jiayaoqijia/ipnet-rattle/blob/main/SOUNDNESS.md)
+- [itertools-rattle](https://github.com/jiayaoqijia/itertools-rattle/blob/d8fa2fe68db6c24244917498f812b268ed30a7b4/SOUNDNESS.md)
 - [k256-rattle](https://github.com/jiayaoqijia/k256-rattle/blob/main/SOUNDNESS.md)
 - [lexical-core-rattle](https://github.com/jiayaoqijia/lexical-core-rattle/blob/c17467d4b1991619d36c05664b722b5b73d4db45/SOUNDNESS.md)
 - [libm-rattle](https://github.com/jiayaoqijia/libm-rattle/blob/857dd8da3500e36c7188b9ffcdb378e9111dd208/SOUNDNESS.md)
