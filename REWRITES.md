@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **78 listed · 13 in progress · 1 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **78 listed · 14 in progress · 1 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -36,7 +36,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 14 | [miniz_oxide-rattle](https://github.com/jiayaoqijia/miniz_oxide-rattle) | Listed | jiayaoqijia | Raw DEFLATE and zlib streams. Bit operations, Huffman construction and history updates proved. Buffer coordination tested. Fixed-code encoder only. |
 | 15 | [bzip2-rattle](https://github.com/jiayaoqijia/bzip2-rattle) | Listed | jiayaoqijia | Streaming bzip2 decoder. Bit fields, move-to-front, run expansion and CRC steps proved. Rust stream handling and inverse block sorting tested. No encoder or randomized blocks. |
 | 16 | `lzma-rs` | Check first | — | Confirm upstream maintenance and compare the existing [XZ and LZMA2 implementation](https://github.com/babang1da/rattle-gz) before claiming. |
-| 17 | `ruzstd` | Check first | — | Check existing Zstandard decoders for overlap. |
+| 17 | `ruzstd` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec. No Zstandard decoder in Rattle found. Main use: decode Zstandard frames (RFC 8878). |
 | 18 | [zip-rattle](https://github.com/jiayaoqijia/zip-rattle) | Listed | jiayaoqijia | Seekable ZIP32 reads and streamed writes, stored and DEFLATE. Record fields, extents, limits and CRC proved. Archive handling tested. No ZIP64, encryption or extraction. |
 
 ## Images and audio
