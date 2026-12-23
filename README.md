@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-210-0969da" alt="Libraries: 210"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-151_of_210-1a7f37" alt="Core behavior proved in 151 of 210 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-211-0969da" alt="Libraries: 211"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-151_of_211-1a7f37" alt="Core behavior proved in 151 of 211 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -77,7 +77,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **151 libraries (72%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **56 libraries (27%)** — The proofs show that some core functions return the results their specifications define.
+  **57 libraries (27%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **1 library (0%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -264,6 +264,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [ethereum_ssz-rattle](https://github.com/jiayaoqijia/ethereum_ssz-rattle) | 🟢&nbsp;Core | Reads and writes SSZ, the encoding of Ethereum’s consensus layer, with its Merkle roots and proofs. |
 | [etherparse-rattle](https://github.com/jiayaoqijia/etherparse-rattle) | 🟠&nbsp;Partial | Ethernet, VLAN, IPv4, IPv6 with extensions, ARP, UDP, TCP and ICMP after `etherparse`: a whole packet read exactly as its layers define, and for every slice of bytes each part lies inside it, in order and without overlap; checksums of RFC 1071. No `PacketBuilder`; 1.6 to 7 times the time of Rust to slice a packet, less than Rust for all headers |
 | [fast-float2-rattle](https://github.com/jiayaoqijia/fast-float2-rattle) | 🟢&nbsp;Core | f64 and f32 from decimal text, always the nearest float. The grammar, the rounding and the fast path are proved. |
+| [fatfs-rattle](https://github.com/jiayaoqijia/fatfs-rattle) | 🟠&nbsp;Partial | Reads FAT12, FAT16 and FAT32 volumes with long names, after `fatfs`: for any bytes, damaged or not, each reading function gives exactly what a definition of the format gives, or an error, and always ends, also where a table holds a ring; 2,066 paths and their contents the same as through Linux. A reader only, from an image in memory; up to 2.4 times the time of Rust |
 | [fdt-rattle](https://github.com/jiayaoqijia/fdt-rattle) | 🟢&nbsp;Core | Flattened device tree reader for x86-64 Linux. <!-- site-details: Reads flattened device trees, which tell a kernel or hypervisor which hardware there is. It runs on x86-64 Linux only. --> |
 | [form_urlencoded-rattle](https://github.com/jiayaoqijia/form_urlencoded-rattle) | 🟢&nbsp;Core | Parse and serialize URL-encoded form fields. |
 | [gguf-rattle](https://github.com/jiayaoqijia/gguf-rattle) | 🟢&nbsp;Core | Reader of GGUF model files, after `gguf_file` of `candle-core`: gives exactly the metadata and tensors of a written definition of the format, or its error, and every tensor lies inside the file, aligned and of the size that its type and shape need; about the speed of Rust. Reads from a slice; no writing and no dequantizing |
