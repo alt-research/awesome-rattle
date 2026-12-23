@@ -6,7 +6,7 @@ Planning a port? [Find an open library and claim it](REWRITES.md) before startin
 
 ## Request project inclusion
 
-1. Check the [catalog](README.md) and [open inclusion requests](https://github.com/alt-research/awesome-rattle/issues?q=is%3Aissue+is%3Aopen+label%3Ainclusion) for the project.
+1. Check the [catalog](README.md) and [open inclusion requests](https://github.com/alt-research/awesome-rattle/issues?q=is%3Aissue+is%3Aopen+label%3Ainclusion-request) for the project.
 2. Open an [inclusion request](https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml) with the upstream link, its use case, and supporting references. Include the commit or release and proof scope if you know them.
 3. A maintainer reviews the request and checks the sources before adding the project. Use the issue to discuss the listing and record any follow-up.
 
