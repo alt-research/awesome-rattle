@@ -405,6 +405,13 @@
     "target": "//getrandom:getrandom",
     "url": "https://github.com/jiayaoqijia/getrandom-rattle"
   },
+  "gguf-rattle": {
+    "module": "gguf_rattle",
+    "revision": "b1fd656be11fb3c2ad42d17f8e8654cbc66a2c13",
+    "skill_sha256": "f8ea43f25a1cf041996de051d39b2945760cb6e6f3f0028960ce69bfbb9ab70a",
+    "target": "//gguf:gguf",
+    "url": "https://github.com/jiayaoqijia/gguf-rattle"
+  },
   "gif-rattle": {
     "module": "gif_rattle",
     "revision": "78605e321908322970c41c162f9b32ffeb7d2787",
