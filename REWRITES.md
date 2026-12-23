@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **75 listed · 14 in progress · 3 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **76 listed · 13 in progress · 3 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -100,7 +100,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 58 | [hashbrown-rattle](https://github.com/jiayaoqijia/hashbrown-rattle) | Listed | jiayaoqijia | HashMap and HashSet proved to act as a mathematical map for every steady hasher. No iter_mut, retain, set algebra or SIMD. |
 | 59 | [im-rattle](https://github.com/jiayaoqijia/im-rattle) | Listed | jiayaoqijia | HashMap with shared nodes proved for every key and hasher. Vector, OrdMap, the sets and iterators are missing. |
 | 60 | `tdigest` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec, after hyperloglogplus. Main use: quantiles of a stream in little memory. |
-| 61 | `hyperloglogplus` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec. Main use: counting distinct items in little memory, with merging. |
+| 61 | [hyperloglogplus-rattle](https://github.com/jiayaoqijia/hyperloglogplus-rattle) | Listed | jiayaoqijia | What a sketch holds proved: order and repeats do not matter, a merge is the union. The estimate tested. No HyperLogLogPF. |
 | 62 | `rstar` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, after im. Main use: an R*-tree with bulk loading and nearest neighbours. |
 
 ## Text and search

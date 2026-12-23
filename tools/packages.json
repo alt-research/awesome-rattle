@@ -475,6 +475,13 @@
     "target": "//httpdate:httpdate",
     "url": "https://github.com/jiayaoqijia/httpdate-rattle"
   },
+  "hyperloglogplus-rattle": {
+    "module": "hyperloglogplus_rattle",
+    "revision": "2c7095abe9713e95090bbfb163d95e4f17f7dc10",
+    "skill_sha256": "26ae1f5c3aaf226913e78a28d39bb063073c2d4f3715b83604b0edf0eed1b325",
+    "target": "//hyperloglogplus:hyperloglogplus",
+    "url": "https://github.com/jiayaoqijia/hyperloglogplus-rattle"
+  },
   "idna-rattle": {
     "module": "idna_rattle",
     "revision": "33d190174a4bbcaad8b781eaaaf2e49c7b2da97c",
