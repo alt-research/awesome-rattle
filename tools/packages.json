@@ -279,6 +279,13 @@
     "target": "//data_encoding:data_encoding",
     "url": "https://github.com/jiayaoqijia/data-encoding-rattle"
   },
+  "der-rattle": {
+    "module": "der_rattle",
+    "revision": "644782390923b31a0326259cac1d5daaa2b15f99",
+    "skill_sha256": "e8da772abcd7c3e9e7559ec5ffb7fe1adec8828632cab35e4c280c246e3b0a84",
+    "target": "//der:der",
+    "url": "https://github.com/jiayaoqijia/der-rattle"
+  },
   "ed25519-dalek-rattle": {
     "module": "ed25519_dalek_rattle",
     "revision": "602484bb0d1e89a7610787eaef8ea68465e4aa1e",
@@ -313,6 +320,13 @@
     "skill_sha256": "6fb7d34320c7c2e79f9bf684cdadf287b3ca00cd856d3b116b732d45ef610b02",
     "target": "//fast_float2:fast_float2",
     "url": "https://github.com/jiayaoqijia/fast-float2-rattle"
+  },
+  "fastrand-rattle": {
+    "module": "fastrand_rattle",
+    "revision": "1298073da48ace328785a0238071313d735b6788",
+    "skill_sha256": "fafd398336269d3df25d9390d09f8785eb7c961f47d907684a34e7c9b6d692ba",
+    "target": "//fastrand:fastrand",
+    "url": "https://github.com/jiayaoqijia/fastrand-rattle"
   },
   "fdt-rattle": {
     "module": "fdt_rattle",
@@ -355,6 +369,13 @@
     "skill_sha256": "f4acd87d34aa3ebf0a5bc718e74644ef2368af2f1c63ac51deafa1889e1be574",
     "target": "//frost_ristretto255:frost_ristretto255",
     "url": "https://github.com/jiayaoqijia/frost-ristretto255-rattle"
+  },
+  "fst-rattle": {
+    "module": "fst_rattle",
+    "revision": "715e5183bccae7e8f2f7bdc79cb47bfe6d4ea59a",
+    "skill_sha256": "affccdf6fd810714a41600bb5a6a4912c26d85d598e901cae324fcd0c8cb3d12",
+    "target": "//fst:fst",
+    "url": "https://github.com/jiayaoqijia/fst-rattle"
   },
   "getrandom-rattle": {
     "module": "getrandom_rattle",
@@ -454,6 +475,13 @@
     "target": "//hkdf:hkdf",
     "url": "https://github.com/jiayaoqijia/hkdf-rattle"
   },
+  "hmac-rattle": {
+    "module": "hmac_rattle",
+    "revision": "dd08f9389d09cda6af8ef1a5d7c8fa71fd450f41",
+    "skill_sha256": "f60c9ac38bda419252a54a61de13868debd945a38924bfc8b3dcc366ad5bb3e5",
+    "target": "//hmac:hmac",
+    "url": "https://github.com/jiayaoqijia/hmac-rattle"
+  },
   "hound-rattle": {
     "module": "hound_rattle",
     "revision": "ed9b2e7933c3d439b721105ce8566161d4e70a8f",
@@ -523,6 +551,13 @@
     "skill_sha256": "8e77868172666c568905bd8eebd03ec19dca9de48277133323e05c0d94f51877",
     "target": "//ipnet:ipnet",
     "url": "https://github.com/jiayaoqijia/ipnet-rattle"
+  },
+  "itertools-rattle": {
+    "module": "itertools_rattle",
+    "revision": "d8fa2fe68db6c24244917498f812b268ed30a7b4",
+    "skill_sha256": "c093b97be0b676cccc35fd73425595dc490ca9ce35e291a08012ebe6bfc5aa30",
+    "target": "//itertools:itertools",
+    "url": "https://github.com/jiayaoqijia/itertools-rattle"
   },
   "itoa-rattle": {
     "module": "itoa_rattle",
@@ -685,6 +720,13 @@
     "target": "//p256:p256",
     "url": "https://github.com/jiayaoqijia/p256-rattle"
   },
+  "p384-rattle": {
+    "module": "p384_rattle",
+    "revision": "f521f07409bec821a231c2555f18054c2cea4cce",
+    "skill_sha256": "694be3be53cac20665c94d2f27dd36b14059c581e05c8be46b78eb9086950447",
+    "target": "//p384:p384",
+    "url": "https://github.com/jiayaoqijia/p384-rattle"
+  },
   "parity-scale-codec-rattle": {
     "module": "parity_scale_codec_rattle",
     "revision": "d3eaf9b5570082fa72ce467ebb485e1397726f89",
@@ -740,6 +782,13 @@
     "skill_sha256": "c5149b958d950302b495a092c07e8642485483114dee4ab8f6c92f939dba1c18",
     "target": "//priority_queue:priority_queue",
     "url": "https://github.com/jiayaoqijia/priority-queue-rattle"
+  },
+  "pulldown-cmark-rattle": {
+    "module": "pulldown_cmark_rattle",
+    "revision": "4fe533d2aeb8a3e4b85641d916e92ef5cfd59a8d",
+    "skill_sha256": "ad118de10878cc3fa509764e342650d4cf6a9678e95f2feb090ae9e4a20aa1f8",
+    "target": "//pulldown_cmark:pulldown_cmark",
+    "url": "https://github.com/jiayaoqijia/pulldown-cmark-rattle"
   },
   "qoi-rattle": {
     "module": "qoi_rattle",
@@ -825,6 +874,13 @@
     "target": "//reed_solomon_erasure:reed_solomon_erasure",
     "url": "https://github.com/jiayaoqijia/reed-solomon-erasure-rattle"
   },
+  "regex-automata-rattle": {
+    "module": "regex_automata_rattle",
+    "revision": "044ff7266c4d0feca4722dcf22e7768d1ea79f5c",
+    "skill_sha256": "b41ed19025f012d4449b555a90776b56064ad310daddc87a7fee7f3b924cbaad",
+    "target": "//regex_automata:regex_automata",
+    "url": "https://github.com/jiayaoqijia/regex-automata-rattle"
+  },
   "ripemd-rattle": {
     "module": "ripemd_rattle",
     "revision": "4527abeec05a32c1e36158e20ae25006d27b0815",
@@ -895,6 +951,13 @@
     "target": "//webpki:webpki",
     "url": "https://github.com/jiayaoqijia/rustls-webpki-rattle"
   },
+  "ruzstd-rattle": {
+    "module": "ruzstd_rattle",
+    "revision": "8f1023a3867c863dc2e7c315524d982a002e881f",
+    "skill_sha256": "83c829a939a9c263d98b636caccd59361c13ad61f9b32b0e8c76e194aeb7372a",
+    "target": "//ruzstd:ruzstd",
+    "url": "https://github.com/jiayaoqijia/ruzstd-rattle"
+  },
   "schnorrkel-rattle": {
     "module": "schnorrkel_rattle",
     "revision": "14782ef73a7940b75be3d2051a79660d46ba7c7f",
@@ -936,6 +999,13 @@
     "skill_sha256": "00cc31e692cf7f9db8688a2aaf5e5b69c3f3448f8cbdb7ccb09a47f085e64b64",
     "target": "//sha1:sha1",
     "url": "https://github.com/jiayaoqijia/sha1-rattle"
+  },
+  "sha2-rattle": {
+    "module": "sha2_rattle",
+    "revision": "e30a26669caa516c92889c4d80cb4bae61eb1580",
+    "skill_sha256": "c6f8e78de46c1f56d551c1daf99559578fa3b49e3aa4fe9a8c9d7eaee1ecbf6e",
+    "target": "//sha2:sha2",
+    "url": "https://github.com/jiayaoqijia/sha2-rattle"
   },
   "shlex-rattle": {
     "module": "shlex_rattle",
@@ -1041,6 +1111,13 @@
     "skill_sha256": "c02f09b29fc11d6f975882a8ccaa629e770c91cc07dda6d500b37a898b59936d",
     "target": "//tar_stream:tar_stream",
     "url": "https://github.com/jiayaoqijia/tar-rattle"
+  },
+  "tdigest-rattle": {
+    "module": "tdigest_rattle",
+    "revision": "d06ad1aed199101fcd08863b78f1cb312afc998c",
+    "skill_sha256": "55e086d677ec3a9b14e9541455640567f00fe3d8c2713067fe6b4ecebea4ea24",
+    "target": "//tdigest:tdigest",
+    "url": "https://github.com/jiayaoqijia/tdigest-rattle"
   },
   "textwrap-rattle": {
     "module": "textwrap_rattle",
@@ -1223,5 +1300,12 @@
     "skill_sha256": "915fad29c7e5bf8986cb2897f6621c844f5ab68e3a8df5916f57f088e7f827fa",
     "target": "//zmij:zmij",
     "url": "https://github.com/jiayaoqijia/zmij-rattle"
+  },
+  "zune-jpeg-rattle": {
+    "module": "zune_jpeg_rattle",
+    "revision": "7c5bf127468378e337a8f81c9bbaac357e65cc5d",
+    "skill_sha256": "8d5b012019316ef626c7b690de5637321a696c432f064732207df062304bb8b4",
+    "target": "//zune_jpeg:zune_jpeg",
+    "url": "https://github.com/jiayaoqijia/zune-jpeg-rattle"
   }
 }

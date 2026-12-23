@@ -1,0 +1,22 @@
+# Fang
+
+> Fang is an open-source command-line package manager for Rattle. It searches the Awesome Rattle library catalog, shows proof scope, and pins exact revisions for Bazel.
+
+Base URL: https://fang.rattle.to/
+
+Fang supports Linux and macOS. Install the Go launcher with Go 1.23 or later and use Python 3.10 or later to run it.
+
+```sh
+go install github.com/alt-research/awesome-rattle/cmd/fang@master
+fang search --kind library checksum
+fang info adler2
+```
+
+Search and pin previews work offline with the bundled catalog. Run `fang catalog refresh` to download current listings and pins. Existing `rattle-pkg` projects, lockfiles, and MCP configurations work with Fang. Building and installing a Rattle program requires Bazel and a bootstrapped Rattle checkout on x86-64 Linux.
+
+## Documentation
+
+- [Fang install guide](https://fang.rattle.to/#install): Install the CLI and check its version.
+- [Fang commands and maintenance](https://github.com/alt-research/awesome-rattle/tree/master/tools): Project setup, dependency pins, catalog refresh, and the read-only MCP server.
+- [Awesome Rattle catalog](https://rattle.to/index.md): Rattle libraries, tools, and proof labels in Markdown.
+- [Rattle language reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md): Upstream syntax and contract rules.

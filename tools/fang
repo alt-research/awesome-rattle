@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import sys
+
+from rattle_pkg.cli import main
+
+# The standalone Linux build also ships under its legacy artifact name.
+name = Path(sys.argv[0]).name
+prog = "rattle-pkg" if name in {"rattle-pkg", "rattle-pkg-linux-amd64"} else "fang"
+raise SystemExit(main(prog=prog))

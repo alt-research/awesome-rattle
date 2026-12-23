@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Optional end-to-end check on a trusted x86-64 Linux Rattle host.
 set -euo pipefail
-pkg=$(cd "$(dirname "$0")/.." && pwd)/rattle-pkg
+pkg=$(cd "$(dirname "$0")/.." && pwd)/fang
 compiler=$(cd "${1:?pass the inner Rattle directory}" && pwd)
 test -f "$compiler/MODULE.bazel"
 work=$(mktemp -d)

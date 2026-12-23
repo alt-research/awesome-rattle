@@ -13,7 +13,7 @@ except ImportError:
 @unittest.skipIf(ClientSession is None, "install requirements-mcp.txt")
 class TestMCP(unittest.IsolatedAsyncioTestCase):
     async def test_client(self):
-        script = Path(__file__).resolve().parents[1] / "rattle-pkg"
+        script = Path(__file__).resolve().parents[1] / "fang"
         cache = TemporaryDirectory()
         self.addCleanup(cache.cleanup)
         params = StdioServerParameters(command=sys.executable, args=[str(script), "mcp"],

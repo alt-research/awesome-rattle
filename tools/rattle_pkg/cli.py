@@ -13,24 +13,24 @@ from .project import Project, install_skill
 from .refresh import active_catalog, manage_catalog
 
 
-def parser():
+def parser(prog):
     p = argparse.ArgumentParser(
-        prog="rattle-pkg",
+        prog=prog,
         usage="%(prog)s [options] COMMAND [args]",
         description=(
             "Find Rattle libraries and pin them in a Bazel project.\n\n"
             "Try the catalog from any directory\n"
-            "  rattle-pkg search http\n"
-            "  rattle-pkg info adler2\n"
-            "  rattle-pkg --json plan adler2"
+            f"  {prog} search http\n"
+            f"  {prog} info adler2\n"
+            f"  {prog} --json plan adler2"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="Run rattle-pkg COMMAND --help for command options.",
+        epilog=f"Run {prog} COMMAND --help for command options.",
     )
     p.add_argument("--json", action="store_true", help="emit JSON (place before COMMAND)")
     p.add_argument("--project", metavar="DIR", help="select the project root (place before COMMAND)")
     if getattr(sys, "frozen", False):
-        p.epilog += "\nUse rattle-pkg --licenses to show bundled license notices."
+        p.epilog += f"\nUse {prog} --licenses to show bundled license notices."
     commands = p.add_subparsers(prog=p.prog, dest="command", title="commands", metavar="COMMAND", required=True)
     catalog = commands.add_parser("catalog", help="refresh or inspect the local catalog")
     actions = catalog.add_subparsers(dest="action", required=True)
@@ -43,9 +43,9 @@ def parser():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "Examples\n"
-            "  rattle-pkg search http headers\n"
-            "  rattle-pkg search --kind tool\n"
-            "  rattle-pkg --json search --kind skill checksum"
+            f"  {prog} search http headers\n"
+            f"  {prog} search --kind tool\n"
+            f"  {prog} --json search --kind skill checksum"
         ),
     )
     search.add_argument("query", nargs="*", metavar="TERM", help="omit to browse the whole catalog")
@@ -75,7 +75,7 @@ def parser():
         cmd.add_argument("target", nargs="?", help="local Bazel target, e.g. //example:example")
         if action == "install":
             cmd.description = "Build a local Rattle program and copy it into your bin directory."
-            cmd.epilog = "To add a library to your project, use rattle-pkg add NAME."
+            cmd.epilog = f"To add a library to your project, use {prog} add NAME."
             cmd.add_argument("--bin-dir", metavar="DIR", help="destination directory (default RATTLE_BIN or ~/.local/bin)")
             cmd.add_argument("--force", action="store_true", help="replace an existing regular file")
             cmd.add_argument("--dry-run", action="store_true", help="preview without running Bazel or writing files")
@@ -87,7 +87,7 @@ def parser():
         cmd = commands.add_parser(name, help=desc)
         if name == "add":
             cmd.description = "Pin libraries in the current project, preserving existing revisions."
-            cmd.epilog = "Preview a dependency change with rattle-pkg add adler2 --dry-run."
+            cmd.epilog = f"Preview a dependency change with {prog} add adler2 --dry-run."
         cmd.add_argument("names", nargs="*" if name == "update" else "+")
         if name != "plan":
             cmd.add_argument("--dry-run", action="store_true", help="preview changes without writing")
@@ -192,7 +192,7 @@ def run(args):
     return pins, f"{len(rows)} locked dependencies" + "".join("\n" + row for row in sorted(rows))
 
 
-def main():
+def main(*, prog):
     argv = sys.argv[1:]
     if getattr(sys, "frozen", False):
         # Do not inject the bundled runtime libraries into Bazel or its children.
@@ -212,7 +212,7 @@ def main():
             first = first[2:] if first[0] == "--project" else first[1:]
         if first[:1] == ["run"]:
             passthrough, argv = argv[sep + 1:], argv[:sep]
-    cli = parser()
+    cli = parser(prog)
     if not argv:
         cli.print_help()
         return 0
@@ -237,9 +237,9 @@ def main():
             data, text = run(args)
             print(json.dumps(data, indent=2, sort_keys=True) if args.json else text)
     except subprocess.CalledProcessError as error:
-        print(f"rattle-pkg: build failed ({error.returncode})", file=sys.stderr)
+        print(f"{prog}: build failed ({error.returncode})", file=sys.stderr)
         return error.returncode if error.returncode >= 0 else 128 - error.returncode
     except (OSError, ValueError) as error:
-        print(f"rattle-pkg: {error}", file=sys.stderr)
+        print(f"{prog}: {error}", file=sys.stderr)
         return 1
     return 0

@@ -16,7 +16,7 @@ def locate(directory=None):
             return root
         if any((root / f).exists() for f in ("MODULE.bazel", ".git", "WORKSPACE", "WORKSPACE.bazel")):
             break
-    raise ValueError("No rattle.json found. Run rattle-pkg init at the root or select --project DIR")
+    raise ValueError("No rattle.json found. Run the init command at the root or select --project DIR")
 
 
 SOURCE = """#![targets("x86_64-linux")]
