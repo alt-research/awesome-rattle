@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 410" color="#2148bd">
+  <title>Files managed by Fang</title>
+  <style>
+    .small-labels { display: none; }
+    @media (max-width: 405px) {
+      .labels { display: none; }
+      .small-labels { display: inline; }
+    }
+  </style>
+  <defs>
+    <pattern id="hatch" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path stroke="currentColor" stroke-width="1.2" d="M0 0V4"/>
+    </pattern>
+    <pattern id="shade" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+      <path stroke="currentColor" stroke-width="2.2" d="M0 0V4"/>
+    </pattern>
+    <g id="sheet" fill="#fbfaf6" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6">
+      <path d="M-108 49v5L0 103l108-49v-5"/>
+      <path fill="currentColor" d="M0 98v5l108-49v-5z"/>
+      <path d="M0 0 108 49 0 98-108 49Z"/>
+    </g>
+    <g id="lines" stroke="currentColor" stroke-width="2.6">
+      <path d="M0 0h13m4 0h21m-32 7h22m4 0h25m-51 7h12m4 0h18m4 0h21M6 21h24m4 0h9M0 28h8"/>
+    </g>
+  </defs>
+  <!-- The open parcel and its four flaps. -->
+  <path fill="url(#hatch)" d="M99 329l167-74 166 74-166 74z"/>
+  <g fill="#fbfaf6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M134 232 78 201l132-59 56 31 56-31 132 59-56 31"/>
+    <path fill="url(#hatch)" d="M134 232 78 201l132-59 56 31 56-31 132 59-56 31"/>
+    <path d="M134 232 266 173l132 59v98l-132 59-132-59Z"/>
+    <path fill="url(#shade)" d="M134 232 266 173l132 59-132 59Z"/>
+    <path fill="url(#hatch)" d="M134 232v98l132 59v-98Z"/>
+    <path fill="currentColor" d="M266 291v98l132-59v-98Z"/>
+    <path d="M134 232 71 255l132 59 63-23Z"/>
+    <path d="M266 291 329 314l132-59-63-23Z"/>
+    <path fill="url(#hatch)" d="M266 291 329 314l132-59-63-23Z"/>
+    <path d="M134 232 266 291 398 232" fill="none" stroke-width="3"/>
+  </g>
+  <!-- Shipping label and the Fang emblem on the front faces. -->
+  <g transform="matrix(1 .447 0 1 151 300)" fill="currentColor">
+    <rect width="62" height="31" fill="#fbfaf6" stroke="currentColor"/>
+    <path d="M5 5h2v16H5zm4 0h1v16H9zm3 0h4v16h-4zm6 0h2v16h-2zm5 0h1v16h-1zm3 0h3v16h-3zm5 0h1v16h-1zm3 0h2v16h-2zm5 0h4v16h-4zm6 0h1v16h-1zm3 0h3v16h-3zm5 0h1v16h-1zm3 0h1v16h-1zM5 24h40v1.5H5z"/>
+  </g>
+  <path fill="#fbfaf6" transform="matrix(.144 0 0 .100 249 282)" d="M387 384C481 417 641 361 724 291 707 357 667 406 614 434 576 556 491 660 407 737 449 648 481 559 472 460 435 446 405 419 387 384Z"/>
+  <!-- Each sheet follows the same projection as the opening. -->
+  <path stroke="currentColor" stroke-dasharray="3 4" d="M158 64v169M374 64v169M266 113v170" opacity=".75"/>
+  <g transform="translate(266 129)">
+    <use xlink:href="#sheet"/>
+    <g transform="matrix(1 -.454 1 .454 -87 49)">
+      <use xlink:href="#lines" y="39"/>
+      <path fill="currentColor" d="M0 74h68v2H0z"/>
+    </g>
+  </g>
+  <g transform="translate(266 72)">
+    <use xlink:href="#sheet"/>
+    <g transform="matrix(1 -.454 1 .454 -87 49)">
+      <use xlink:href="#lines" y="37"/>
+      <path stroke="currentColor" stroke-width="3" d="M0 74h8m3 0h19m4 0h39"/>
+    </g>
+  </g>
+  <g transform="translate(266 15)">
+    <use xlink:href="#sheet"/>
+    <g transform="matrix(1 -.454 1 .454 -87 49)">
+      <path fill="currentColor" d="M0 0h33v9H0zM67 0h10v9H67zM0 16h77v1.5H0z"/>
+      <use xlink:href="#lines" y="27"/>
+      <path stroke="currentColor" stroke-width="2" d="M0 68h77M0 75h49"/>
+    </g>
+  </g>
+  <g fill="currentColor" font-family="Menlo, Consolas, monospace">
+    <g class="labels" font-size="14">
+      <path d="M363 64 398 29h123M169 121l-26-26H12M369 178l21-21h140" stroke="currentColor" stroke-width="1.2" fill="none"/>
+      <text x="405" y="21">rattle.json</text>
+      <text x="12" y="87">rattle.lock.json</text>
+      <text x="379" y="149" font-size="13">rattle.MODULE.bazel</text>
+    </g>
+    <g class="small-labels" font-size="22">
+      <path d="M363 64 395 32H526M169 121l-23-23H15M369 178l28-28h129" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      <text x="401" y="25">Manifest</text>
+      <text x="15" y="89">Lockfile</text>
+      <text x="422" y="140">Bazel</text>
+    </g>
+    <circle cx="363" cy="64" r="3"/>
+    <circle cx="169" cy="121" r="3"/>
+    <circle cx="369" cy="178" r="3"/>
+  </g>
+</svg>
