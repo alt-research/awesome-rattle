@@ -66,6 +66,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [parity-scale-codec-rattle](https://github.com/jiayaoqijia/parity-scale-codec-rattle/blob/d3eaf9b5570082fa72ce467ebb485e1397726f89/SOUNDNESS.md)
 - [pathdiff-rattle](https://github.com/jiayaoqijia/pathdiff-rattle/blob/bc2ca156f26bcc43842a32a167c9f752a74bcfef/SOUNDNESS.md)
 - [pem-rattle](https://github.com/jiayaoqijia/pem-rattle/blob/main/SOUNDNESS.md)
+- [petgraph-rattle](https://github.com/jiayaoqijia/petgraph-rattle/blob/100d1a2d9b52a5bcc7b55c1dfeea67d0bd01dc78/SOUNDNESS.md)
 - [png-rattle](https://github.com/jiayaoqijia/png-rattle/blob/5dd7e4e0f0daa1ca0efa98e6a4ebea223a02718d/SOUNDNESS.md)
 - [postcard-rattle](https://github.com/jiayaoqijia/postcard-rattle/blob/main/SOUNDNESS.md)
 - [priority-queue-rattle](https://github.com/jiayaoqijia/priority-queue-rattle/blob/8d323206541e1a5b58c5ad8950589e1721b4c644/SOUNDNESS.md)
