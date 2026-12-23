@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **86 listed · 7 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **87 listed · 6 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -99,7 +99,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 57 | [petgraph-rattle](https://github.com/jiayaoqijia/petgraph-rattle) | Listed | jiayaoqijia | Searches, topological order and shortest paths proved. That the last two end is tested. Directed only, nothing can be removed. |
 | 58 | [hashbrown-rattle](https://github.com/jiayaoqijia/hashbrown-rattle) | Listed | jiayaoqijia | HashMap and HashSet proved to act as a mathematical map for every steady hasher. No iter_mut, retain, set algebra or SIMD. |
 | 59 | [im-rattle](https://github.com/jiayaoqijia/im-rattle) | Listed | jiayaoqijia | HashMap with shared nodes proved for every key and hasher. Vector, OrdMap, the sets and iterators are missing. |
-| 60 | `tdigest` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec, after hyperloglogplus. Main use: quantiles of a stream in little memory. |
+| 60 | [tdigest-rattle](https://github.com/jiayaoqijia/tdigest-rattle) | Listed | jiayaoqijia | Counting, extremes, merging and the size of a digest proved in IEEE floats. The percentile estimates between the ends are only tested. |
 | 61 | [hyperloglogplus-rattle](https://github.com/jiayaoqijia/hyperloglogplus-rattle) | Listed | jiayaoqijia | What a sketch holds proved: order and repeats do not matter, a merge is the union. The estimate tested. No HyperLogLogPF. |
 | 62 | [rstar-rattle](https://github.com/jiayaoqijia/rstar-rattle) | Listed | jiayaoqijia | Insertion, removal, box search and nearest neighbor proved for 2D integer points. That calls end is tested. No rectangles or bulk load. |
 
