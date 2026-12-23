@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-175-0969da" alt="Libraries: 175"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-133_of_175-1a7f37" alt="Core behavior proved in 133 of 175 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-176-0969da" alt="Libraries: 176"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-134_of_176-1a7f37" alt="Core behavior proved in 134 of 176 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **133 libraries (76%)** — The proofs show that each core function returns the result its specification defines.
+  **134 libraries (76%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **37 libraries (21%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -182,6 +182,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [rs_merkle-rattle](https://github.com/jiayaoqijia/rs_merkle-rattle) | 🟢&nbsp;Core | Merkle trees with proofs for one or many leaves, commits and rollbacks, on SHA-256 or Keccak-256. That an accepted proof implies membership is not proved. |
 | [slab-rattle](https://github.com/jiayaoqijia/slab-rattle) | 🟢&nbsp;Core | Slot-based storage with stable keys for live entries. |
 | [slotmap-rattle](https://github.com/jiayaoqijia/slotmap-rattle) | 🟢&nbsp;Core | Slot map with versioned keys: a removed key never finds a value again, and no key is given twice. SlotMap with the default key only. |
+| [smallstr-rattle](https://github.com/jiayaoqijia/smallstr-rattle) | 🟢&nbsp;Core | Strings that keep up to N bytes in place and more on the heap. Proved to act like String and to stay valid UTF-8. |
 | [smallvec-rattle](https://github.com/jiayaoqijia/smallvec-rattle) | 🟢&nbsp;Core | Vectors that store short sequences inline and spill to the heap as they grow. |
 | [tinyvec-rattle](https://github.com/jiayaoqijia/tinyvec-rattle) | 🟢&nbsp;Core | Array-backed vectors with heap spillover. Some panic behavior is outside the proofs. <!-- site-details: Vectors in an array or a borrowed slice, or on the heap once they grow, where unused slots hold default values. The proofs don’t say when `Extend`, `FromIterator`, and `From` an array panic. --> |
 | [virtio-queue-rattle](https://github.com/jiayaoqijia/virtio-queue-rattle) | 🟠&nbsp;Partial | The device side of a split virtqueue, proved for any guest memory. On a flat slice, without atomics or packed queues. |

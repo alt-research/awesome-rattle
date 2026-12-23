@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **78 listed · 14 in progress · 1 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **79 listed · 13 in progress · 1 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -160,7 +160,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 93 | [base62-rattle](https://github.com/jiayaoqijia/base62-rattle) | Listed | jiayaoqijia | Encoding, decoding, each error and the round trip proved for both alphabets. No generic arguments or fmt and io writers. |
 | 94 | [base16ct-rattle](https://github.com/jiayaoqijia/base16ct-rattle) | Listed | jiayaoqijia | All functions proved, with the exact error for every refused text. Timing is not proved. |
 | 95 | [bitstream-io-rattle](https://github.com/jiayaoqijia/bitstream-io-rattle) | Listed | jiayaoqijia | Reading, writing, every error and the round trip proved in both bit orders. No signed values or generic streams. Slow. |
-| 96 | `smallstr` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, after bitstream-io. Main use: short strings kept inline. |
+| 96 | [smallstr-rattle](https://github.com/jiayaoqijia/smallstr-rattle) | Listed | jiayaoqijia | Every method proved with the contracts of String, always valid UTF-8. No drain, retain or range indexing. |
 | 97 | `itertools` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec, after alloy-sol-types. Main use: extra adaptors for iterators, such as chunks, dedup, sorted, merge and combinations. |
 | 98 | [rand_pcg-rattle](https://github.com/jiayaoqijia/rand_pcg-rattle) | Listed | jiayaoqijia | All four generators, seeding and jumps proved against the PCG definition. Not for secrets. |
 | 99 | [pathdiff-rattle](https://github.com/jiayaoqijia/pathdiff-rattle) | Listed | jiayaoqijia | diff_paths proved for every two paths, also when there is no answer. Linux paths only. |
