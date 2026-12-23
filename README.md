@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-165-0969da" alt="Libraries: 165"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-127_of_165-1a7f37" alt="Core behavior proved in 127 of 165 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-166-0969da" alt="Libraries: 166"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-128_of_166-1a7f37" alt="Core behavior proved in 128 of 166 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **127 libraries (77%)** — The proofs show that each core function returns the result its specification defines.
+  **128 libraries (77%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **33 libraries (20%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -248,6 +248,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [miniz_oxide-rattle](https://github.com/jiayaoqijia/miniz_oxide-rattle) | 🟠&nbsp;Partial | Raw DEFLATE and zlib streams. Huffman construction, bit operations and history updates proved. Rust buffer coordination tested. Fixed-code encoder only. |
 | [num-bigint-rattle](https://github.com/jiayaoqijia/num-bigint-rattle) | 🟢&nbsp;Core | Arbitrary-precision integer arithmetic. Not constant-time, so not for secret keys. |
 | [num-integer-rattle](https://github.com/jiayaoqijia/num-integer-rattle) | 🟢&nbsp;Core | Floor and ceiling division, gcd, lcm, multiples, averages and roots, proved for every value of all twelve integer types. |
+| [num-rational-rattle](https://github.com/jiayaoqijia/num-rational-rattle) | 🟢&nbsp;Core | Exact fractions of 32, 64 and 128-bit integers and of any size, proved: arithmetic, order, rounding, text. No floats. |
 | [num-traits-rattle](https://github.com/jiayaoqijia/num-traits-rattle) | 🟠&nbsp;Partial | Numeric traits for primitive and wrapping integers. Floating-point types are missing. |
 | [object-rattle](https://github.com/jiayaoqijia/object-rattle) | 🟠&nbsp;Partial | Read ELF, Mach-O, COFF and PE metadata and write x86 ELF and COFF data objects. Selected record readers and emitters are proved. File traversal and multi-section layout are tested. |
 | [ordered-float-rattle](https://github.com/jiayaoqijia/ordered-float-rattle) | 🟠&nbsp;Partial | OrderedFloat and NotNan for f64: a total order, equality, hashing and arithmetic, all proved. No f32, printing or parsing. |
