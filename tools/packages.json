@@ -762,6 +762,13 @@
     "target": "//rs_merkle:rs_merkle",
     "url": "https://github.com/jiayaoqijia/rs_merkle-rattle"
   },
+  "rsa-rattle": {
+    "module": "rsa_rattle",
+    "revision": "85acf61db01f453e44e331f8c00ae1ead5d56cdd",
+    "skill_sha256": "16eba28ac5b4611c33a0c64ca022d33f2eba15a83a9290f36b0f8af4184bf122",
+    "target": "//rsa:rsa",
+    "url": "https://github.com/jiayaoqijia/rsa-rattle"
+  },
   "ruint-rattle": {
     "module": "ruint_rattle",
     "revision": "cc566dc0b235065ec8672c9529049428289cec1b",
