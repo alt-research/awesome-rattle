@@ -629,6 +629,13 @@
     "target": "//lz4_flex:lz4_flex",
     "url": "https://github.com/jiayaoqijia/lz4_flex-rattle"
   },
+  "lzma-rust2-rattle": {
+    "module": "lzma_rust2_rattle",
+    "revision": "163e087d654ba93540fcb24923c0bfe5e5167bf1",
+    "skill_sha256": "55716a2652ce11ff4d2466f458086dd172cc2f0db143d7380c063c1e4cf525e1",
+    "target": "//lzma_rust2:lzma_rust2",
+    "url": "https://github.com/jiayaoqijia/lzma-rust2-rattle"
+  },
   "md-5-rattle": {
     "module": "md5_rattle",
     "revision": "508c4e815fabe7bae2c6841eb19646d07e24a083",
