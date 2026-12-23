@@ -349,6 +349,13 @@
     "target": "//form_urlencoded:form_urlencoded",
     "url": "https://github.com/jiayaoqijia/form_urlencoded-rattle"
   },
+  "frost-ristretto255-rattle": {
+    "module": "frost_ristretto255_rattle",
+    "revision": "07f649dc8b3af52a05d0d22e486e1405f5d14e37",
+    "skill_sha256": "f4acd87d34aa3ebf0a5bc718e74644ef2368af2f1c63ac51deafa1889e1be574",
+    "target": "//frost_ristretto255:frost_ristretto255",
+    "url": "https://github.com/jiayaoqijia/frost-ristretto255-rattle"
+  },
   "getrandom-rattle": {
     "module": "getrandom_rattle",
     "revision": "5a11e8b94711c11a9ac114ee1e27a3f9c3dd82d0",

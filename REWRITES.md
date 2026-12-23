@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **80 listed · 12 in progress · 1 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **81 listed · 11 in progress · 1 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -67,7 +67,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 35 | [vsss-rs-rattle](https://github.com/jiayaoqijia/vsss-rs-rattle) | Listed | jiayaoqijia | Shamir sharing proved, secrecy included. The check by Feldman proved given the group laws. No Pedersen or 8-bit fields. |
 | 36 | [rsa-rattle](https://github.com/jiayaoqijia/rsa-rattle) | Listed | jiayaoqijia | Signing and checking with PKCS#1 v1.5 and PSS proved against RFC 8017. No encryption, key generation, PEM or blinding. |
 | 37 | [x448-rattle](https://github.com/jiayaoqijia/x448-rattle) | Listed | jiayaoqijia | The function of RFC 7748 proved for every input, and all-zero secrets refused. That both sides agree is tested. Wipes nothing. |
-| 38 | `frost` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec. The crate frost-ristretto255: threshold Schnorr signatures of RFC 9591, with a trusted dealer. |
+| 38 | [frost-ristretto255-rattle](https://github.com/jiayaoqijia/frost-ristretto255-rattle) | Listed | jiayaoqijia | Dealing, signing and aggregating proved against RFC 9591, and that honest signers succeed. No distributed key generation or refreshing. |
 
 ## Numbers and time
 
