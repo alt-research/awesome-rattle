@@ -110,6 +110,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [redb-rattle](https://github.com/jiayaoqijia/redb-rattle/blob/f7800ab625c16027146738db316800f208069081/SOUNDNESS.md)
 - [reed-solomon-erasure-rattle](https://github.com/jiayaoqijia/reed-solomon-erasure-rattle/blob/5152c309a77d0fd3d8f3717b6d176ed8fa1b65ce/SOUNDNESS.md)
 - [regex-automata-rattle](https://github.com/jiayaoqijia/regex-automata-rattle/blob/044ff7266c4d0feca4722dcf22e7768d1ea79f5c/SOUNDNESS.md)
+- [regex-syntax-rattle](https://github.com/jiayaoqijia/regex-syntax-rattle/blob/dd77ff516fff5c89999d3617d587fb9687ed0c22/SOUNDNESS.md)
 - [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md)
 - [rmp-rattle](https://github.com/jiayaoqijia/rmp-rattle/blob/main/SOUNDNESS.md)
 - [roaring-rattle](https://github.com/jiayaoqijia/roaring-rattle/blob/dac28da7c56af56eb005a94c42f083703f67e7fc/SOUNDNESS.md)
