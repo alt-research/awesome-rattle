@@ -46,6 +46,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [fdt-rattle](https://github.com/jiayaoqijia/fdt-rattle/blob/main/SOUNDNESS.md)
 - [frost-ristretto255-rattle](https://github.com/jiayaoqijia/frost-ristretto255-rattle/blob/07f649dc8b3af52a05d0d22e486e1405f5d14e37/SOUNDNESS.md)
 - [fst-rattle](https://github.com/jiayaoqijia/fst-rattle/blob/715e5183bccae7e8f2f7bdc79cb47bfe6d4ea59a/SOUNDNESS.md)
+- [gguf-rattle](https://github.com/jiayaoqijia/gguf-rattle/blob/b1fd656be11fb3c2ad42d17f8e8654cbc66a2c13/SOUNDNESS.md)
 - [gif-rattle](https://github.com/jiayaoqijia/gif-rattle/blob/78605e321908322970c41c162f9b32ffeb7d2787/SOUNDNESS.md)
 - [gimli-rattle](https://github.com/jiayaoqijia/gimli-rattle/blob/aba1e4277f87eaacec87cd204f24d05ea2bffea4/SOUNDNESS.md)
 - [globset-rattle](https://github.com/jiayaoqijia/globset-rattle/blob/f87560321287c1aff207da638c1d0efad89921a9/SOUNDNESS.md)
