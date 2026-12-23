@@ -139,6 +139,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [tiny-keccak-rattle](https://github.com/jiayaoqijia/tiny-keccak-rattle/blob/main/SOUNDNESS.md)
 - [tinyvec-rattle](https://github.com/jiayaoqijia/tinyvec-rattle/blob/main/SOUNDNESS.md)
 - [toml-rattle](https://github.com/jiayaoqijia/toml-rattle/blob/22d9bf3168cff90750985a0d6bc59c0f3d0cce2d/SOUNDNESS.md)
+- [ttf-parser-rattle](https://github.com/jiayaoqijia/ttf-parser-rattle/blob/7425e8074f8a23946f5ff8aa47bb77e85640f50a/SOUNDNESS.md)
 - [tungstenite-rattle](https://github.com/jiayaoqijia/tungstenite-rattle/blob/0b27019629b5804c815b59cc551cd9f3de731069/SOUNDNESS.md)
 - [twox-hash-rattle](https://github.com/jiayaoqijia/twox-hash-rattle/blob/main/SOUNDNESS.md)
 - [unicode-bidi-rattle](https://github.com/jiayaoqijia/unicode-bidi-rattle/blob/main/SOUNDNESS.md)
