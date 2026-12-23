@@ -15,7 +15,7 @@ Find a Rattle library by what it does, inspect its proof scope and add a pinned 
 With Go 1.23+ and Python 3.10+ on Linux or macOS, try the catalog from any directory.
 
 ```sh
-go run github.com/alt-research/awesome-rattle/cmd/fang@latest search checksum
+go run github.com/alt-research/awesome-rattle/cmd/fang@master search checksum
 ```
 
 For regular use, install the launcher once.
@@ -23,7 +23,7 @@ For regular use, install the launcher once.
 ```sh
 mkdir -p "$HOME/.local/bin"
 export PATH="$HOME/.local/bin:$PATH"
-GOBIN="$HOME/.local/bin" go install github.com/alt-research/awesome-rattle/cmd/fang@latest
+GOBIN="$HOME/.local/bin" go install github.com/alt-research/awesome-rattle/cmd/fang@master
 fang --version
 fang search checksum
 ```
@@ -37,7 +37,7 @@ The `rattle-pkg` Go install path and `tools/rattle-pkg` checkout command remain
 available for existing scripts. Both commands share the catalog cache and accept
 the same project files and locks. MCP server and tool names are unchanged.
 
-Repeat the install command to upgrade the CLI itself. For a fixed version, replace `@latest` with `@` followed by a reviewed commit.
+Repeat the install command to upgrade the CLI itself. For a fixed version, replace `@master` with `@` followed by a reviewed commit.
 
 The standalone Linux x86-64 build includes Python and the catalog. It runs without Go or a system Python. For MCP use the Go launcher with an activated environment containing the SDK, or use the checkout below. Neither distribution bundles the Rattle compiler or Bazel.
 
