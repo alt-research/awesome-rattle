@@ -8,6 +8,7 @@ from urllib.parse import quote
 
 
 LABEL = "inclusion-request"
+CORRECTION_FIELDS = {"Affected entry", "What should change?"}
 FORM_FIELDS = {"Upstream project URL", "Category", "What does it do?", "References and limits"}
 GITHUB_REPO = re.compile(r"https://github\.com/([A-Za-z0-9][\w.-]*/[A-Za-z0-9_.-]+)/?", re.ASCII)
 REPO_TEAM = {"OWNER", "MEMBER", "COLLABORATOR"}
@@ -38,7 +39,9 @@ def describe_request(issue, project, add_label):
     fields = form_fields(issue["body"])
     labels = {label["name"] for label in issue["labels"]}
     if LABEL not in labels and not FORM_FIELDS.issubset(fields):
-        return "This issue does not use the project inclusion form."
+        if CORRECTION_FIELDS.issubset(fields):
+            return "Catalog correction. Compare the existing listing with the cited upstream evidence."
+        return "This issue does not use a catalog request form."
 
     if LABEL not in labels:
         add_label()

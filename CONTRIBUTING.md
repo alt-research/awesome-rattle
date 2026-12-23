@@ -42,7 +42,7 @@ It applies the `inclusion-request` label and reports the upstream link, detected
 revision to inspect in the workflow summary.
 
 The [catalog review workflow](.github/workflows/inclusion-review.md) can also run when a
-labeled inclusion request opens. It follows the source review above and may open one PR
+labeled inclusion request or a catalog correction opens. It follows the source review above and may open one PR
 limited to catalog documentation. A maintainer reviews and merges the PR.
 
 To enable automatic review, configure the repository's `OPENAI_API_KEY` Actions secret
