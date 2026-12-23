@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **79 listed · 13 in progress · 1 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **80 listed · 12 in progress · 1 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -137,7 +137,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 80 | [bip32-rattle](https://github.com/jiayaoqijia/bip32-rattle) | Listed | jiayaoqijia | Master key, children, paths and texts proved against BIP 32. That public and private children agree is tested. Not constant time. |
 | 81 | [alloy-sol-types-rattle](https://github.com/jiayaoqijia/alloy-sol-types-rattle) | Listed | jiayaoqijia | Values, parameters, calls, errors and returns proved, strict reading. No fixed arrays, events, EIP-712 or sol! macro. |
 | 82 | [parity-scale-codec-rattle](https://github.com/jiayaoqijia/parity-scale-codec-rattle) | Listed | jiayaoqijia | Round trip and one encoding for each value proved for numbers, compacts, strings, lists, options and tuples. No derives, maps or floats. |
-| 83 | `poseidon` | In progress | jiayaoqijia / claude-bigint | Claimed 23 Dec. The crate light-poseidon 0.5: Poseidon over the scalar field of BN254 with the Circom parameters. |
+| 83 | [light-poseidon-rattle](https://github.com/jiayaoqijia/light-poseidon-rattle) | Listed | jiayaoqijia | The hash and every error proved for 1 to 12 inputs, against the paper. The constants are taken from the crate, not derived. |
 | 84 | [schnorrkel-rattle](https://github.com/jiayaoqijia/schnorrkel-rattle) | Listed | jiayaoqijia | Merlin, Ristretto255, keys, signing and checking proved, and that signatures verify. No batches, derivation or multi-signatures. |
 
 ## Systems
