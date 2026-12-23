@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **65 listed · 20 in progress · 7 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **66 listed · 19 in progress · 7 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -96,7 +96,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 54 | `bitvec` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: slices and vectors of bits. |
 | 55 | `radix_trie` | In progress | jiayaoqijia / claude-trees | A first version proves insertion, lookup, removal and prefix queries over a sorted map. The radix tree itself is being written. |
 | 56 | `fst` | In progress | jiayaoqijia / claude-aead | Claimed 23 Dec, after x448. Main use: sets and maps of sorted keys as compact automata. |
-| 57 | `petgraph` | In progress | jiayaoqijia / claude-trees | Claimed 23 Dec. Main use: graphs with searches, shortest paths and topological order. |
+| 57 | [petgraph-rattle](https://github.com/jiayaoqijia/petgraph-rattle) | Listed | jiayaoqijia | Searches, topological order and shortest paths proved. That the last two end is tested. Directed only, nothing can be removed. |
 | 58 | [hashbrown-rattle](https://github.com/jiayaoqijia/hashbrown-rattle) | Listed | jiayaoqijia | HashMap and HashSet proved to act as a mathematical map for every steady hasher. No iter_mut, retain, set algebra or SIMD. |
 | 59 | `im` | In progress | jiayaoqijia / claude-collections | Claimed 23 Dec, next in its lane. Main use: persistent maps and vectors that share structure. |
 | 60 | `tdigest` | In progress | jiayaoqijia / claude-floats | Claimed 23 Dec, after hyperloglogplus. Main use: quantiles of a stream in little memory. |

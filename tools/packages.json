@@ -650,6 +650,13 @@
     "target": "//percent_encoding:percent_encoding",
     "url": "https://github.com/jiayaoqijia/percent-encoding-rattle"
   },
+  "petgraph-rattle": {
+    "module": "petgraph_rattle",
+    "revision": "100d1a2d9b52a5bcc7b55c1dfeea67d0bd01dc78",
+    "skill_sha256": "a7c466ac238d87bb7f79b8f86699d08b9c8d6bb995fb15d7af150bbbb854406d",
+    "target": "//petgraph:petgraph",
+    "url": "https://github.com/jiayaoqijia/petgraph-rattle"
+  },
   "png-rattle": {
     "module": "png_rattle",
     "revision": "5dd7e4e0f0daa1ca0efa98e6a4ebea223a02718d",
