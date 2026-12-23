@@ -1,12 +1,12 @@
 name: Request project inclusion
 description: Suggest a Rattle library, tool, example, or learning resource for the catalog.
 labels:
-  - inclusion
+  - inclusion-request
 body:
   - type: markdown
     attributes:
       value: |
-        Use the project name in the issue title. Check the [catalog](https://rattle.to/) and [open requests](https://github.com/alt-research/awesome-rattle/issues?q=is%3Aissue+is%3Aopen+label%3Ainclusion) for duplicates.
+        Use the project name in the issue title. Check the [catalog](https://rattle.to/) and [open requests](https://github.com/alt-research/awesome-rattle/issues?q=is%3Aissue+is%3Aopen+label%3Ainclusion-request) for duplicates.
   - type: input
     id: upstream
     attributes:
