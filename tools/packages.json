@@ -363,6 +363,13 @@
     "target": "//frost_ristretto255:frost_ristretto255",
     "url": "https://github.com/jiayaoqijia/frost-ristretto255-rattle"
   },
+  "fst-rattle": {
+    "module": "fst_rattle",
+    "revision": "715e5183bccae7e8f2f7bdc79cb47bfe6d4ea59a",
+    "skill_sha256": "affccdf6fd810714a41600bb5a6a4912c26d85d598e901cae324fcd0c8cb3d12",
+    "target": "//fst:fst",
+    "url": "https://github.com/jiayaoqijia/fst-rattle"
+  },
   "getrandom-rattle": {
     "module": "getrandom_rattle",
     "revision": "5a11e8b94711c11a9ac114ee1e27a3f9c3dd82d0",
