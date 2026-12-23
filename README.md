@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-180-0969da" alt="Libraries: 180"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-135_of_180-1a7f37" alt="Core behavior proved in 135 of 180 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-181-0969da" alt="Libraries: 181"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-135_of_181-1a7f37" alt="Core behavior proved in 135 of 181 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -75,7 +75,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **135 libraries (75%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **40 libraries (22%)** — The proofs show that some core functions return the results their specifications define.
+  **41 libraries (23%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -184,6 +184,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [rbtree-rattle](https://github.com/jiayaoqijia/rbtree-rattle) | 🟢&nbsp;Core | Sorted map backed by a red-black tree, with double-ended range iterators. |
 | [roaring-rattle](https://github.com/jiayaoqijia/roaring-rattle) | 🟢&nbsp;Core | Compressed u32 sets with ordered iteration, set algebra and page-based range updates. <!-- site-details: Proved membership, cardinality, ordered traversal, min, max and four set operations. Tested against Rust Roaring and BTreeSet. No serialization, rank, select or 64-bit keys. --> |
 | [rs_merkle-rattle](https://github.com/jiayaoqijia/rs_merkle-rattle) | 🟢&nbsp;Core | Merkle trees with proofs for one or many leaves, commits and rollbacks, on SHA-256 or Keccak-256. That an accepted proof implies membership is not proved. |
+| [rstar-rattle](https://github.com/jiayaoqijia/rstar-rattle) | 🟠&nbsp;Partial | A tree of points in the plane. Proved: no point is nearer than the one it finds, and a box search finds exactly its points. |
 | [slab-rattle](https://github.com/jiayaoqijia/slab-rattle) | 🟢&nbsp;Core | Slot-based storage with stable keys for live entries. |
 | [slotmap-rattle](https://github.com/jiayaoqijia/slotmap-rattle) | 🟢&nbsp;Core | Slot map with versioned keys: a removed key never finds a value again, and no key is given twice. SlotMap with the default key only. |
 | [smallstr-rattle](https://github.com/jiayaoqijia/smallstr-rattle) | 🟢&nbsp;Core | Strings that keep up to N bytes in place and more on the heap. Proved to act like String and to stay valid UTF-8. |
