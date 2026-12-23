@@ -524,6 +524,13 @@
     "target": "//ipnet:ipnet",
     "url": "https://github.com/jiayaoqijia/ipnet-rattle"
   },
+  "itertools-rattle": {
+    "module": "itertools_rattle",
+    "revision": "d8fa2fe68db6c24244917498f812b268ed30a7b4",
+    "skill_sha256": "c093b97be0b676cccc35fd73425595dc490ca9ce35e291a08012ebe6bfc5aa30",
+    "target": "//itertools:itertools",
+    "url": "https://github.com/jiayaoqijia/itertools-rattle"
+  },
   "itoa-rattle": {
     "module": "itoa_rattle",
     "revision": "f3ce8bd41659d1994adf3bd63f36d011f022c8d2",

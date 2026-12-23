@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **85 listed · 8 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **86 listed · 7 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -161,7 +161,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 94 | [base16ct-rattle](https://github.com/jiayaoqijia/base16ct-rattle) | Listed | jiayaoqijia | All functions proved, with the exact error for every refused text. Timing is not proved. |
 | 95 | [bitstream-io-rattle](https://github.com/jiayaoqijia/bitstream-io-rattle) | Listed | jiayaoqijia | Reading, writing, every error and the round trip proved in both bit orders. No signed values or generic streams. Slow. |
 | 96 | [smallstr-rattle](https://github.com/jiayaoqijia/smallstr-rattle) | Listed | jiayaoqijia | Every method proved with the contracts of String, always valid UTF-8. No drain, retain or range indexing. |
-| 97 | `itertools` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec, after alloy-sol-types. Main use: extra adaptors for iterators, such as chunks, dedup, sorted, merge and combinations. |
+| 97 | [itertools-rattle](https://github.com/jiayaoqijia/itertools-rattle) | Listed | jiayaoqijia | Twenty-three of the most used adaptors proved for every source and item type. Most other methods, such as permutations, are missing. |
 | 98 | [rand_pcg-rattle](https://github.com/jiayaoqijia/rand_pcg-rattle) | Listed | jiayaoqijia | All four generators, seeding and jumps proved against the PCG definition. Not for secrets. |
 | 99 | [pathdiff-rattle](https://github.com/jiayaoqijia/pathdiff-rattle) | Listed | jiayaoqijia | diff_paths proved for every two paths, also when there is no answer. Linux paths only. |
 | 100 | [unicode_categories-rattle](https://github.com/jiayaoqijia/unicode_categories-rattle) | Listed | jiayaoqijia | All 35 questions of the crate proved for every character, on its Unicode 9 data. |
