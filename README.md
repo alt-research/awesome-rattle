@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-191-0969da" alt="Libraries: 191"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-138_of_191-1a7f37" alt="Core behavior proved in 138 of 191 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-192-0969da" alt="Libraries: 192"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-138_of_192-1a7f37" alt="Core behavior proved in 138 of 192 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -75,7 +75,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **138 libraries (72%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **48 libraries (25%)** — The proofs show that some core functions return the results their specifications define.
+  **49 libraries (26%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -213,6 +213,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [mime-rattle](https://github.com/jiayaoqijia/mime-rattle) | 🟢&nbsp;Core | Normalize a parameter-free media type with an optional single suffix to lowercase ASCII. |
 | [pathdiff-rattle](https://github.com/jiayaoqijia/pathdiff-rattle) | 🟢&nbsp;Core | The relative path from one Linux path to another, proved for every two paths, with the cases that have no answer. |
 | [pulldown-cmark-rattle](https://github.com/jiayaoqijia/pulldown-cmark-rattle) | 🟠&nbsp;Partial | CommonMark to events and HTML. Balanced tags, ranges inside the text and the escaping are proved. Which events a text gives is tested. |
+| [regex-automata-rattle](https://github.com/jiayaoqijia/regex-automata-rattle) | 🟠&nbsp;Partial | Regular expressions by a PikeVM. Proved: a match is found exactly when there is one, none starts earlier, and the steps are bounded. The parser is tested. |
 | [shlex-rattle](https://github.com/jiayaoqijia/shlex-rattle) | 🟢&nbsp;Core | Splits a command line into words as a shell does, and quotes words so that a shell reads them back. |
 | [similar-rattle](https://github.com/jiayaoqijia/similar-rattle) | 🟠&nbsp;Partial | Diffs of lines, words, characters and lists with Myers’ algorithm. That a diff rebuilds both sides is proved. Where lines and words end, ratios and unified output are tested. |
 | [strsim-rattle](https://github.com/jiayaoqijia/strsim-rattle) | 🟢&nbsp;Core | Levenshtein and Damerau–Levenshtein edit distances. |
