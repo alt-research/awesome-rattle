@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-200-0969da" alt="Libraries: 200"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-146_of_200-1a7f37" alt="Core behavior proved in 146 of 200 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-201-0969da" alt="Libraries: 201"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-146_of_201-1a7f37" alt="Core behavior proved in 146 of 201 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -75,9 +75,9 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **146 libraries (73%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **49 libraries (24%)** — The proofs show that some core functions return the results their specifications define.
+  **50 libraries (25%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
-  **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
+  **3 libraries (1%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
   **2 libraries (1%)** — Proofs cover safe memory access, such as staying within array bounds.
 
@@ -309,6 +309,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [tdigest-rattle](https://github.com/jiayaoqijia/tdigest-rattle) | 🟠&nbsp;Partial | Estimates percentiles of a stream in little memory. The count, the least and greatest value and the size are proved, the estimates only tested. |
 | [time-rattle](https://github.com/jiayaoqijia/time-rattle) | 🟢&nbsp;Core | Dates, times, UTC offsets and durations for the years -9999 to 9999. Calendar, arithmetic, order and written text are proved. |
 | [toml-rattle](https://github.com/jiayaoqijia/toml-rattle) | 🟠&nbsp;Partial | TOML 1.0 document reader. Proofs cover token and table operations. Whole documents are tested. <!-- site-details: TOML 1.0 document reader with proofs for string decoding, scalar syntax, integer readback and table operations. The full reader passed 679 toml-test cases. Paths are limited to 256 edges. No document writer or Serde. --> |
+| [ttf-parser-rattle](https://github.com/jiayaoqijia/ttf-parser-rattle) | 🟠&nbsp;Partial | TrueType and OpenType fonts: no font can make the reader panic, leave its data or run for ever. The shapes of glyphs are tested, not proved. No variable fonts. |
 | [tungstenite-rattle](https://github.com/jiayaoqijia/tungstenite-rattle) | 🟠&nbsp;Partial | WebSocket client and server. Frame and message transitions are proved. HTTP upgrades and stream I/O are tested. No TLS or extensions. |
 | [uuid-rattle](https://github.com/jiayaoqijia/uuid-rattle) | 🟢&nbsp;Core | UUID handling based on RFC 9562. |
 | [wasmparser-rattle](https://github.com/jiayaoqijia/wasmparser-rattle) | 🟢&nbsp;Core | Incremental WebAssembly core reader. Parser transitions and bounded scalar validation with memories, tables and indirect calls proved. No components, SIMD or general reference signatures. |

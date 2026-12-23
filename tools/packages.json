@@ -1189,6 +1189,13 @@
     "target": "//toml_document:toml_document",
     "url": "https://github.com/jiayaoqijia/toml-rattle"
   },
+  "ttf-parser-rattle": {
+    "module": "ttf_parser_rattle",
+    "revision": "7425e8074f8a23946f5ff8aa47bb77e85640f50a",
+    "skill_sha256": "2afb3f6894d3dfe3c7066e933b035c3bf8a332c5b5f2d5f1552dc384eab51550",
+    "target": "//ttf_parser:ttf_parser",
+    "url": "https://github.com/jiayaoqijia/ttf-parser-rattle"
+  },
   "tungstenite-rattle": {
     "module": "tungstenite_rattle",
     "revision": "0b27019629b5804c815b59cc551cd9f3de731069",
