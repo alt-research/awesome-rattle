@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-209-0969da" alt="Libraries: 209"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-151_of_209-1a7f37" alt="Core behavior proved in 151 of 209 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-210-0969da" alt="Libraries: 210"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-151_of_210-1a7f37" alt="Core behavior proved in 151 of 210 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -77,7 +77,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **151 libraries (72%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **55 libraries (26%)** — The proofs show that some core functions return the results their specifications define.
+  **56 libraries (27%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **1 library (0%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -211,6 +211,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [aho-corasick-rattle](https://github.com/jiayaoqijia/aho-corasick-rattle) | 🟢&nbsp;Core | Search for multiple patterns in a single pass. |
 | [bstr-rattle](https://github.com/jiayaoqijia/bstr-rattle) | 🟢&nbsp;Core | Byte strings that may not be UTF-8: decoding, search, splitting, lines, trimming and replacing. Functions, without BString. |
 | [cookie-rattle](https://github.com/jiayaoqijia/cookie-rattle) | 🟢&nbsp;Core | Parse and write a single strict HTTP cookie pair, preserving quotes and embedded equals signs. |
+| [cssparser-rattle](https://github.com/jiayaoqijia/cssparser-rattle) | 🟠&nbsp;Partial | CSS tokens after `cssparser`: exactly those of CSS Syntax 3, their ranges covering the text without a gap, for every text; strings and identifiers that it writes are proved to be read back as the same value, so none can end early and add CSS of its own; 2 to 9 times the time of Rust. The `Parser` is tested only, without nested blocks |
 | [encoding_rs-rattle](https://github.com/jiayaoqijia/encoding_rs-rattle) | 🟠&nbsp;Partial | 33 of the 40 web encodings, UTF-8, UTF-16 and the single-byte ones, with labels, byte order marks and errors. No East Asian ones. |
 | [fst-rattle](https://github.com/jiayaoqijia/fst-rattle) | 🟠&nbsp;Partial | Compact ordered maps of byte strings in the format of the crate. Safe on any bytes, keys in order. That lookups return what was inserted is tested. |
 | [globset-rattle](https://github.com/jiayaoqijia/globset-rattle) | 🟢&nbsp;Core | Glob patterns and sets of them. Matching, its shortcuts and the index of a set are proved, how a glob is read is tested. |
