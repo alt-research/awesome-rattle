@@ -1,48 +1,295 @@
-const controls = document.querySelector("#catalog-controls");
+// Keep bookmarks from the former single-page catalog working.
+function followLegacyLink() {
+  const routes = new Map([
+    ["#start-here", "start/"],
+    ["#tools", "tools/"],
+    ["#examples-and-applications", "examples/"],
+    ["#proof-coverage", "proofs/"],
+    ["#contributing", "contribute/"],
+    ["#license", "contribute/#license"],
+  ]);
+  const target = location.hash.startsWith("#proof-") && location.hash !== "#proof-coverage"
+    ? "proofs/" + location.hash : routes.get(location.hash);
+  if (target) location.replace("./" + target);
+}
+followLegacyLink();
+window.addEventListener("hashchange", followLegacyLink);
+
+const PAGE_SIZE = 20;
+const pagers = document.querySelectorAll(".pagination");
+const catalog = document.querySelector("#libraries");
 const query = document.querySelector("#library-query");
 const proof = document.querySelector("#proof-filter");
-const status = document.querySelector("#library-status");
+const category = document.querySelector("#category-filter");
+const order = document.querySelector("#order");
+const resultCount = document.querySelector("#library-status");
+const reset = document.querySelector("#reset");
+const links = [...document.querySelectorAll("#category-links a")];
+const scopes = [...document.querySelectorAll(".proof-filters button")];
+const list = document.querySelector("#library-list");
 
-const groups = Array.from(document.querySelectorAll(".library-group"), (section) => {
+const groups = [...list.querySelectorAll(".library-group")].map((section) => {
   const heading = section.querySelector("h3");
-  const shortcut = document.querySelector(`#category-links a[href="#${heading.id}"]`);
-  const entries = Array.from(section.querySelectorAll("tbody tr"), (item) => ({
-    item,
-    text: `${heading.textContent} ${item.textContent}`.toLowerCase(),
-    proof: item.querySelector("td:last-child > em:last-child").textContent.trim(),
-  }));
-  return { section, shortcut, entries };
+  return {
+    section, name: heading.textContent, id: heading.id,
+    body: section.querySelector("tbody"), note: section.querySelector("p"),
+  };
 });
+const entries = groups.flatMap((group) => [...group.body.rows].map((row) => {
+  const name = row.cells[0].textContent;
+  const scope = row.dataset.proof;
+  const label = row.querySelector(".scope").title;
+  const text = [name, group.name, scope, label, row.cells[1].textContent].join(" ").toLowerCase();
+  const source = document.createElement("small");
+  source.textContent = group.name;
+  row.cells[0].append(source);
+  return { row, group, name, scope, text };
+}));
 
-const entries = groups.flatMap((group) => group.entries);
-for (const label of new Set(entries.map((entry) => entry.proof))) {
-  proof.add(new Option(label, label));
+category.add(new Option(links[0].firstChild.textContent, ""));
+for (const group of groups) category.add(new Option(group.name, group.id));
+for (const button of scopes) proof.add(new Option(button.value, button.value));
+
+const controls = { q: query, category, proof, order };
+
+function restoreView() {
+  const params = new URLSearchParams(location.search);
+  for (const [key, field] of Object.entries(controls)) {
+    field.value = params.get(key) || "";
+    if (field !== query && field.selectedIndex < 0) field.selectedIndex = 0;
+  }
+  // A bookmarked category can start beyond the first page of the full catalog.
+  const target = groups.find((group) => location.hash === "#" + group.id);
+  if (target) category.value = target.id;
+  const page = Number(params.get("page"));
+  filterLibraries(Number.isInteger(page) && page > 0 ? page : 1);
 }
 
-function filterLibraries() {
-  const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  let total = 0;
+function catalogUrl(page) {
+  const url = new URL(location.href);
+  for (const [key, field] of Object.entries(controls)) {
+    if (!field.value || (field === order && field.value === "category")) url.searchParams.delete(key);
+    else url.searchParams.set(key, field.value);
+  }
+  if (page > 1) url.searchParams.set("page", page);
+  else url.searchParams.delete("page");
+  return url;
+}
 
-  for (const group of groups) {
-    let matches = 0;
-    for (const entry of group.entries) {
-      const matchesQuery = terms.every((term) => entry.text.includes(term));
-      const matchesProof = !proof.value || proof.value === entry.proof;
-      entry.item.hidden = !(matchesQuery && matchesProof);
-      if (!entry.item.hidden) matches += 1;
+function renderPagination(page, pageCount) {
+  for (const pager of pagers) {
+    pager.hidden = pageCount <= 1;
+    pager.replaceChildren();
+    if (pager.hidden) continue;
+
+    function addLink(number, text, label) {
+      const active = number === page;
+      const disabled = number < 1 || number > pageCount;
+      const item = document.createElement(active || disabled ? "span" : "a");
+      item.textContent = text;
+      item.setAttribute("aria-label", label);
+      if (active) item.setAttribute("aria-current", "page");
+      else if (disabled) item.setAttribute("aria-disabled", "true");
+      else {
+        const url = catalogUrl(number);
+        url.hash = "libraries";
+        item.href = url;
+      }
+      pager.append(item);
     }
 
-    group.section.hidden = matches === 0;
-    group.shortcut.hidden = matches === 0;
-    total += matches;
+    addLink(page - 1, "←", "Previous page");
+    const first = Math.max(1, Math.min(page - 2, pageCount - 4));
+    for (let n = first; n <= Math.min(first + 4, pageCount); n++) {
+      addLink(n, String(n), `Page ${n}`);
+    }
+    addLink(page + 1, "→", "Next page");
   }
-
-  status.textContent = total === 0
-    ? "No matching libraries. Try a different search or proof label."
-    : `Showing ${total} of ${entries.length} libraries`;
 }
 
-query.addEventListener("input", filterLibraries);
-proof.addEventListener("change", filterLibraries);
-filterLibraries();
-controls.hidden = false;
+for (const pager of pagers) {
+  pager.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState(null, "", link.href);
+    restoreView();
+    catalog.scrollIntoView();
+    document.querySelector(".results").focus({ preventScroll: true });
+  });
+}
+window.addEventListener("popstate", restoreView);
+
+// Move the existing rows so links, explanations and proof labels stay identical in every order.
+const alphabetical = [...entries].sort((a, b) => a.name.localeCompare(b.name, "en"));
+// Sort the complete result set before slicing it into pages.
+const orders = {
+  category: entries,
+  name: alphabetical,
+  proof: scopes.flatMap((button) => alphabetical.filter((entry) => entry.scope === button.value)),
+};
+const sortedList = document.createElement("div");
+sortedList.className = "sorted";
+list.after(sortedList);
+
+function addGroup(title, rows, definition) {
+  if (!rows.length) return;
+  const section = document.createElement("section");
+  section.className = "library-group";
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+  const table = list.querySelector("table").cloneNode(false);
+  table.removeAttribute("aria-labelledby");
+  table.setAttribute("aria-label", title);
+  table.append(list.querySelector("colgroup").cloneNode(true), list.querySelector("thead").cloneNode(true));
+  table.createTBody().append(...rows.map((entry) => entry.row));
+  section.append(heading);
+  if (definition) {
+    const description = document.createElement("p");
+    description.textContent = definition;
+    section.append(description);
+  }
+  for (const group of groups) {
+    if (!group.note || !rows.some((entry) => entry.group === group)) continue;
+    const note = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = `Note on ${group.name.toLowerCase()}`;
+    note.append(summary, group.note.cloneNode(true));
+    section.append(note);
+  }
+  section.append(table);
+  sortedList.append(section);
+}
+
+function renderGroups(matches) {
+  const wasSorted = list.hidden;
+  const byCategory = order.value === "category";
+  list.hidden = !byCategory;
+  sortedList.hidden = byCategory;
+  if (byCategory) {
+    if (wasSorted) {
+      for (const entry of entries) entry.group.body.append(entry.row);
+      sortedList.replaceChildren();
+    }
+    for (const group of groups) {
+      group.section.hidden = !matches.some((entry) => entry.group === group);
+    }
+    return;
+  }
+
+  sortedList.replaceChildren();
+  if (order.value === "name") {
+    addGroup("Libraries A–Z", matches);
+  } else {
+    for (const button of scopes) {
+      const title = button.querySelector(".scope").title;
+      addGroup(title, matches.filter((entry) => entry.scope === button.value), button.dataset.definition);
+    }
+  }
+}
+
+function filterLibraries(requestedPage = 1) {
+  const terms = query.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const totals = new Map();
+  const increment = (key) => totals.set(key, (totals.get(key) || 0) + 1);
+  const matches = orders[order.value].filter((entry) => {
+    const textMatch = terms.every((term) => entry.text.includes(term));
+    const scopeMatch = !proof.value || proof.value === entry.scope;
+    const categoryMatch = !category.value || category.value === entry.group.id;
+    // Each filter shows how many results that choice would give with the other filters.
+    if (textMatch && scopeMatch) {
+      increment("");
+      increment(entry.group.id);
+    }
+    if (textMatch && categoryMatch) increment(entry.scope);
+    return textMatch && scopeMatch && categoryMatch;
+  });
+
+  links.forEach((link, index) => {
+    const id = category.options[index].value;
+    link.setAttribute("aria-current", String(id === category.value));
+    link.querySelector("span").textContent = totals.get(id) || 0;
+  });
+  for (const button of scopes) {
+    button.setAttribute("aria-pressed", String(button.value === proof.value));
+    button.querySelector(".count").textContent = totals.get(button.value) || 0;
+  }
+  const total = matches.length;
+  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const page = Math.min(requestedPage, pageCount);
+  const start = (page - 1) * PAGE_SIZE;
+  const visible = matches.slice(start, start + PAGE_SIZE);
+  for (const entry of entries) entry.row.hidden = !visible.includes(entry);
+  renderGroups(visible);
+  renderPagination(page, pageCount);
+  resultCount.textContent = pageCount > 1
+    ? `${start + 1}–${start + visible.length} of ${total} libraries`
+    : `${total} of ${entries.length} libraries`;
+  reset.hidden = !terms.length && !category.value && !proof.value;
+  document.querySelector("#empty").hidden = total > 0;
+
+  const url = catalogUrl(page);
+  if (groups.some((group) => url.hash === "#" + group.id)) url.hash = "libraries";
+  if (url.href !== location.href) history.replaceState(null, "", url);
+}
+
+function update() {
+  filterLibraries();
+  if (catalog.getBoundingClientRect().top < document.querySelector("header").offsetHeight) {
+    catalog.scrollIntoView();
+  }
+}
+
+links.forEach((link, index) => link.addEventListener("click", (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  category.selectedIndex = index;
+  update();
+}));
+for (const stack of document.querySelectorAll(".stacks a")) {
+  stack.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    query.value = proof.value = "";
+    category.value = stack.hash.slice(1);
+    update();
+    catalog.scrollIntoView();
+    catalog.focus({ preventScroll: true });
+  });
+}
+for (const button of scopes) {
+  button.addEventListener("click", () => {
+    proof.value = proof.value === button.value ? "" : button.value;
+    update();
+  });
+}
+query.addEventListener("input", update);
+for (const control of [proof, category, order]) control.addEventListener("change", update);
+reset.addEventListener("click", () => {
+  category.value = proof.value = query.value = "";
+  update();
+  query.focus({ preventScroll: true });
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey ||
+      event.target.matches("input, select, textarea, [contenteditable]")) return;
+  event.preventDefault();
+  catalog.scrollIntoView();
+  query.focus({ preventScroll: true });
+});
+
+const compact = matchMedia("(max-width: 32rem)");
+const placeholder = query.placeholder;
+const proofOrder = order.querySelector('[value="proof"]');
+const proofOrderLabel = proofOrder.text;
+function updateFieldLabels() {
+  proofOrder.text = compact.matches ? "By proof" : proofOrderLabel;
+  query.placeholder = compact.matches ? "Search libraries" : placeholder;
+}
+compact.addEventListener("change", updateFieldLabels);
+updateFieldLabels();
+restoreView();
+document.querySelector("#catalog-controls").hidden = false;
+document.querySelector(".proof-filters").hidden = false;
+catalog.classList.add("interactive");
