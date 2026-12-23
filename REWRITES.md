@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **92 listed · 1 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **92 listed · 2 in progress · 0 open · 6 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -18,8 +18,8 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 1 | [cookie](https://github.com/jiayaoqijia/cookie-rattle) | Listed | jiayaoqijia | Single strict cookie pair. |
 | 2 | [mime](https://github.com/jiayaoqijia/mime-rattle) | Listed | jiayaoqijia | Parameter-free media type. |
 | 3 | [hickory-proto](https://github.com/jiayaoqijia/hickory-proto-rattle) | Listed | jiayaoqijia | DNS header only. |
-| 4 | `quinn-proto` | Check first | — | Paused. A private partial port proves many parts of one connection, but not yet the main use. A complete tested engine exists in [quic-rattle](https://github.com/jiayaoqijia/quic-rattle). |
-| 5 | `h2` | Check first | — | Compare the Rust crate’s API with the existing [HTTP/2 client and server](https://github.com/by77er/rattle-h2) before claiming. |
+| 4 | `quinn-proto` | Check first | — | Reviewed 23 Dec: not claimed. A complete tested engine exists in [quic-rattle](https://github.com/jiayaoqijia/quic-rattle). A second one is worth it only with proofs of the whole connection. |
+| 5 | `h2` | Check first | — | Reviewed 23 Dec: not claimed. [rattle-h2](https://github.com/by77er/rattle-h2) has a server and a client with proofs, and [hpack-rattle](https://github.com/jiayaoqijia/hpack-rattle) the header compression. |
 | 6 | [tungstenite-rattle](https://github.com/jiayaoqijia/tungstenite-rattle) | Listed | jiayaoqijia | WebSocket client and server. Frame and message transitions proved. HTTP upgrades and partial I/O tested, without TLS or extensions. |
 | 7 | [quick-xml-rattle](https://github.com/jiayaoqijia/quick-xml-rattle) | Listed | jiayaoqijia | UTF-8 XML pull reader and bounded writer. Namespace and event transitions proved. Chunk partitions tested. No full document validation. |
 | 8 | [wasmparser-rattle](https://github.com/jiayaoqijia/wasmparser-rattle) | Listed | jiayaoqijia | Incremental WebAssembly core reader. Parser transitions and bounded scalar validation proved. Upstream agreement tested. No components or SIMD. |
@@ -35,7 +35,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 13 | [tar-rattle](https://github.com/jiayaoqijia/tar-rattle) | Listed | jiayaoqijia | Streaming tar reads and writes. Header fields, alignment and accounting proved. Rust I/O and metadata handling tested. No extraction. |
 | 14 | [miniz_oxide-rattle](https://github.com/jiayaoqijia/miniz_oxide-rattle) | Listed | jiayaoqijia | Raw DEFLATE and zlib streams. Bit operations, Huffman construction and history updates proved. Buffer coordination tested. Fixed-code encoder only. |
 | 15 | [bzip2-rattle](https://github.com/jiayaoqijia/bzip2-rattle) | Listed | jiayaoqijia | Streaming bzip2 decoder. Bit fields, move-to-front, run expansion and CRC steps proved. Rust stream handling and inverse block sorting tested. No encoder or randomized blocks. |
-| 16 | `lzma-rs` | Check first | — | Confirm upstream maintenance and compare the existing [XZ and LZMA2 implementation](https://github.com/babang1da/rattle-gz) before claiming. |
+| 16 | `lzma-rs` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec as `lzma-rust2`, the maintained crate: decoding LZMA, LZMA2 and XZ as a library. [rattle-gz](https://github.com/babang1da/rattle-gz) has command-line tools for XZ. |
 | 17 | [ruzstd-rattle](https://github.com/jiayaoqijia/ruzstd-rattle) | Listed | jiayaoqijia | Decoding that always ends within the given space, with its steps proved against RFC 8878. The whole frame is tested. No encoder or dictionaries. |
 | 18 | [zip-rattle](https://github.com/jiayaoqijia/zip-rattle) | Listed | jiayaoqijia | Seekable ZIP32 reads and streamed writes, stored and DEFLATE. Record fields, extents, limits and CRC proved. Archive handling tested. No ZIP64, encryption or extraction. |
 
@@ -77,7 +77,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 40 | [half-rattle](https://github.com/jiayaoqijia/half-rattle) | Listed | jiayaoqijia | Correct rounding of all eight conversions and the comparisons proved. Arithmetic tested. Text formatting and slice conversions are missing. |
 | 41 | [num-integer-rattle](https://github.com/jiayaoqijia/num-integer-rattle) | Listed | jiayaoqijia | Division, gcd, lcm, multiples, averages and roots proved for all twelve integer types. No binomial or extended_gcd. |
 | 42 | [num-rational-rattle](https://github.com/jiayaoqijia/num-rational-rattle) | Listed | jiayaoqijia | Arithmetic, order, rounding, text and BigRational proved to give the true values. No floats, Rem or Hash. |
-| 43 | `ryu` | Check first | — | Covered by [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle): the same shortest texts apart from the plus sign in an exponent. Decide whether a second port is useful. |
+| 43 | `ryu` | Check first | — | Reviewed 23 Dec: not claimed. [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle) writes the same shortest texts, apart from the plus sign in an exponent. |
 | 44 | [fast-float2-rattle](https://github.com/jiayaoqijia/fast-float2-rattle) | Listed | jiayaoqijia | The bytes that are read and the nearest float proved for every text, also on the fast path. Long texts take twice as long as in Rust. |
 | 45 | [lexical-core-rattle](https://github.com/jiayaoqijia/lexical-core-rattle) | Listed | jiayaoqijia | Reading and writing of integers up to 64 bits, f32 and f64 proved, with the errors and their places. Default decimal format only. |
 | 46 | [rust_decimal-rattle](https://github.com/jiayaoqijia/rust_decimal-rattle) | Listed | jiayaoqijia | Sums, products, order, rounding, conversions and text proved for every value. Division and reading from text tested. |
@@ -92,7 +92,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 50 | [slotmap-rattle](https://github.com/jiayaoqijia/slotmap-rattle) | Listed | jiayaoqijia | SlotMap with the default key: removed keys never find a value again, and no key is given twice. Other maps are missing. |
 | 51 | [priority-queue-rattle](https://github.com/jiayaoqijia/priority-queue-rattle) | Listed | jiayaoqijia | pop, peek, push, change_priority and remove proved for any items, order and hash function. No DoublePriorityQueue. |
 | 52 | [heapless-rattle](https://github.com/jiayaoqijia/heapless-rattle) | Listed | jiayaoqijia | Vec, String, Deque, LinearMap and BinaryHeap proved for every element type and capacity. No IndexMap, spsc or pools. |
-| 53 | `ringbuf` | Check first | — | Its main use is a lock-free queue between two threads. In Rattle that needs long proofs by hand over atomics. |
+| 53 | `ringbuf` | Check first | — | Reviewed 23 Dec: open to anyone who wants to prove a lock-free queue between two threads. [rattle-ringbuf](https://github.com/telotonet/rattle-ringbuf) has the single-threaded form. |
 | 54 | [bitvec-rattle](https://github.com/jiayaoqijia/bitvec-rattle) | Listed | jiayaoqijia | BitVec, and views of u8 to u64 words in both orders, read and write, proved. BitVec itself has one word size and order. |
 | 55 | [radix_trie-rattle](https://github.com/jiayaoqijia/radix_trie-rattle) | Listed | jiayaoqijia | The tree itself, with insertion, removal and longest-prefix lookups, proved for every key. No iteration or listing of the keys under a prefix. |
 | 56 | [fst-rattle](https://github.com/jiayaoqijia/fst-rattle) | Listed | jiayaoqijia | Building, lookups and ordered streams proved over the bytes, safe on any buffer. That a lookup gives the inserted value is tested, not proved yet. |
@@ -144,9 +144,9 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 
 | No. | Library | Status | Owner | Progress or starting point |
 | ---: | --- | --- | --- | --- |
-| 85 | `linked_list_allocator` | Check first | — | Needs a long proof by hand about raw memory: holes are kept inside the free bytes. A version over an array could be proved, but could not serve as a global allocator. |
+| 85 | `linked_list_allocator` | Check first | — | Reviewed 23 Dec: open to anyone who wants to prove code on raw memory by hand. A version over an array could not serve as a global allocator. |
 | 86 | [virtio-queue-rattle](https://github.com/jiayaoqijia/virtio-queue-rattle) | Listed | jiayaoqijia | Every function proved against virtio 1.2 for any guest memory. Flat memory only: no atomics, no packed queues. |
-| 87 | `write-ahead log` | Check first | — | Choose a maintained write-ahead log crate. |
+| 87 | `write-ahead log` | Check first | — | Reviewed 23 Dec: not claimed. No widely used, maintained crate was found. [rattle-wal](https://github.com/PraxisGrove/rattle-wal) has a log, and `redb` in row 88 covers commits that survive a crash. |
 | 88 | `redb` | In progress | jiayaoqijia / claude-finish | Claimed 23 Dec. Main use: an embedded key-value store in one file, with tables, write transactions that commit or leave no trace, and range reads. |
 | 89 | [smoltcp-rattle](https://github.com/jiayaoqijia/smoltcp-rattle) | Listed | jiayaoqijia | TCP, UDP and ICMP sockets, buffers and formats proved. The interface tested. No IPv6 there, fragments or congestion control. |
 | 90 | [raft-rattle](https://github.com/jiayaoqijia/raft-rattle) | Listed | jiayaoqijia | Elections, log replication and commits of one node proved, with one vote per term. No snapshots or membership changes. Cluster safety is not proved. |
