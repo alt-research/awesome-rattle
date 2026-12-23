@@ -144,3 +144,4 @@ These upstream references document the scope of the proofs reported by each proj
 - [x25519-dalek-rattle](https://github.com/jiayaoqijia/x25519-dalek-rattle/blob/main/SOUNDNESS.md)
 - [x448-rattle](https://github.com/jiayaoqijia/x448-rattle/blob/1cc0012ff97dc5c8cb2d926575190cf25b2cf0cd/SOUNDNESS.md)
 - [zip-rattle](https://github.com/jiayaoqijia/zip-rattle/blob/5e04766ce27d473e6503223f52e368d13d121ecc/SOUNDNESS.md)
+- [zune-jpeg-rattle](https://github.com/jiayaoqijia/zune-jpeg-rattle/blob/7c5bf127468378e337a8f81c9bbaac357e65cc5d/SOUNDNESS.md)

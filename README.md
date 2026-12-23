@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-187-0969da" alt="Libraries: 187"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-137_of_187-1a7f37" alt="Core behavior proved in 137 of 187 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-188-0969da" alt="Libraries: 188"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-137_of_188-1a7f37" alt="Core behavior proved in 137 of 188 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -75,7 +75,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **137 libraries (73%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **45 libraries (24%)** — The proofs show that some core functions return the results their specifications define.
+  **46 libraries (24%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -303,6 +303,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [weezl-rattle](https://github.com/jiayaoqijia/weezl-rattle) | 🟠&nbsp;Partial | Incremental LZW encoding and decoding. Dictionary steps, width changes and bit packing proved. Rust buffer handling tested. No image containers. |
 | [zip-rattle](https://github.com/jiayaoqijia/zip-rattle) | 🟠&nbsp;Partial | ZIP archives with stored and DEFLATE members, read by name or index and written as a stream. Record fields, extents, limits and CRC proved. Archive handling tested. No ZIP64 or encryption. |
 | [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle) | 🟢&nbsp;Core | Format floating-point numbers as the shortest decimal strings that round-trip. |
+| [zune-jpeg-rattle](https://github.com/jiayaoqijia/zune-jpeg-rattle) | 🟠&nbsp;Partial | Baseline and progressive JPEG to RGB or gray. Every step that decides a pixel is proved, and the decoder around it is memory-safe and tested. |
 
 ## Contributing
 
