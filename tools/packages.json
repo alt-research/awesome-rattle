@@ -643,6 +643,13 @@
     "target": "//lzma_rust2:lzma_rust2",
     "url": "https://github.com/jiayaoqijia/lzma-rust2-rattle"
   },
+  "matchit-rattle": {
+    "module": "matchit_rattle",
+    "revision": "eef855c5d78a9fec6727572ff7b7afc60a2103b4",
+    "skill_sha256": "0bf279f3062af16f77fcb63a280c0d2b9355cf8cb9ffe8ed1eb12563ec8ab906",
+    "target": "//matchit:matchit",
+    "url": "https://github.com/jiayaoqijia/matchit-rattle"
+  },
   "md-5-rattle": {
     "module": "md5_rattle",
     "revision": "508c4e815fabe7bae2c6841eb19646d07e24a083",
