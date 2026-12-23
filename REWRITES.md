@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **70 listed · 18 in progress · 4 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **71 listed · 17 in progress · 4 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -138,7 +138,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 81 | `alloy-sol-types` | In progress | jiayaoqijia / claude-chain | Claimed 23 Dec. Main use: encoding and strict decoding of contract calls by the Solidity ABI. |
 | 82 | [parity-scale-codec-rattle](https://github.com/jiayaoqijia/parity-scale-codec-rattle) | Listed | jiayaoqijia | Round trip and one encoding for each value proved for numbers, compacts, strings, lists, options and tuples. No derives, maps or floats. |
 | 83 | `poseidon` | In progress | jiayaoqijia / claude-bigint | Claimed 23 Dec. The crate light-poseidon 0.5: Poseidon over the scalar field of BN254 with the Circom parameters. |
-| 84 | `schnorrkel` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, after vsss-rs. Main use: Schnorr signatures on Ristretto. |
+| 84 | [schnorrkel-rattle](https://github.com/jiayaoqijia/schnorrkel-rattle) | Listed | jiayaoqijia | Merlin, Ristretto255, keys, signing and checking proved, and that signatures verify. No batches, derivation or multi-signatures. |
 
 ## Systems
 
