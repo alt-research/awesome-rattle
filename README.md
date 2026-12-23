@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-171-0969da" alt="Libraries: 171"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-131_of_171-1a7f37" alt="Core behavior proved in 131 of 171 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-172-0969da" alt="Libraries: 172"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-132_of_172-1a7f37" alt="Core behavior proved in 132 of 172 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **131 libraries (77%)** — The proofs show that each core function returns the result its specification defines.
+  **132 libraries (77%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **35 libraries (20%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -216,6 +216,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | Library | Proof | Details |
 | --- | --- | --- |
 | [alloy-rlp-rattle](https://github.com/jiayaoqijia/alloy-rlp-rattle) | 🟢&nbsp;Core | Canonical RLP encoding and decoding for Ethereum. <!-- site-details: Reads and writes RLP, the encoding of Ethereum’s transactions and blocks, and accepts only the one valid encoding of a value. The derive macros are missing. --> |
+| [alloy-sol-types-rattle](https://github.com/jiayaoqijia/alloy-sol-types-rattle) | 🟢&nbsp;Core | The data of Ethereum contract calls. Values and accepted inputs are proved to match one to one, and selectors to be right. |
 | [base16ct-rattle](https://github.com/jiayaoqijia/base16ct-rattle) | 🟢&nbsp;Core | Hexadecimal encoding and decoding written without branches on the data, in lower, upper and mixed case. Timing is not proved. |
 | [base32-rattle](https://github.com/jiayaoqijia/base32-rattle) | 🟢&nbsp;Core | Base32 encoding and decoding in eleven alphabets, RFC 4648, Crockford and Nix among them. The general round trip is tested. |
 | [base62-rattle](https://github.com/jiayaoqijia/base62-rattle) | 🟢&nbsp;Core | Numbers up to 128 bits as base 62 text, in both alphabets. Encoding, decoding, every error and the round trip are proved. |
