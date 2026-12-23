@@ -587,6 +587,13 @@
     "target": "//num_integer:num_integer",
     "url": "https://github.com/jiayaoqijia/num-integer-rattle"
   },
+  "num-rational-rattle": {
+    "module": "num_rational_rattle",
+    "revision": "81dbb5b5a449ac876b834c0289a288e1a3abc73e",
+    "skill_sha256": "52221ae18cd3d4f78a27fe6ece26ca5cadc1b1668e83cb1d955bb78a4c245f22",
+    "target": "//num_rational:num_rational",
+    "url": "https://github.com/jiayaoqijia/num-rational-rattle"
+  },
   "num-traits-rattle": {
     "module": "num_traits_rattle",
     "revision": "a5fde3a01be8c9fd695b779a59857d39540c82bf",

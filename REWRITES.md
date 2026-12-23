@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **68 listed · 19 in progress · 5 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **69 listed · 18 in progress · 5 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -76,7 +76,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 39 | [time-rattle](https://github.com/jiayaoqijia/time-rattle) | Listed | jiayaoqijia | Calendar, Unix time, offsets, arithmetic, order and writing RFC 3339 and 2822 proved. Reading text tested. No custom formats. |
 | 40 | [half-rattle](https://github.com/jiayaoqijia/half-rattle) | Listed | jiayaoqijia | Correct rounding of all eight conversions and the comparisons proved. Arithmetic tested. Text formatting and slice conversions are missing. |
 | 41 | [num-integer-rattle](https://github.com/jiayaoqijia/num-integer-rattle) | Listed | jiayaoqijia | Division, gcd, lcm, multiples, averages and roots proved for all twelve integer types. No binomial or extended_gcd. |
-| 42 | `num-rational` | In progress | jiayaoqijia / claude-bigint | Claimed 23 Dec, after crypto-bigint and rsa. Main use: exact fractions. |
+| 42 | [num-rational-rattle](https://github.com/jiayaoqijia/num-rational-rattle) | Listed | jiayaoqijia | Arithmetic, order, rounding, text and BigRational proved to give the true values. No floats, Rem or Hash. |
 | 43 | `ryu` | Check first | — | Covered by [zmij-rattle](https://github.com/jiayaoqijia/zmij-rattle): the same shortest texts apart from the plus sign in an exponent. Decide whether a second port is useful. |
 | 44 | [fast-float2-rattle](https://github.com/jiayaoqijia/fast-float2-rattle) | Listed | jiayaoqijia | The bytes that are read and the nearest float proved for every text, also on the fast path. Long texts take twice as long as in Rust. |
 | 45 | [lexical-core-rattle](https://github.com/jiayaoqijia/lexical-core-rattle) | Listed | jiayaoqijia | Reading and writing of integers up to 64 bits, f32 and f64 proved, with the errors and their places. Default decimal format only. |
