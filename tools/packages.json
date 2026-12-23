@@ -1070,6 +1070,13 @@
     "target": "//tar_stream:tar_stream",
     "url": "https://github.com/jiayaoqijia/tar-rattle"
   },
+  "tdigest-rattle": {
+    "module": "tdigest_rattle",
+    "revision": "d06ad1aed199101fcd08863b78f1cb312afc998c",
+    "skill_sha256": "55e086d677ec3a9b14e9541455640567f00fe3d8c2713067fe6b4ecebea4ea24",
+    "target": "//tdigest:tdigest",
+    "url": "https://github.com/jiayaoqijia/tdigest-rattle"
+  },
   "textwrap-rattle": {
     "module": "textwrap_rattle",
     "revision": "6d0249baee09b776c4f4fc22ef80189c5751b778",
