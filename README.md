@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-193-0969da" alt="Libraries: 193"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-139_of_193-1a7f37" alt="Core behavior proved in 139 of 193 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-197-0969da" alt="Libraries: 197"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-143_of_197-1a7f37" alt="Core behavior proved in 143 of 197 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **139 libraries (72%)** — The proofs show that each core function returns the result its specification defines.
+  **143 libraries (73%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **49 libraries (25%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -125,6 +125,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [openssl-rattle](https://github.com/jiayaoqijia/openssl-rattle) | 🟠&nbsp;Partial | OpenSSL primitives with result proofs for selected operations. <!-- site-details: OpenSSL primitives with result proofs for selected hashes, MACs, key derivation functions, and authenticated ciphers. The rest, such as SHA-1, CMAC, and PBKDF2, is only tested. --> |
 | [p256-rattle](https://github.com/jiayaoqijia/p256-rattle) | 🟢&nbsp;Core | Verifies ECDSA signatures on P-256, the curve of passkeys and many certificates. It cannot sign. |
 | [p384-rattle](https://github.com/jiayaoqijia/p384-rattle) | 🟠&nbsp;Partial | Verifies ECDSA signatures on P-384, with strict DER. Accepts exactly what the standard allows, by its rules for adding points. No signing. |
+| [polyval-rattle](https://github.com/jiayaoqijia/polyval-rattle) | 🟢&nbsp;Core | POLYVAL proved to be the one of RFC 8452, and GHASH on top of it, for AES-GCM-SIV and AES-GCM. No carry-less multiplication instructions. |
 | [rand_chacha-rattle](https://github.com/jiayaoqijia/rand_chacha-rattle) | 🟢&nbsp;Core | The ChaCha8, ChaCha12 and ChaCha20 generators, with seeking, streams and the traits of rand_core. Every number is proved. |
 | [rand_pcg-rattle](https://github.com/jiayaoqijia/rand_pcg-rattle) | 🟢&nbsp;Core | The generators Pcg32, Pcg64, Pcg64Mcg and Pcg64Dxsm, with seeding, output and jumps ahead. Predictable, so not for secrets. |
 | [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle) | 🟢&nbsp;Core | RIPEMD-160 digests for Bitcoin addresses and similar formats. <!-- site-details: RIPEMD-160 digests for Bitcoin addresses and other formats that need them. RIPEMD-128, RIPEMD-256, and RIPEMD-320 are missing. --> |
@@ -160,6 +161,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [rustc-hash-rattle](https://github.com/jiayaoqijia/rustc-hash-rattle) | 🟢&nbsp;Core | Fx hashing, as used by the Rust compiler. |
 | [twox-hash-rattle](https://github.com/jiayaoqijia/twox-hash-rattle) | 🟢&nbsp;Core | XXH32 and XXH64 for byte slices and streams. |
 | [wyhash-rattle](https://github.com/jiayaoqijia/wyhash-rattle) | 🟢&nbsp;Core | The fast hash wyhash version 1, its hasher for hash maps and its random numbers. No defence against chosen keys. |
+| [xxhash-rust-rattle](https://github.com/jiayaoqijia/xxhash-rust-rattle) | 🟢&nbsp;Core | XXH3 with 64 and 128 bits, one-shot and streaming, proved against the xxHash specification. No XXH32 or XXH64. |
 
 ### Collections
 
@@ -181,6 +183,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [lru-rattle](https://github.com/jiayaoqijia/lru-rattle) | 🟢&nbsp;Core | A bounded cache that evicts the least recently used item. |
 | [once_cell-rattle](https://github.com/jiayaoqijia/once_cell-rattle) | 🟠&nbsp;Specific | Write-once cells and lazy values. Data-race freedom is proved. <!-- site-details: Write-once cells and values initialized on first use. Freedom from data races is proved. That `get` finds what `set` stored is tested, not proved. --> |
 | [petgraph-rattle](https://github.com/jiayaoqijia/petgraph-rattle) | 🟠&nbsp;Partial | Directed graphs with breadth-first and depth-first search, topological order and shortest paths, proved. Nothing undirected yet. |
+| [phf-rattle](https://github.com/jiayaoqijia/phf-rattle) | 🟢&nbsp;Core | Maps and sets without collisions for keys known in advance, with proved lookups and a checked generator. No phf_map! macro. |
 | [priority-queue-rattle](https://github.com/jiayaoqijia/priority-queue-rattle) | 🟢&nbsp;Core | A priority queue whose priorities can change. pop and peek are proved to give a greatest one, for any order and hash function. |
 | [radix_trie-rattle](https://github.com/jiayaoqijia/radix_trie-rattle) | 🟠&nbsp;Partial | A map from byte strings with longest-prefix lookups. Proved: insert and remove change that key and leave every other key alone. |
 | [raft-rattle](https://github.com/jiayaoqijia/raft-rattle) | 🟠&nbsp;Partial | The Raft core of one node. Proved: one vote per term, commits never go back, and only with a majority. Not about whole clusters. |
@@ -226,6 +229,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [unicode_categories-rattle](https://github.com/jiayaoqijia/unicode_categories-rattle) | 🟢&nbsp;Core | General categories of all Unicode 9 characters: letters, digits, marks, punctuation, symbols and separators. |
 | [url-rattle](https://github.com/jiayaoqijia/url-rattle) | 🟢&nbsp;Core | Absolute HTTP and HTTPS URLs in a restricted ASCII grammar with stable serialization. |
 | [utf8parse-rattle](https://github.com/jiayaoqijia/utf8parse-rattle) | 🟢&nbsp;Core | Incremental UTF-8 decoding one byte at a time. |
+| [winnow-rattle](https://github.com/jiayaoqijia/winnow-rattle) | 🟢&nbsp;Core | Parser combinators for text and bytes, each proved to give what one relation says, for any parts. No streaming input or error contexts. |
 
 ### Numbers and formats
 

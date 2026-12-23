@@ -762,12 +762,26 @@
     "target": "//petgraph:petgraph",
     "url": "https://github.com/jiayaoqijia/petgraph-rattle"
   },
+  "phf-rattle": {
+    "module": "phf_rattle",
+    "revision": "823ba979682169f8dc69f1c67e7a48147caa73ba",
+    "skill_sha256": "cff6eab94d9b109ce78b34c526273297157a512bfadc19c0033fae93547e7b87",
+    "target": "//phf:phf",
+    "url": "https://github.com/jiayaoqijia/phf-rattle"
+  },
   "png-rattle": {
     "module": "png_rattle",
     "revision": "5dd7e4e0f0daa1ca0efa98e6a4ebea223a02718d",
     "skill_sha256": "8cbd0558c08a498d8877d1a7631a2d733e8d5eff97088fd53d0e3fd36840df1f",
     "target": "//png:png",
     "url": "https://github.com/jiayaoqijia/png-rattle"
+  },
+  "polyval-rattle": {
+    "module": "polyval_rattle",
+    "revision": "d6a487a5eec060abe5f8c058c24f7f181ab8e6d1",
+    "skill_sha256": "ad3fc3756b9a83ed94e559ab8e222b610cbaf7bc487b6c745548674f055c4ef0",
+    "target": "//polyval:polyval",
+    "url": "https://github.com/jiayaoqijia/polyval-rattle"
   },
   "postcard-rattle": {
     "module": "postcard_rattle",
@@ -1259,6 +1273,13 @@
     "target": "//weezl:weezl",
     "url": "https://github.com/jiayaoqijia/weezl-rattle"
   },
+  "winnow-rattle": {
+    "module": "winnow_rattle",
+    "revision": "69830535d480eeee8c0c767daa451d800531b788",
+    "skill_sha256": "cd0eaf43eb92570ffd6ca803358ecba298532cb5e1011d4820f6e02f29ad0834",
+    "target": "//winnow:winnow",
+    "url": "https://github.com/jiayaoqijia/winnow-rattle"
+  },
   "wyhash-rattle": {
     "module": "wyhash_rattle",
     "revision": "a6df83d0915fc09e779ba51ff8ab6596037f9546",
@@ -1279,6 +1300,13 @@
     "skill_sha256": "b5be682c3b83d445e07c0164a625fd86f0e8498a52b53de0636b98a0e6679092",
     "target": "//x448:x448",
     "url": "https://github.com/jiayaoqijia/x448-rattle"
+  },
+  "xxhash-rust-rattle": {
+    "module": "xxhash_rust_rattle",
+    "revision": "9beb28108a9854eac490da1fb5a6215176be24b1",
+    "skill_sha256": "ea59f85ed2401147d680a85980f76bab396947bd2b71502658a9bccc0a597362",
+    "target": "//xxhash_rust:xxhash_rust",
+    "url": "https://github.com/jiayaoqijia/xxhash-rust-rattle"
   },
   "zeroize-rattle": {
     "module": "zeroize_rattle",
