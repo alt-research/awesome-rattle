@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-173-0969da" alt="Libraries: 173"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-132_of_173-1a7f37" alt="Core behavior proved in 132 of 173 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-174-0969da" alt="Libraries: 174"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-133_of_174-1a7f37" alt="Core behavior proved in 133 of 174 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **132 libraries (76%)** — The proofs show that each core function returns the result its specification defines.
+  **133 libraries (76%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **36 libraries (21%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -203,6 +203,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [shlex-rattle](https://github.com/jiayaoqijia/shlex-rattle) | 🟢&nbsp;Core | Splits a command line into words as a shell does, and quotes words so that a shell reads them back. |
 | [similar-rattle](https://github.com/jiayaoqijia/similar-rattle) | 🟠&nbsp;Partial | Diffs of lines, words, characters and lists with Myers’ algorithm. That a diff rebuilds both sides is proved. Where lines and words end, ratios and unified output are tested. |
 | [strsim-rattle](https://github.com/jiayaoqijia/strsim-rattle) | 🟢&nbsp;Core | Levenshtein and Damerau–Levenshtein edit distances. |
+| [textwrap-rattle](https://github.com/jiayaoqijia/textwrap-rattle) | 🟢&nbsp;Core | Wraps, fills, indents and dedents text. Proved to lose only spaces at line ends, to fit the width and to break by first fit. |
 | [unicode-bidi-rattle](https://github.com/jiayaoqijia/unicode-bidi-rattle) | 🟢&nbsp;Core | Unicode 16 bidirectional text layout through line reordering, with a UTF-8 interface. |
 | [unicode-ident-rattle](https://github.com/jiayaoqijia/unicode-ident-rattle) | 🟢&nbsp;Core | Unicode rules for characters that begin or continue identifiers. |
 | [unicode-normalization-rattle](https://github.com/jiayaoqijia/unicode-normalization-rattle) | 🟢&nbsp;Core | Canonical and compatibility normalization for Unicode strings. |
