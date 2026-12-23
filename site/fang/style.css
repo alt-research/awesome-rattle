@@ -45,10 +45,17 @@ h2 { margin: 0 0 .7rem; font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -.
 .commands dl > div { border-top: 1px solid var(--line); padding: .6rem 0; }
 .commands dt { font-weight: 650; }
 .commands dd { margin: .15rem 0 0; color: var(--muted); font-size: .92rem; }
+.questions { grid-column: 1 / -1; }
+.question-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.question-grid > div { border-top: 1px solid var(--line); padding-top: 1rem; }
+.question-grid h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.question-grid p { color: var(--muted); font-size: .95rem; }
+.not-found { padding-block: clamp(4rem, 12vw, 8rem); }
+.not-found h1 { max-width: none; margin-bottom: 1.5rem; }
 .footer { padding-block: 1.25rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); }
 
 @media (max-width: 760px) {
-  .hero, .content { grid-template-columns: minmax(0, 1fr); }
+  .hero, .content, .question-grid { grid-template-columns: minmax(0, 1fr); }
   .hero { align-items: start; }
 }
 @media (max-width: 420px) {
