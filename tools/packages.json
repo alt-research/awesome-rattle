@@ -279,6 +279,13 @@
     "target": "//data_encoding:data_encoding",
     "url": "https://github.com/jiayaoqijia/data-encoding-rattle"
   },
+  "der-rattle": {
+    "module": "der_rattle",
+    "revision": "644782390923b31a0326259cac1d5daaa2b15f99",
+    "skill_sha256": "e8da772abcd7c3e9e7559ec5ffb7fe1adec8828632cab35e4c280c246e3b0a84",
+    "target": "//der:der",
+    "url": "https://github.com/jiayaoqijia/der-rattle"
+  },
   "ed25519-dalek-rattle": {
     "module": "ed25519_dalek_rattle",
     "revision": "602484bb0d1e89a7610787eaef8ea68465e4aa1e",
