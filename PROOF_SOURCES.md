@@ -13,6 +13,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [base16ct-rattle](https://github.com/jiayaoqijia/base16ct-rattle/blob/563d94ee406f4f2937e525fda60849b87fe5aa5b/SOUNDNESS.md)
 - [base32-rattle](https://github.com/jiayaoqijia/base32-rattle/blob/9400fe7f8e7711a2b0ca10ebd4a56734dfe49984/SOUNDNESS.md)
 - [base62-rattle](https://github.com/jiayaoqijia/base62-rattle/blob/73e88a8002000bc56b7296c2c236a40c3300d425/SOUNDNESS.md)
+- [base64ct-rattle](https://github.com/jiayaoqijia/base64ct-rattle/blob/3f1201ae1b3d809562f7de9b1bd5eaebbfdd959b/SOUNDNESS.md)
 - [bcrypt-rattle](https://github.com/jiayaoqijia/bcrypt-rattle/blob/af2e8e65118d4b9e7c89cb84a46aa73b8fdb9237/SOUNDNESS.md)
 - [bech32-rattle](https://github.com/jiayaoqijia/bech32-rattle/blob/869d92c4a59e4712e39e196ae07886c214349b18/SOUNDNESS.md)
 - [bip32-rattle](https://github.com/jiayaoqijia/bip32-rattle/blob/6f42ccc687bfd6dc04d0e0083a61c1f37378b8ea/SOUNDNESS.md)

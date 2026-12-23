@@ -90,6 +90,13 @@
     "target": "//base64:base64",
     "url": "https://github.com/jiayaoqijia/base64-rattle"
   },
+  "base64ct-rattle": {
+    "module": "base64ct_rattle",
+    "revision": "3f1201ae1b3d809562f7de9b1bd5eaebbfdd959b",
+    "skill_sha256": "df6e5d581029341341f327c6eef140ca587eee12ece9356b6feaa6c737a0e64f",
+    "target": "//base64ct:base64ct",
+    "url": "https://github.com/jiayaoqijia/base64ct-rattle"
+  },
   "bcrypt-rattle": {
     "module": "bcrypt_rattle",
     "revision": "af2e8e65118d4b9e7c89cb84a46aa73b8fdb9237",
