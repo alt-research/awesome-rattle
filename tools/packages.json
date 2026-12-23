@@ -1259,6 +1259,13 @@
     "target": "//weezl:weezl",
     "url": "https://github.com/jiayaoqijia/weezl-rattle"
   },
+  "winnow-rattle": {
+    "module": "winnow_rattle",
+    "revision": "69830535d480eeee8c0c767daa451d800531b788",
+    "skill_sha256": "cd0eaf43eb92570ffd6ca803358ecba298532cb5e1011d4820f6e02f29ad0834",
+    "target": "//winnow:winnow",
+    "url": "https://github.com/jiayaoqijia/winnow-rattle"
+  },
   "wyhash-rattle": {
     "module": "wyhash_rattle",
     "revision": "a6df83d0915fc09e779ba51ff8ab6596037f9546",
