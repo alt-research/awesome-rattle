@@ -769,6 +769,13 @@
     "target": "//png:png",
     "url": "https://github.com/jiayaoqijia/png-rattle"
   },
+  "polyval-rattle": {
+    "module": "polyval_rattle",
+    "revision": "d6a487a5eec060abe5f8c058c24f7f181ab8e6d1",
+    "skill_sha256": "ad3fc3756b9a83ed94e559ab8e222b610cbaf7bc487b6c745548674f055c4ef0",
+    "target": "//polyval:polyval",
+    "url": "https://github.com/jiayaoqijia/polyval-rattle"
+  },
   "postcard-rattle": {
     "module": "postcard_rattle",
     "revision": "16256163ccbb9ddcc01bad9f442969215dd23cb8",

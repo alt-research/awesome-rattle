@@ -83,6 +83,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [pem-rattle](https://github.com/jiayaoqijia/pem-rattle/blob/main/SOUNDNESS.md)
 - [petgraph-rattle](https://github.com/jiayaoqijia/petgraph-rattle/blob/100d1a2d9b52a5bcc7b55c1dfeea67d0bd01dc78/SOUNDNESS.md)
 - [png-rattle](https://github.com/jiayaoqijia/png-rattle/blob/5dd7e4e0f0daa1ca0efa98e6a4ebea223a02718d/SOUNDNESS.md)
+- [polyval-rattle](https://github.com/jiayaoqijia/polyval-rattle/blob/d6a487a5eec060abe5f8c058c24f7f181ab8e6d1/SOUNDNESS.md)
 - [postcard-rattle](https://github.com/jiayaoqijia/postcard-rattle/blob/main/SOUNDNESS.md)
 - [priority-queue-rattle](https://github.com/jiayaoqijia/priority-queue-rattle/blob/8d323206541e1a5b58c5ad8950589e1721b4c644/SOUNDNESS.md)
 - [pulldown-cmark-rattle](https://github.com/jiayaoqijia/pulldown-cmark-rattle/blob/4fe533d2aeb8a3e4b85641d916e92ef5cfd59a8d/SOUNDNESS.md)
