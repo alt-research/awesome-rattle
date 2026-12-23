@@ -35,6 +35,16 @@ gh repo view OWNER/REPO --json url,owner,isPrivate,isFork,isArchived,licenseInfo
 
 [OpenSSF Scorecard](https://scorecard.dev/) can provide additional signals about project practices. Use it alongside review of the source and history.
 
+## Review outcomes
+
+- **Eligible.** Open a catalog pull request linked to the issue. Record the reviewed revision, source checks, proof and test scope, and any concrete limitations.
+- **Needs evidence.** Reply on the issue with the specific missing link, revision, proof notes, or other evidence that would allow another review.
+- **Outside the standard.** Reply on the issue with the applicable criterion and the evidence behind the decision. Link the existing listing or request when the submission is a duplicate.
+
+> Please link the commit you want listed and the proof notes for that revision. That gives us the evidence we need to check the proposed proof label.
+
+Keep issue replies factual and actionable. Check existing replies before posting and add an update only when it gives the contributor new information. Report sensitive security concerns through the appropriate private channel.
+
 ## GitHub inclusion automation
 
 Opening an inclusion request triggers [Inclusion intake](.github/workflows/inclusion-intake.yml).
@@ -43,7 +53,7 @@ revision to inspect in the workflow summary.
 
 The [catalog review workflow](.github/workflows/inclusion-review.md) can also run when a
 labeled inclusion request or a catalog correction opens. It follows the source review above and may open one PR
-limited to catalog documentation. A maintainer reviews and merges the PR.
+limited to catalog documentation or reply once on the issue with the applicable review outcome. A maintainer reviews and merges catalog PRs.
 
 To enable automatic review, configure the repository's `OPENAI_API_KEY` Actions secret
 (or an authorized `CODEX_API_KEY`) and set the `INCLUSION_REVIEW_ENABLED` Actions variable
