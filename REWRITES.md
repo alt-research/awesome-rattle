@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **72 listed · 16 in progress · 4 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **73 listed · 15 in progress · 4 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -159,7 +159,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 92 | [base32-rattle](https://github.com/jiayaoqijia/base32-rattle) | Listed | jiayaoqijia | Exact text, bytes and errors proved for all alphabets. The round trip for every input is tested. |
 | 93 | [base62-rattle](https://github.com/jiayaoqijia/base62-rattle) | Listed | jiayaoqijia | Encoding, decoding, each error and the round trip proved for both alphabets. No generic arguments or fmt and io writers. |
 | 94 | [base16ct-rattle](https://github.com/jiayaoqijia/base16ct-rattle) | Listed | jiayaoqijia | All functions proved, with the exact error for every refused text. Timing is not proved. |
-| 95 | `bitstream-io` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, after base62. Main use: reading and writing bits in both orders. |
+| 95 | [bitstream-io-rattle](https://github.com/jiayaoqijia/bitstream-io-rattle) | Listed | jiayaoqijia | Reading, writing, every error and the round trip proved in both bit orders. No signed values or generic streams. Slow. |
 | 96 | `smallstr` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec, after bitstream-io. Main use: short strings kept inline. |
 | 97 | `itertools` | Open | — | — |
 | 98 | [rand_pcg-rattle](https://github.com/jiayaoqijia/rand_pcg-rattle) | Listed | jiayaoqijia | All four generators, seeding and jumps proved against the PCG definition. Not for secrets. |

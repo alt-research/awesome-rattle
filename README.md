@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-169-0969da" alt="Libraries: 169"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-130_of_169-1a7f37" alt="Core behavior proved in 130 of 169 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-170-0969da" alt="Libraries: 170"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-131_of_170-1a7f37" alt="Core behavior proved in 131 of 170 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **130 libraries (77%)** — The proofs show that each core function returns the result its specification defines.
+  **131 libraries (77%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **34 libraries (20%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -221,6 +221,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [base62-rattle](https://github.com/jiayaoqijia/base62-rattle) | 🟢&nbsp;Core | Numbers up to 128 bits as base 62 text, in both alphabets. Encoding, decoding, every error and the round trip are proved. |
 | [base64-rattle](https://github.com/jiayaoqijia/base64-rattle) | 🟢&nbsp;Core | SIMD Base64 encoding and decoding. |
 | [bech32-rattle](https://github.com/jiayaoqijia/bech32-rattle) | 🟢&nbsp;Core | Bech32, Bech32m and segwit addresses of BIP 173 and BIP 350. Exact strings, bytes, errors and the round trip are proved. |
+| [bitstream-io-rattle](https://github.com/jiayaoqijia/bitstream-io-rattle) | 🟢&nbsp;Core | Fields of any number of bits, read and written in both bit orders. Values, errors and the round trip are proved. |
 | [borsh-rattle](https://github.com/jiayaoqijia/borsh-rattle) | 🟢&nbsp;Core | Borsh encoding and decoding of integers, strings, vectors, options, results, byte arrays and small tuples. No derive macros, floats or maps. |
 | [bs58-rattle](https://github.com/jiayaoqijia/bs58-rattle) | 🟢&nbsp;Core | Base58 with checksums. Variable-time. Use public inputs. <!-- site-details: Base58 text for Bitcoin addresses, Solana keys, and similar formats, with checksums. Not constant-time, so not for secret keys. --> |
 | [byteorder-rattle](https://github.com/jiayaoqijia/byteorder-rattle) | 🟢&nbsp;Core | Read and write integers in big-endian or little-endian byte order. |

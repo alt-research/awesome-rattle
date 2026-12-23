@@ -118,6 +118,13 @@
     "target": "//bit_vec:bit_vec",
     "url": "https://github.com/jiayaoqijia/bit-vec-rattle"
   },
+  "bitstream-io-rattle": {
+    "module": "bitstream_io_rattle",
+    "revision": "61980bc7bfecb475f46d672ae6349fda4b841666",
+    "skill_sha256": "98b8aeffa2dc57be3b42465496f737115ceae015995602738d58aa1b325acdaa",
+    "target": "//bitstream_io:bitstream_io",
+    "url": "https://github.com/jiayaoqijia/bitstream-io-rattle"
+  },
   "bitvec-rattle": {
     "module": "bitvec_rattle",
     "revision": "194c8d5ed254b17cf82e1b68c58e23bbbee24d27",
