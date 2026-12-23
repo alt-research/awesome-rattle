@@ -531,6 +531,13 @@
     "target": "//lexical_core:lexical_core",
     "url": "https://github.com/jiayaoqijia/lexical-core-rattle"
   },
+  "libm-rattle": {
+    "module": "libm_rattle",
+    "revision": "857dd8da3500e36c7188b9ffcdb378e9111dd208",
+    "skill_sha256": "36d9d5aa52f9fa3b1fbbf4db55a79093794e37dee4fbff80ea3cbf49a495239d",
+    "target": "//libm:libm",
+    "url": "https://github.com/jiayaoqijia/libm-rattle"
+  },
   "lru-rattle": {
     "module": "lru_rattle",
     "revision": "9986301821710c966c874cd82bd203a74ba1714e",
