@@ -104,6 +104,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [rattle-parallel](https://github.com/alexvresearch/rattle-parallel/blob/1f0f36ff6a7c851273d90dc133fca589513c9065/CONTRIBUTING.md#proof-coverage)
 - [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf#proofs-vs-unit-tests)
 - [rbtree-rattle](https://github.com/jiayaoqijia/rbtree-rattle/blob/main/SOUNDNESS.md)
+- [redb-rattle](https://github.com/jiayaoqijia/redb-rattle/blob/f7800ab625c16027146738db316800f208069081/SOUNDNESS.md)
 - [reed-solomon-erasure-rattle](https://github.com/jiayaoqijia/reed-solomon-erasure-rattle/blob/5152c309a77d0fd3d8f3717b6d176ed8fa1b65ce/SOUNDNESS.md)
 - [regex-automata-rattle](https://github.com/jiayaoqijia/regex-automata-rattle/blob/044ff7266c4d0feca4722dcf22e7768d1ea79f5c/SOUNDNESS.md)
 - [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle/blob/main/SOUNDNESS.md)

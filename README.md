@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-202-0969da" alt="Libraries: 202"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-146_of_202-1a7f37" alt="Core behavior proved in 146 of 202 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-203-0969da" alt="Libraries: 203"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-146_of_203-1a7f37" alt="Core behavior proved in 146 of 203 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -75,7 +75,7 @@ The label next to each library summarizes what its proofs cover. For example, a 
 - 🟢 **Core** — Core behavior proved\
   **146 libraries (72%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **51 libraries (25%)** — The proofs show that some core functions return the results their specifications define.
+  **52 libraries (26%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (1%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -190,6 +190,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [rattle-dataframe](https://github.com/alexvresearch/rattle-dataframe) | 🟠&nbsp;Partial | Typed tables, joins, grouping, and Arrow and Parquet I/O. <!-- site-details: Typed tables and nullable batches with joins, grouping, and Arrow and Parquet I/O. Proofs cover selected transforms and byte reads. --> |
 | [rattle-parallel](https://github.com/alexvresearch/rattle-parallel) | 🟠&nbsp;Specific | Rayon-style parallel collections. Proofs cover layout and gathering. <!-- site-details: Rayon-style data-parallel collections and algorithms. Proofs cover partition layout and ordered gathering. --> |
 | [rbtree-rattle](https://github.com/jiayaoqijia/rbtree-rattle) | 🟢&nbsp;Core | Sorted map backed by a red-black tree, with double-ended range iterators. |
+| [redb-rattle](https://github.com/jiayaoqijia/redb-rattle) | 🟠&nbsp;Partial | An embedded key-value store with transactions: a crash at any point of a commit leaves the old state or the new one, proved under a stated model of the disk. Its own file format, and no pages are freed yet. |
 | [roaring-rattle](https://github.com/jiayaoqijia/roaring-rattle) | 🟢&nbsp;Core | Compressed u32 sets with ordered iteration, set algebra and page-based range updates. <!-- site-details: Proved membership, cardinality, ordered traversal, min, max and four set operations. Tested against Rust Roaring and BTreeSet. No serialization, rank, select or 64-bit keys. --> |
 | [rs_merkle-rattle](https://github.com/jiayaoqijia/rs_merkle-rattle) | 🟢&nbsp;Core | Merkle trees with proofs for one or many leaves, commits and rollbacks, on SHA-256 or Keccak-256. That an accepted proof implies membership is not proved. |
 | [rstar-rattle](https://github.com/jiayaoqijia/rstar-rattle) | 🟠&nbsp;Partial | A tree of points in the plane. Proved: no point is nearer than the one it finds, and a box search finds exactly its points. |

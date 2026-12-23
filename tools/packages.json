@@ -895,6 +895,13 @@
     "target": "//rbtree:rbtree",
     "url": "https://github.com/jiayaoqijia/rbtree-rattle"
   },
+  "redb-rattle": {
+    "module": "redb_rattle",
+    "revision": "f7800ab625c16027146738db316800f208069081",
+    "skill_sha256": "b28d9d02e94887e58d6ab2d8d3bee27747054a596160caf8ae2427a997f5c3a8",
+    "target": "//redb:redb",
+    "url": "https://github.com/jiayaoqijia/redb-rattle"
+  },
   "reed-solomon-erasure-rattle": {
     "module": "reed_solomon_erasure_rattle",
     "revision": "5152c309a77d0fd3d8f3717b6d176ed8fa1b65ce",
