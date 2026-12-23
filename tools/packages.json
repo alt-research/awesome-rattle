@@ -937,6 +937,13 @@
     "target": "//regex_automata:regex_automata",
     "url": "https://github.com/jiayaoqijia/regex-automata-rattle"
   },
+  "regex-syntax-rattle": {
+    "module": "regex_syntax_rattle",
+    "revision": "dd77ff516fff5c89999d3617d587fb9687ed0c22",
+    "skill_sha256": "ce93e1b2c6a5878d7f2735f59d0191d0c4cf046f45daf8632afd856f3b03979c",
+    "target": "//regex_syntax:regex_syntax",
+    "url": "https://github.com/jiayaoqijia/regex-syntax-rattle"
+  },
   "ripemd-rattle": {
     "module": "ripemd_rattle",
     "revision": "4527abeec05a32c1e36158e20ae25006d27b0815",
