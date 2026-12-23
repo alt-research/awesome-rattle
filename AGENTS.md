@@ -13,6 +13,15 @@ Read the [rewrite tracker](REWRITES.md) on the latest master and check pending c
 - Keep proof labels tied to the property, functions, and version described by the source. For new or changed classifications, record the upstream evidence in [Proof sources](PROOF_SOURCES.md).
 - When library entries or proof labels change, update the coverage summary, percentages, and both metrics badges in the same change. The application examples are outside the library totals.
 
+## Designing the library catalog
+
+- Help developers find libraries and compare proof coverage. Show search, filters and library entries in the first viewport. Give beginners a short path to the first example, tools and guides.
+- Write in a calm, precise tone. Make each claim traceable to a source and give limitations the same prominence as capabilities.
+- Use the visual style of a printed technical index, with dark ink on warm paper, blue navigation and a serif title. Avoid promotional banners, decorative statistics, gradients and repeated cards.
+- Align library names, descriptions and proof scopes for comparison. State each scope in text. Keep long names and caveats readable on narrow screens.
+- Generate the entries, counts and illustration from the same catalog data. Draw one sheet per library and exclude application examples from the totals.
+- Keep controls keyboard accessible and the static catalog usable without JavaScript.
+
 ## Pull requests
 
 Open maintainer-requested pull requests ready for review by default. Use squash merge for maintainer-requested merges.

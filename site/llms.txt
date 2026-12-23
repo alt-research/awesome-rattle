@@ -7,7 +7,11 @@ The library catalog identifies what each project’s proofs cover. Proof classif
 ## Catalog
 
 - [Full catalog in Markdown](${canonical}index.md): Getting-started resources, tools, examples, and the categorized library list.
-- [Proof coverage](${canonical}#proof-coverage): An explanation of the labels and the source of the classifications.
+- [Start here](${canonical}start/): Compiler setup and first examples.
+- [Tools](${canonical}tools/): Development tools for Rattle.
+- [Examples](${canonical}examples/): Example programs and applications.
+- [Contributing](${canonical}contribute/): How to suggest projects or corrections.
+- [Proof coverage](${canonical}proofs/): An explanation of the labels and the source of the classifications.
 - [GitHub repository]($repo): The editable catalog and contribution guide.
 
 ## Upstream documentation
