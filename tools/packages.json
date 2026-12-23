@@ -867,6 +867,13 @@
     "target": "//reed_solomon_erasure:reed_solomon_erasure",
     "url": "https://github.com/jiayaoqijia/reed-solomon-erasure-rattle"
   },
+  "regex-automata-rattle": {
+    "module": "regex_automata_rattle",
+    "revision": "044ff7266c4d0feca4722dcf22e7768d1ea79f5c",
+    "skill_sha256": "b41ed19025f012d4449b555a90776b56064ad310daddc87a7fee7f3b924cbaad",
+    "target": "//regex_automata:regex_automata",
+    "url": "https://github.com/jiayaoqijia/regex-automata-rattle"
+  },
   "ripemd-rattle": {
     "module": "ripemd_rattle",
     "revision": "4527abeec05a32c1e36158e20ae25006d27b0815",
