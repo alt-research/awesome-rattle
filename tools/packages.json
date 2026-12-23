@@ -90,6 +90,13 @@
     "target": "//base64:base64",
     "url": "https://github.com/jiayaoqijia/base64-rattle"
   },
+  "base64ct-rattle": {
+    "module": "base64ct_rattle",
+    "revision": "3f1201ae1b3d809562f7de9b1bd5eaebbfdd959b",
+    "skill_sha256": "df6e5d581029341341f327c6eef140ca587eee12ece9356b6feaa6c737a0e64f",
+    "target": "//base64ct:base64ct",
+    "url": "https://github.com/jiayaoqijia/base64ct-rattle"
+  },
   "bcrypt-rattle": {
     "module": "bcrypt_rattle",
     "revision": "af2e8e65118d4b9e7c89cb84a46aa73b8fdb9237",
@@ -222,6 +229,13 @@
     "skill_sha256": "6ffe594c32dd0fa97559788e42f8231aaab73d756670982e166dbbf00904fde2",
     "target": "//chacha20poly1305:chacha20poly1305",
     "url": "https://github.com/jiayaoqijia/chacha20poly1305-rattle"
+  },
+  "chrono-rattle": {
+    "module": "chrono_rattle",
+    "revision": "200f75204cd55899a607c2dc9ddf6837b381f173",
+    "skill_sha256": "f8dead181bdec81599352b6d4da0256f07af1d877c97ec173a8dccfe14d40f2b",
+    "target": "//chrono:chrono",
+    "url": "https://github.com/jiayaoqijia/chrono-rattle"
   },
   "ciborium-rattle": {
     "module": "ciborium_ll_rattle",
@@ -881,6 +895,13 @@
     "target": "//rbtree:rbtree",
     "url": "https://github.com/jiayaoqijia/rbtree-rattle"
   },
+  "redb-rattle": {
+    "module": "redb_rattle",
+    "revision": "f7800ab625c16027146738db316800f208069081",
+    "skill_sha256": "b28d9d02e94887e58d6ab2d8d3bee27747054a596160caf8ae2427a997f5c3a8",
+    "target": "//redb:redb",
+    "url": "https://github.com/jiayaoqijia/redb-rattle"
+  },
   "reed-solomon-erasure-rattle": {
     "module": "reed_solomon_erasure_rattle",
     "revision": "5152c309a77d0fd3d8f3717b6d176ed8fa1b65ce",
@@ -971,6 +992,13 @@
     "skill_sha256": "83c829a939a9c263d98b636caccd59361c13ad61f9b32b0e8c76e194aeb7372a",
     "target": "//ruzstd:ruzstd",
     "url": "https://github.com/jiayaoqijia/ruzstd-rattle"
+  },
+  "safetensors-rattle": {
+    "module": "safetensors_rattle",
+    "revision": "ede0bb229a0771beb54c328513d8106707e976d1",
+    "skill_sha256": "969c025a78275410f8e3da2f33ee05cd374e8fec6f0e6494b08e624706ff5450",
+    "target": "//safetensors:safetensors",
+    "url": "https://github.com/jiayaoqijia/safetensors-rattle"
   },
   "schnorrkel-rattle": {
     "module": "schnorrkel_rattle",
@@ -1168,6 +1196,13 @@
     "target": "//toml_document:toml_document",
     "url": "https://github.com/jiayaoqijia/toml-rattle"
   },
+  "ttf-parser-rattle": {
+    "module": "ttf_parser_rattle",
+    "revision": "7425e8074f8a23946f5ff8aa47bb77e85640f50a",
+    "skill_sha256": "2afb3f6894d3dfe3c7066e933b035c3bf8a332c5b5f2d5f1552dc384eab51550",
+    "target": "//ttf_parser:ttf_parser",
+    "url": "https://github.com/jiayaoqijia/ttf-parser-rattle"
+  },
   "tungstenite-rattle": {
     "module": "tungstenite_rattle",
     "revision": "0b27019629b5804c815b59cc551cd9f3de731069",
@@ -1300,6 +1335,13 @@
     "skill_sha256": "b5be682c3b83d445e07c0164a625fd86f0e8498a52b53de0636b98a0e6679092",
     "target": "//x448:x448",
     "url": "https://github.com/jiayaoqijia/x448-rattle"
+  },
+  "x509-cert-rattle": {
+    "module": "x509_cert_rattle",
+    "revision": "aa607360736bbf8a1f68d4784ee75fe8edda9414",
+    "skill_sha256": "26f6c071036e7006c81df65da59bf9b4942024117ad4227f4414852bac3671ec",
+    "target": "//x509:x509",
+    "url": "https://github.com/jiayaoqijia/x509-cert-rattle"
   },
   "xxhash-rust-rattle": {
     "module": "xxhash_rust_rattle",
