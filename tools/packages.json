@@ -923,6 +923,13 @@
     "target": "//webpki:webpki",
     "url": "https://github.com/jiayaoqijia/rustls-webpki-rattle"
   },
+  "ruzstd-rattle": {
+    "module": "ruzstd_rattle",
+    "revision": "8f1023a3867c863dc2e7c315524d982a002e881f",
+    "skill_sha256": "83c829a939a9c263d98b636caccd59361c13ad61f9b32b0e8c76e194aeb7372a",
+    "target": "//ruzstd:ruzstd",
+    "url": "https://github.com/jiayaoqijia/ruzstd-rattle"
+  },
   "schnorrkel-rattle": {
     "module": "schnorrkel_rattle",
     "revision": "14782ef73a7940b75be3d2051a79660d46ba7c7f",
