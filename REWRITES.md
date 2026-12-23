@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **83 listed · 9 in progress · 1 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **83 listed · 10 in progress · 0 open · 7 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -147,7 +147,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 85 | `linked_list_allocator` | Check first | — | Needs a long proof by hand about raw memory: holes are kept inside the free bytes. A version over an array could be proved, but could not serve as a global allocator. |
 | 86 | [virtio-queue-rattle](https://github.com/jiayaoqijia/virtio-queue-rattle) | Listed | jiayaoqijia | Every function proved against virtio 1.2 for any guest memory. Flat memory only: no atomics, no packed queues. |
 | 87 | `write-ahead log` | Check first | — | Choose a maintained write-ahead log crate. |
-| 88 | `redb` | Open | — | — |
+| 88 | `redb` | In progress | jiayaoqijia / claude-finish | Claimed 23 Dec. Main use: an embedded key-value store in one file, with tables, write transactions that commit or leave no trace, and range reads. |
 | 89 | [smoltcp-rattle](https://github.com/jiayaoqijia/smoltcp-rattle) | Listed | jiayaoqijia | TCP, UDP and ICMP sockets, buffers and formats proved. The interface tested. No IPv6 there, fragments or congestion control. |
 | 90 | [raft-rattle](https://github.com/jiayaoqijia/raft-rattle) | Listed | jiayaoqijia | Elections, log replication and commits of one node proved, with one vote per term. No snapshots or membership changes. Cluster safety is not proved. |
 
