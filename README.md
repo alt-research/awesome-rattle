@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-184-0969da" alt="Libraries: 184"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-136_of_184-1a7f37" alt="Core behavior proved in 136 of 184 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-185-0969da" alt="Libraries: 185"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-137_of_185-1a7f37" alt="Core behavior proved in 137 of 185 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,7 +73,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **136 libraries (74%)** — The proofs show that each core function returns the result its specification defines.
+  **137 libraries (74%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **43 libraries (23%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -115,6 +115,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [frost-ristretto255-rattle](https://github.com/jiayaoqijia/frost-ristretto255-rattle) | 🟠&nbsp;Partial | Threshold signatures by RFC 9591 with a trusted dealer. Proved: enough honest signers always make a valid signature. |
 | [getrandom-rattle](https://github.com/jiayaoqijia/getrandom-rattle) | 🟢&nbsp;Core | Fills byte buffers using Linux kernel randomness. <!-- site-details: Fills byte buffers with randomness supplied by Linux. That the bytes are random is the kernel’s promise, not something proved here. --> |
 | [hkdf-rattle](https://github.com/jiayaoqijia/hkdf-rattle) | 🟢&nbsp;Core | HKDF with SHA-256 for byte slices, streamed inputs and multipart context. |
+| [hmac-rattle](https://github.com/jiayaoqijia/hmac-rattle) | 🟢&nbsp;Core | HMAC and PBKDF2 with the six SHA-2 hashes, proved against RFC 2104 and RFC 8018. The check accepts only the right tag. |
 | [hpke-rattle](https://github.com/jiayaoqijia/hpke-rattle) | 🟢&nbsp;Core | Public-key encryption by RFC 9180 with X25519, HKDF-SHA256, AES-GCM and ChaCha20-Poly1305. The receiver is proved to open what was sealed. |
 | [k256-rattle](https://github.com/jiayaoqijia/k256-rattle) | 🟢&nbsp;Core | secp256k1 ECDSA and ECDH. Variable-time. Use test keys. <!-- site-details: Keys, ECDSA signatures, key recovery, and ECDH on secp256k1, the curve of Bitcoin and Ethereum. Not constant-time, so never use it with real keys. --> |
 | [light-poseidon-rattle](https://github.com/jiayaoqijia/light-poseidon-rattle) | 🟢&nbsp;Core | Poseidon over BN254 with the Circom parameters, for 1 to 12 inputs. Proved equal to a definition from the paper. |
