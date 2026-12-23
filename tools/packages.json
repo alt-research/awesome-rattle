@@ -237,6 +237,13 @@
     "target": "//crc32fast:crc32fast",
     "url": "https://github.com/jiayaoqijia/crc32fast-rattle"
   },
+  "crypto-bigint-rattle": {
+    "module": "crypto_bigint_rattle",
+    "revision": "d25060e4831bc34763ba4b8609417f70321935bc",
+    "skill_sha256": "8d246b2acb2ef51998d05e903fcb90a85414f4d4be8ba4df6048620ce1f3d37d",
+    "target": "//crypto_bigint:crypto_bigint",
+    "url": "https://github.com/jiayaoqijia/crypto-bigint-rattle"
+  },
   "csv-core-rattle": {
     "module": "csv_core_rattle",
     "revision": "09e4cdc1e8093f083c09c47147f7f8267ac80478",

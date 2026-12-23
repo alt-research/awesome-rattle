@@ -29,6 +29,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [claxon-rattle](https://github.com/jiayaoqijia/claxon-rattle/blob/94c3960dc4ac1d2e728115a65ddf568189588eff/SOUNDNESS.md)
 - [cookie-rattle](https://github.com/jiayaoqijia/cookie-rattle/blob/main/SOUNDNESS.md)
 - [crc-rattle](https://github.com/jiayaoqijia/crc-rattle/blob/main/SOUNDNESS.md)
+- [crypto-bigint-rattle](https://github.com/jiayaoqijia/crypto-bigint-rattle/blob/d25060e4831bc34763ba4b8609417f70321935bc/SOUNDNESS.md)
 - [csv-core-rattle](https://github.com/jiayaoqijia/csv-core-rattle/blob/main/SOUNDNESS.md)
 - [data-encoding-rattle](https://github.com/jiayaoqijia/data-encoding-rattle/blob/85cd1a673663d7343908f7ea24d91f4ea048c036/SOUNDNESS.md)
 - [encoding_rs-rattle](https://github.com/jiayaoqijia/encoding_rs-rattle/blob/274ce5113e8b7b8bc1b8c988df792cbf18cbb80c/SOUNDNESS.md)
