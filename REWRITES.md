@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **71 listed · 17 in progress · 4 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **72 listed · 16 in progress · 4 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -64,7 +64,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 32 | [sm3-rattle](https://github.com/jiayaoqijia/sm3-rattle) | Listed | jiayaoqijia | Digest and streaming proved against GB/T 32905-2016. HMAC and state serialization are missing. |
 | 33 | [sm4-rattle](https://github.com/jiayaoqijia/sm4-rattle) | Listed | jiayaoqijia | Key expansion, encryption and decryption proved against GB/T 32907-2016. The round trip is tested. No modes of operation. |
 | 34 | [hpke-rattle](https://github.com/jiayaoqijia/hpke-rattle) | Listed | jiayaoqijia | All four modes proved against RFC 9180, and that the receiver opens what the sender sealed. X25519 and HKDF-SHA256 only. |
-| 35 | `vsss-rs` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec, after hyperloglogplus. Main use: Shamir and Feldman secret sharing. |
+| 35 | [vsss-rs-rattle](https://github.com/jiayaoqijia/vsss-rs-rattle) | Listed | jiayaoqijia | Shamir sharing proved, secrecy included. The check by Feldman proved given the group laws. No Pedersen or 8-bit fields. |
 | 36 | [rsa-rattle](https://github.com/jiayaoqijia/rsa-rattle) | Listed | jiayaoqijia | Signing and checking with PKCS#1 v1.5 and PSS proved against RFC 8017. No encryption, key generation, PEM or blinding. |
 | 37 | [x448-rattle](https://github.com/jiayaoqijia/x448-rattle) | Listed | jiayaoqijia | The function of RFC 7748 proved for every input, and all-zero secrets refused. That both sides agree is tested. Wipes nothing. |
 | 38 | `frost` | In progress | jiayaoqijia / claude-ciphers | Claimed 23 Dec. The crate frost-ristretto255: threshold Schnorr signatures of RFC 9591, with a trusted dealer. |
