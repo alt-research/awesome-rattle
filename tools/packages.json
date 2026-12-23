@@ -776,6 +776,13 @@
     "target": "//rand_pcg:rand_pcg",
     "url": "https://github.com/jiayaoqijia/rand_pcg-rattle"
   },
+  "raptorq-rattle": {
+    "module": "raptorq_rattle",
+    "revision": "68bc447c70b63bc097d5aa1cc1e5ff5c3944364c",
+    "skill_sha256": "9c396f7228cb33c36dd9d5cda656ac2a8f31876de5715074b777d9eb702116d1",
+    "target": "//raptorq:raptorq",
+    "url": "https://github.com/jiayaoqijia/raptorq-rattle"
+  },
   "rbtree-rattle": {
     "module": "rbtree_rattle",
     "revision": "317b83734cb48fa0fee6f60f3837fe50f118dc80",

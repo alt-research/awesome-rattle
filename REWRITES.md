@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **77 listed · 14 in progress · 1 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **78 listed · 13 in progress · 1 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -124,7 +124,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 72 | [highway-rattle](https://github.com/jiayaoqijia/highway-rattle) | Listed | jiayaoqijia | All three hash sizes, streaming and Hasher proved for every key and message, on AVX2 vectors. No claim about timing. |
 | 73 | [ahash-rattle](https://github.com/jiayaoqijia/ahash-rattle) | Listed | jiayaoqijia | The fallback hasher proved for every seed and input. No AES hasher, random seeds, AHashMap or AHashSet. |
 | 74 | [qrcode-rattle](https://github.com/jiayaoqijia/qrcode-rattle) | Listed | jiayaoqijia | Reed-Solomon bytes and data bits proved. Version choice, placement, masks and drawing tested. No Micro QR. |
-| 75 | `raptorq` | In progress | jiayaoqijia / claude-time | Claimed 23 Dec. Main use: fountain codes of RFC 6330, encoding and decoding with lost packets. |
+| 75 | [raptorq-rattle](https://github.com/jiayaoqijia/raptorq-rattle) | Listed | jiayaoqijia | Block encoder and decoder proved: an answer is always the source. Whole objects tested. 9 to 18 times slower than the crate. |
 
 ## Blockchain
 
