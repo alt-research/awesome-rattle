@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-182-0969da" alt="Libraries: 182"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-136_of_182-1a7f37" alt="Core behavior proved in 136 of 182 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-183-0969da" alt="Libraries: 183"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-136_of_183-1a7f37" alt="Core behavior proved in 136 of 183 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -73,9 +73,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **136 libraries (75%)** — The proofs show that each core function returns the result its specification defines.
+  **136 libraries (74%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **41 libraries (23%)** — The proofs show that some core functions return the results their specifications define.
+  **42 libraries (23%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **3 libraries (2%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -122,6 +122,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [modexp-rattle](https://github.com/jiayaoqijia/modexp-rattle) | 🟢&nbsp;Core | Arbitrary-size modular exponentiation. Variable-time. Use public exponents. <!-- site-details: Powers modulo a number, for numbers of every length, as in RSA and Ethereum’s contract 0x05. Not constant-time, so not for secret exponents. --> |
 | [openssl-rattle](https://github.com/jiayaoqijia/openssl-rattle) | 🟠&nbsp;Partial | OpenSSL primitives with result proofs for selected operations. <!-- site-details: OpenSSL primitives with result proofs for selected hashes, MACs, key derivation functions, and authenticated ciphers. The rest, such as SHA-1, CMAC, and PBKDF2, is only tested. --> |
 | [p256-rattle](https://github.com/jiayaoqijia/p256-rattle) | 🟢&nbsp;Core | Verifies ECDSA signatures on P-256, the curve of passkeys and many certificates. It cannot sign. |
+| [p384-rattle](https://github.com/jiayaoqijia/p384-rattle) | 🟠&nbsp;Partial | Verifies ECDSA signatures on P-384, with strict DER. Accepts exactly what the standard allows, by its rules for adding points. No signing. |
 | [rand_chacha-rattle](https://github.com/jiayaoqijia/rand_chacha-rattle) | 🟢&nbsp;Core | The ChaCha8, ChaCha12 and ChaCha20 generators, with seeking, streams and the traits of rand_core. Every number is proved. |
 | [rand_pcg-rattle](https://github.com/jiayaoqijia/rand_pcg-rattle) | 🟢&nbsp;Core | The generators Pcg32, Pcg64, Pcg64Mcg and Pcg64Dxsm, with seeding, output and jumps ahead. Predictable, so not for secrets. |
 | [ripemd-rattle](https://github.com/jiayaoqijia/ripemd-rattle) | 🟢&nbsp;Core | RIPEMD-160 digests for Bitcoin addresses and similar formats. <!-- site-details: RIPEMD-160 digests for Bitcoin addresses and other formats that need them. RIPEMD-128, RIPEMD-256, and RIPEMD-320 are missing. --> |

@@ -685,6 +685,13 @@
     "target": "//p256:p256",
     "url": "https://github.com/jiayaoqijia/p256-rattle"
   },
+  "p384-rattle": {
+    "module": "p384_rattle",
+    "revision": "f521f07409bec821a231c2555f18054c2cea4cce",
+    "skill_sha256": "694be3be53cac20665c94d2f27dd36b14059c581e05c8be46b78eb9086950447",
+    "target": "//p384:p384",
+    "url": "https://github.com/jiayaoqijia/p384-rattle"
+  },
   "parity-scale-codec-rattle": {
     "module": "parity_scale_codec_rattle",
     "revision": "d3eaf9b5570082fa72ce467ebb485e1397726f89",
