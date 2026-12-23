@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-205-0969da" alt="Libraries: 205"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-149_of_205-1a7f37" alt="Core behavior proved in 149 of 205 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-206-0969da" alt="Libraries: 206"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-150_of_206-1a7f37" alt="Core behavior proved in 150 of 206 libraries"></a>
 </p>
 
 <p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
@@ -75,7 +75,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **149 libraries (73%)** — The proofs show that each core function returns the result its specification defines.
+  **150 libraries (73%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
   **53 libraries (26%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
@@ -216,6 +216,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [globset-rattle](https://github.com/jiayaoqijia/globset-rattle) | 🟢&nbsp;Core | Glob patterns and sets of them. Matching, its shortcuts and the index of a set are proved, how a glob is read is tested. |
 | [heck-rattle](https://github.com/jiayaoqijia/heck-rattle) | 🟢&nbsp;Core | Unicode-aware conversion between naming styles such as snake_case and CamelCase. |
 | [idna-rattle](https://github.com/jiayaoqijia/idna-rattle) | 🟠&nbsp;Partial | Punycode conversion and DNS length checks. <!-- site-details: Punycode conversion and DNS length checks. The rest of the crate, such as `domain_to_ascii`, is missing. --> |
+| [matchit-rattle](https://github.com/jiayaoqijia/matchit-rattle) | 🟢&nbsp;Core | URL router after `matchit`: a lookup in its search tree proved to give the value and the parameters of the route that the definition picks, and never to panic; about 2.8 times the time of Rust. In tests with clashing routes, `insert` keeps or refuses 4 % of them differently than the crate |
 | [memchr-rattle](https://github.com/jiayaoqijia/memchr-rattle) | 🟢&nbsp;Core | SIMD-accelerated search for bytes and substrings. |
 | [mime-rattle](https://github.com/jiayaoqijia/mime-rattle) | 🟢&nbsp;Core | Normalize a parameter-free media type with an optional single suffix to lowercase ASCII. |
 | [pathdiff-rattle](https://github.com/jiayaoqijia/pathdiff-rattle) | 🟢&nbsp;Core | The relative path from one Linux path to another, proved for every two paths, with the cases that have no answer. |
