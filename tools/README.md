@@ -14,8 +14,7 @@
 <p align="center">
   <a href="https://fang.rattle.to/"><strong>Website</strong></a>
   &nbsp;·&nbsp; <a href="#install-fang">Install</a>
-  &nbsp;·&nbsp; <a href="#search-the-catalog">Search</a>
-  &nbsp;·&nbsp; <a href="#create-build-and-run">Build a project</a>
+  &nbsp;·&nbsp; <a href="#create-build-and-run">Build</a>
   &nbsp;·&nbsp; <a href="#read-only-mcp-server">MCP</a>
 </p>
 
