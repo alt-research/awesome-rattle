@@ -70,6 +70,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [libm-rattle](https://github.com/jiayaoqijia/libm-rattle/blob/857dd8da3500e36c7188b9ffcdb378e9111dd208/SOUNDNESS.md)
 - [light-poseidon-rattle](https://github.com/jiayaoqijia/light-poseidon-rattle/blob/887d2560d9dd6be2742b300f9bfd39cc08807215/SOUNDNESS.md)
 - [lz4_flex-rattle](https://github.com/jiayaoqijia/lz4_flex-rattle/blob/main/SOUNDNESS.md)
+- [lzma-rust2-rattle](https://github.com/jiayaoqijia/lzma-rust2-rattle/blob/163e087d654ba93540fcb24923c0bfe5e5167bf1/SOUNDNESS.md)
 - [mime-rattle](https://github.com/jiayaoqijia/mime-rattle/blob/main/SOUNDNESS.md)
 - [miniz_oxide-rattle](https://github.com/jiayaoqijia/miniz_oxide-rattle/blob/868144478e1e6e6c66d43946e396bb12c7f7e350/SOUNDNESS.md)
 - [modexp-rattle](https://github.com/jiayaoqijia/modexp-rattle/blob/main/SOUNDNESS.md)

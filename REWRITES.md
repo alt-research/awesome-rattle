@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **93 listed · 1 in progress · 0 open · 6 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **94 listed · 0 in progress · 0 open · 6 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -35,7 +35,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 13 | [tar-rattle](https://github.com/jiayaoqijia/tar-rattle) | Listed | jiayaoqijia | Streaming tar reads and writes. Header fields, alignment and accounting proved. Rust I/O and metadata handling tested. No extraction. |
 | 14 | [miniz_oxide-rattle](https://github.com/jiayaoqijia/miniz_oxide-rattle) | Listed | jiayaoqijia | Raw DEFLATE and zlib streams. Bit operations, Huffman construction and history updates proved. Buffer coordination tested. Fixed-code encoder only. |
 | 15 | [bzip2-rattle](https://github.com/jiayaoqijia/bzip2-rattle) | Listed | jiayaoqijia | Streaming bzip2 decoder. Bit fields, move-to-front, run expansion and CRC steps proved. Rust stream handling and inverse block sorting tested. No encoder or randomized blocks. |
-| 16 | `lzma-rs` | In progress | jiayaoqijia / claude-encodings | Claimed 23 Dec as `lzma-rust2`, the maintained crate: decoding LZMA, LZMA2 and XZ as a library. [rattle-gz](https://github.com/babang1da/rattle-gz) has command-line tools for XZ. |
+| 16 | [lzma-rust2-rattle](https://github.com/jiayaoqijia/lzma-rust2-rattle) | Listed | jiayaoqijia | The maintained crate `lzma-rust2` in place of `lzma-rs`: LZMA, LZMA2 and .xz decoding. .lzma and LZMA2 are proved exact; how a whole .xz file is joined is tested. No encoder and no BCJ or delta filters. |
 | 17 | [ruzstd-rattle](https://github.com/jiayaoqijia/ruzstd-rattle) | Listed | jiayaoqijia | Decoding that always ends within the given space, with its steps proved against RFC 8878. The whole frame is tested. No encoder or dictionaries. |
 | 18 | [zip-rattle](https://github.com/jiayaoqijia/zip-rattle) | Listed | jiayaoqijia | Seekable ZIP32 reads and streamed writes, stored and DEFLATE. Record fields, extents, limits and CRC proved. Archive handling tested. No ZIP64, encryption or extraction. |
 
