@@ -119,6 +119,7 @@ These upstream references document the scope of the proofs reported by each proj
 - [unicode_categories-rattle](https://github.com/jiayaoqijia/unicode_categories-rattle/blob/f283c8e048c4dacedd92370272437be0f943b5a3/SOUNDNESS.md)
 - [url-rattle](https://github.com/jiayaoqijia/url-rattle/blob/main/SOUNDNESS.md)
 - [virtio-queue-rattle](https://github.com/jiayaoqijia/virtio-queue-rattle/blob/c0d3b35512261bd12376f95c642de2888663b2d1/SOUNDNESS.md)
+- [vsss-rs-rattle](https://github.com/jiayaoqijia/vsss-rs-rattle/blob/f6588a7001995104edcca806a03df6dc4d870c00/SOUNDNESS.md)
 - [wasmparser-rattle](https://github.com/jiayaoqijia/wasmparser-rattle/blob/c2a4f6d6a69c16eb211edbb7f0d6e34d2c016022/SOUNDNESS.md)
 - [weezl-rattle](https://github.com/jiayaoqijia/weezl-rattle/blob/27ef6d3fde43fc1481841620fa43e00e3c0ed7b5/SOUNDNESS.md)
 - [wyhash-rattle](https://github.com/jiayaoqijia/wyhash-rattle/blob/a6df83d0915fc09e779ba51ff8ab6596037f9546/SOUNDNESS.md)

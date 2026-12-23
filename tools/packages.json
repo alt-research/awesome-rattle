@@ -1077,6 +1077,13 @@
     "target": "//virtio_queue:virtio_queue",
     "url": "https://github.com/jiayaoqijia/virtio-queue-rattle"
   },
+  "vsss-rs-rattle": {
+    "module": "vsss_rs_rattle",
+    "revision": "f6588a7001995104edcca806a03df6dc4d870c00",
+    "skill_sha256": "7d5d7510075fdf343a7dc22bc5eb219acd9feaa1437f56427e5e19baf83f68e9",
+    "target": "//vsss_rs:vsss_rs",
+    "url": "https://github.com/jiayaoqijia/vsss-rs-rattle"
+  },
   "wasmparser-rattle": {
     "module": "wasmparser_rattle",
     "revision": "c2a4f6d6a69c16eb211edbb7f0d6e34d2c016022",
