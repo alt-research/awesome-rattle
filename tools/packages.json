@@ -993,6 +993,13 @@
     "target": "//tar_stream:tar_stream",
     "url": "https://github.com/jiayaoqijia/tar-rattle"
   },
+  "textwrap-rattle": {
+    "module": "textwrap_rattle",
+    "revision": "6d0249baee09b776c4f4fc22ef80189c5751b778",
+    "skill_sha256": "52f171b535b5a193e093d4ec5df2d81e8ea34da09e401183944092e8934dcd98",
+    "target": "//textwrap:textwrap",
+    "url": "https://github.com/jiayaoqijia/textwrap-rattle"
+  },
   "time-rattle": {
     "module": "time_rattle",
     "revision": "9f341482096cafef100435ef60da8f649acbf0e3",

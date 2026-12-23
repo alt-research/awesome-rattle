@@ -1,6 +1,6 @@
 # Rust library rewrites
 
-This board coordinates one batch of 100 Rattle ports. **76 listed · 14 in progress · 2 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
+This board coordinates one batch of 100 Rattle ports. **77 listed · 13 in progress · 2 open · 8 need review.** These counts are separate from the [library catalog](README.md#libraries). An open row means nobody has claimed it here. A port may already exist elsewhere.
 
 ## Pick a library
 
@@ -112,7 +112,7 @@ Keep numbers stable, update the counts above and preserve other contributors’ 
 | 65 | [encoding_rs-rattle](https://github.com/jiayaoqijia/encoding_rs-rattle) | Listed | jiayaoqijia | Decoding, encoding and labels proved for 33 of 40 encodings. The seven East Asian ones and streaming are missing. |
 | 66 | [similar-rattle](https://github.com/jiayaoqijia/similar-rattle) | Listed | jiayaoqijia | That every diff rebuilds both sides is proved. Text cutting, ratios and unified output tested. One algorithm, RawMyers. |
 | 67 | [globset-rattle](https://github.com/jiayaoqijia/globset-rattle) | Listed | jiayaoqijia | Matching, each shortcut and the index of a set proved. Reading a glob tested on 30,000 random ones. No GlobMatcher or Windows paths. |
-| 68 | `textwrap` | In progress | jiayaoqijia / claude-text | Claimed 23 Dec, after globset. Main use: wrapping text to a width, with indents. |
+| 68 | [textwrap-rattle](https://github.com/jiayaoqijia/textwrap-rattle) | Listed | jiayaoqijia | Wrapping proved to lose nothing and fit, indent and dedent exact. No Unicode line breaking, optimal fit or hyphenation. |
 | 69 | `regex-automata` | In progress | jiayaoqijia / claude-unicode | Claimed 23 Dec. A proved PikeVM with the leftmost-first matches of the regex crate. Existing: coilregex (leftmost-longest), rattle-libs. |
 | 70 | `pulldown-cmark` | In progress | jiayaoqijia / claude-text | Claimed 23 Dec, after textwrap. Main use: parse CommonMark into events and write them as HTML. |
 
