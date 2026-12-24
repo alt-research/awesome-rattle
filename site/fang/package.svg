@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 410" color="#2148bd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 410" color="#003020">
   <title>Files managed by Fang</title>
   <style>
     .small-labels { display: none; }
@@ -14,7 +14,7 @@
     <pattern id="shade" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
       <path stroke="currentColor" stroke-width="2.2" d="M0 0V4"/>
     </pattern>
-    <g id="sheet" fill="#fbfaf6" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6">
+    <g id="sheet" fill="#F6F7EF" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6">
       <path d="M-108 49v5L0 103l108-49v-5"/>
       <path fill="currentColor" d="M0 98v5l108-49v-5z"/>
       <path d="M0 0 108 49 0 98-108 49Z"/>
@@ -25,7 +25,7 @@
   </defs>
   <!-- The open parcel and its four flaps. -->
   <path fill="url(#hatch)" d="M99 329l167-74 166 74-166 74z"/>
-  <g fill="#fbfaf6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+  <g fill="#F6F7EF" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
     <path d="M134 232 78 201l132-59 56 31 56-31 132 59-56 31"/>
     <path fill="url(#hatch)" d="M134 232 78 201l132-59 56 31 56-31 132 59-56 31"/>
     <path d="M134 232 266 173l132 59v98l-132 59-132-59Z"/>
@@ -39,10 +39,10 @@
   </g>
   <!-- Shipping label and the Fang emblem on the front faces. -->
   <g transform="matrix(1 .447 0 1 151 300)" fill="currentColor">
-    <rect width="62" height="31" fill="#fbfaf6" stroke="currentColor"/>
+    <rect width="62" height="31" fill="#F6F7EF" stroke="currentColor"/>
     <path d="M5 5h2v16H5zm4 0h1v16H9zm3 0h4v16h-4zm6 0h2v16h-2zm5 0h1v16h-1zm3 0h3v16h-3zm5 0h1v16h-1zm3 0h2v16h-2zm5 0h4v16h-4zm6 0h1v16h-1zm3 0h3v16h-3zm5 0h1v16h-1zm3 0h1v16h-1zM5 24h40v1.5H5z"/>
   </g>
-  <path fill="#fbfaf6" transform="matrix(.144 0 0 .100 249 282)" d="M387 384C481 417 641 361 724 291 707 357 667 406 614 434 576 556 491 660 407 737 449 648 481 559 472 460 435 446 405 419 387 384Z"/>
+  <path fill="#A8F800" transform="translate(278 289) scale(.095)" d="M387 384C481 417 641 361 724 291 707 357 667 406 614 434 576 556 491 660 407 737 449 648 481 559 472 460 435 446 405 419 387 384Z"/>
   <!-- Each sheet follows the same projection as the opening. -->
   <path stroke="currentColor" stroke-dasharray="3 4" d="M158 64v169M374 64v169M266 113v170" opacity=".75"/>
   <g transform="translate(266 129)">

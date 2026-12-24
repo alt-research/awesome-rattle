@@ -1,5 +1,7 @@
 
-/* Fang uses the catalog's page, navigation, filter and type styles. */
+/* Align the visible logo with the text, accounting for the SVG padding. */
+.mark img, .wordmark img, .not-found img { display: block; height: auto; margin-left: -5px; }
+
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1.29fr) minmax(0, 1fr);
@@ -29,16 +31,15 @@ code {
   gap: .75rem;
   padding: .45rem;
   padding-left: 1rem;
-  background: var(--wash);
-  border: 1px solid #c9d3ef;
+  background: var(--ink);
   border-radius: .35rem;
-  color: var(--blue);
+  color: var(--volt);
   font-weight: 600;
 }
 .install-line code {
   flex: 1;
   font-weight: 500;
-  color: var(--ink);
+  color: var(--paper);
   font-size: clamp(.8125rem, 1.03vw, .875rem);
   letter-spacing: -.018em;
   user-select: all;
@@ -53,7 +54,7 @@ summary::-webkit-details-marker { display: none; }
   align-items: center;
   gap: .65em;
   width: fit-content;
-  color: var(--blue);
+  color: var(--pine);
   padding-block: .3rem;
 }
 .notes summary::after {
@@ -84,8 +85,13 @@ h2 { font: 400 clamp(2rem, 2.7vw, 2.5rem)/1.15 var(--serif); letter-spacing: -.0
   font-size: 1rem;
 }
 #groups button:focus-visible { outline-offset: -2px; }
-#groups button:hover { background: #f0f0eb; }
-#groups [aria-pressed="true"] { color: var(--blue); background: var(--wash); font-weight: 600; }
+#groups button:hover { background: var(--wash); }
+#groups button[aria-pressed="true"] {
+  background: var(--pine);
+  color: var(--paper);
+  font-weight: 600;
+  outline-color: var(--volt);
+}
 .guide-link { padding-inline: .75rem; }
 .library-group dl { margin: 0; }
 .library-group dl > div {
@@ -100,9 +106,9 @@ h2 { font: 400 clamp(2rem, 2.7vw, 2.5rem)/1.15 var(--serif); letter-spacing: -.0
   min-height: 3.7rem;
 }
 .library-group .copy { position: absolute; right: 0; top: calc(50% - 1.325rem); }
-dt code { color: var(--blue); font-weight: 500; user-select: all; }
+dt code { color: var(--pine); font-weight: 500; user-select: all; }
 dd { margin: 0; color: var(--body); }
-#empty button { color: var(--blue); text-decoration: underline; }
+#empty button { color: var(--pine); text-decoration: underline; }
 .copy {
   position: relative;
   display: grid;
@@ -114,10 +120,10 @@ dd { margin: 0; color: var(--body); }
   color: var(--muted);
 }
 .copy svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
-.copy:is(:hover,:focus-visible), .copy[data-message] { background: var(--wash); color: var(--blue); }
+.copy:is(:hover,:focus-visible), .copy[data-message] { background: var(--wash); color: var(--pine); }
 .copy:not(.copied) .check, .copied g { display: none; }
-.install-line .copy { background: var(--blue); color: var(--paper); }
-.install-line .copy:is(:hover,:focus-visible) { background: #143599; }
+.install-line .copy { background: var(--volt); color: var(--pine); outline-color: var(--volt); }
+.install-line .copy:is(:hover,:focus-visible) { background: var(--paper); }
 .copy[data-message]::after {
   content: attr(data-message);
   position: absolute;
@@ -148,8 +154,8 @@ dd { margin: 0; color: var(--body); }
   font-weight: 550;
   padding-block: 1.15rem;
 }
-#questions summary:hover { color: var(--blue); }
-#questions summary::after { content: "+"; color: var(--blue); font: 400 1.65rem/1 var(--sans); }
+#questions summary:hover { color: var(--pine); }
+#questions summary::after { content: "+"; color: var(--pine); font: 400 1.65rem/1 var(--sans); }
 #questions [open] summary::after { content: "−"; }
 #questions p { margin: -.4rem 2rem 1.4rem 0; }
 #questions > div { margin-top: -.85rem; }
@@ -186,6 +192,8 @@ dd { margin: 0; color: var(--body); }
   #questions summary { font-size: 1.125rem; }
 }
 @media (max-width: 36rem) {
+  footer { display: grid; grid-template-columns: 1fr auto; }
+  .wordmark { grid-column: 1 / -1; }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .fields .category { grid-column: auto; }
   .library-group h3 { scroll-margin-top: 10rem; }
