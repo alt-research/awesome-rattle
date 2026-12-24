@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 from shutil import copyfile, copytree
 from string import Template
+from typing import NamedTuple
 
 from markdown_it import MarkdownIt
 
@@ -15,13 +16,17 @@ from markdown_it import MarkdownIt
 SITE = Path(__file__).resolve().parent
 REPO = "https://github.com/alt-research/awesome-rattle"
 CANONICAL = "https://rattle.to/"
-DESCRIPTION = (
-    "A curated directory of libraries, tools, guides, and examples for Anthropic’s Rattle programming language, "
-    "with proof coverage for each cataloged library."
-)
-IMAGE_ALT = "Awesome Rattle. Libraries, tools, and guides for the Rattle programming language."
+SOCIAL_IMAGE = CANONICAL + "social-card.png"
+IMAGE_ALT = "Awesome Rattle — six stacks of paper representing library categories in the Rattle catalog."
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable("table")
 ENTRY = r"\| (\[[^\]]+\]\([^)]+\)) \| [🟢🟠🔴⚪]&nbsp;([\w-]+) \| (.+) \|"
+
+
+class Page(NamedTuple):
+    label: str
+    title: str
+    description: str
+    body: str
 
 
 def sections(text, level):
@@ -44,6 +49,7 @@ def absolute_repo_links(text):
 
 
 def write_discovery_files(output, content, pages):
+    description = pages[""].description
     robots = f"User-agent: *\nAllow: /\n\nSitemap: {CANONICAL}sitemap.xml\n"
     urls = "".join(f"  <url><loc>{CANONICAL}{path}</loc></url>\n" for path in pages)
     sitemap = (
@@ -53,9 +59,9 @@ def write_discovery_files(output, content, pages):
         '</urlset>\n'
     )
     llms = Template((SITE / "llms.txt").read_text(encoding="utf-8")).substitute(
-        canonical=CANONICAL, description=DESCRIPTION, repo=REPO,
+        canonical=CANONICAL, description=description, repo=REPO,
     )
-    catalog = f"# Awesome Rattle\n\n{DESCRIPTION}\n\n" + "".join(
+    catalog = f"# Awesome Rattle\n\n{description}\n\n" + "".join(
         f"## {title}\n{body}"
         for title, body in content.items()
         if title != "Contents"
@@ -191,43 +197,45 @@ def contribution_page(content):
 
 def write_pages(output, pages, asset_version):
     layout = Template((SITE / "layout.html").read_text(encoding="utf-8"))
-    for path, (name, description, body) in pages.items():
+    for path, page in pages.items():
         root = "../" if path else "./"
         links = []
-        for route, (label, _, _) in pages.items():
+        for route, target in pages.items():
             current = ' aria-current="page"' if route == path else ""
             href = root + route if route or path else "#libraries"
             icon = route.rstrip("/") or "libraries"
             links.append(
                 f'<a href="{href}"{current}>'
                 f'<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">'
-                f'<use href="#nav-{icon}"/></svg>{escape(label)}</a>'
+                f'<use href="#nav-{icon}"/></svg>{escape(target.label)}</a>'
             )
 
         canonical = CANONICAL + path
-        title = f"{name} — Awesome Rattle" if path else "Awesome Rattle — Libraries, Tools & Guides"
+        body = page.body
         if path:
             body = (
                 '<article class="reference"><header>'
-                f'<h1>{escape(name)}</h1><p>{escape(description)}</p>'
+                f'<h1>{escape(page.label)}</h1><p>{escape(page.description)}</p>'
                 '</header><div class="reading">' + body + '</div></article>'
             )
         schema = json.dumps({
             "@context": "https://schema.org",
             "@type": "WebPage" if path else "WebSite",
-            "name": title if path else "Awesome Rattle",
+            "name": page.title if path else "Awesome Rattle",
+            "headline": page.title,
             "url": canonical,
-            "description": description,
+            "description": page.description,
+            "image": SOCIAL_IMAGE,
             "inLanguage": "en",
         })
         html = layout.substitute(
             asset_version=asset_version,
             canonical=escape(canonical),
             root=root,
-            title=escape(title),
-            description=escape(description),
+            title=escape(page.title),
+            description=escape(page.description),
             image_alt=escape(IMAGE_ALT),
-            social_image=CANONICAL + "social-card.png",
+            social_image=SOCIAL_IMAGE,
             website_schema=schema,
             skip_target="content" if path else "libraries",
             navigation="\n        ".join(links),
@@ -280,11 +288,12 @@ def build(output):
     )
     content["Proof coverage"] = re.sub(legend, r"- **\2**", coverage)
 
-    if sum(counts.values()) != sum(line.startswith("| [") for line in libraries.splitlines()):
+    library_count = sum(counts.values())
+    if library_count != sum(line.startswith("| [") for line in libraries.splitlines()):
         raise ValueError("A library row does not match the GitHub catalog format.")
 
     catalog = Template((SITE / "index.html").read_text(encoding="utf-8")).substitute(
-        library_count=sum(counts.values()),
+        library_count=library_count,
         stacks="".join(draw_stack(name, n, max(counts.values())) for name, n in counts.items()),
         filters=filters,
         categories="\n".join(category_links),
@@ -292,29 +301,40 @@ def build(output):
     )
     # One entry supplies the navigation, page metadata and sitemap for each route.
     pages = {
-        "": ("Libraries", DESCRIPTION, catalog),
-        "start/": (
+        "": Page(
+            "Libraries",
+            "Awesome Rattle — Libraries, Tools & Proof Coverage",
+            f"Browse {library_count} libraries for Anthropic’s Rattle programming language, compare what their proofs cover, "
+            "and find tools, guides, and example programs.",
+            catalog,
+        ),
+        "start/": Page(
             "Start here",
+            "Getting Started with Contracts — Awesome Rattle",
             "Read your first contract, build the Rattle compiler and run an example.",
             resource_index(content["Start here"]),
         ),
-        "tools/": (
+        "tools/": Page(
             "Tools",
+            "Developer Tools — Awesome Rattle",
             "Find a package manager, set up your editor or inspect a failed Rattle proof.",
             resource_index(content["Tools"]),
         ),
-        "examples/": (
+        "examples/": Page(
             "Examples",
+            "Example Programs & Applications — Awesome Rattle",
             "Explore Rattle programs, from a small expression compiler to databases and web applications.",
             resource_index(content["Examples and applications"]),
         ),
-        "proofs/": (
+        "proofs/": Page(
             "Proof guide",
-            "Select a library count to see all the projects with that proof label.",
+            "Library Proof Coverage — Awesome Rattle",
+            "Learn what each proof label means and select a count to see the libraries with that label.",
             f'<div class="proof-guide">{proofs}</div>',
         ),
-        "contribute/": (
+        "contribute/": Page(
             "Contribute",
+            "Contribute to Awesome Rattle",
             "Suggest a project or help keep the Awesome Rattle catalog accurate.",
             contribution_page(content),
         ),
