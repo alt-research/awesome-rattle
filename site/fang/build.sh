@@ -10,8 +10,6 @@ out=$(cd "$1" && pwd)
 cp "$site/index.html" "$site/404.html" "$site/commands.js" "$site/package.svg" \
    "$site/llms.txt" "$site/robots.txt" "$site/sitemap.xml" "$out/"
 cp "$site/../fonts/"* "$out/fonts/"
-cp "$site/../navigation.js" "$assets/fang-social.png" "$out/"
+cp "$site/../navigation.js" "$assets/fang-social.png" \
+   "$assets/fang-horizontal-primary.svg" "$assets/fang-favicon.svg" "$out/"
 cat "$site/../styles.css" "$site/style.css" > "$out/style.css"
-# Use the existing Fang silhouette in the catalog's ink color.
-sed -e '/<rect /d' -e 's/#A8F800/#2148bd/g' -e 's/translate(28 28) scale(0.25)/scale(0.32)/' \
-    "$assets/fang-favicon.svg" > "$out/fang-favicon.svg"

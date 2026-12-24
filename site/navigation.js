@@ -23,7 +23,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// Slide one underline between links. Keep the page label blue throughout.
+// Slide one underline between links. Keep the current page highlighted throughout.
 function indicate(link, animate = true) {
   if (menu.offsetWidth) return;
   nav.classList.toggle("is-moving", animate);
