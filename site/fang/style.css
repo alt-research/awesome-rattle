@@ -1,6 +1,7 @@
 
 /* Align the visible logo with the text, accounting for the SVG padding. */
 .mark img, .wordmark img, .not-found img { display: block; height: auto; margin-left: -5px; }
+.site-link span { padding-top: .125rem; }
 
 .intro {
   display: grid;
@@ -192,6 +193,8 @@ dd { margin: 0; color: var(--body); }
   #questions summary { font-size: 1.125rem; }
 }
 @media (max-width: 36rem) {
+  .site-header .site-link { font-size: 1rem; }
+  .mark img { width: 24vw; }
   footer { display: grid; grid-template-columns: 1fr auto; }
   .wordmark { grid-column: 1 / -1; }
   .fields { grid-template-columns: minmax(0, 1fr); }
@@ -199,6 +202,13 @@ dd { margin: 0; color: var(--body); }
   .library-group h3 { scroll-margin-top: 10rem; }
   .install-line code { font-size: .8125rem; }
   .filters { flex-wrap: wrap; }
+}
+@media (max-width: 27rem) {
+  .site-header .site-link { margin-left: .25rem; padding-inline: .45rem; }
+  .site-link .outbound { display: none; }
+}
+@media (max-width: 23rem) {
+  .mark img { width: 2.25rem; margin-left: -.125rem; }
 }
 @media (max-height: 32rem) {
   .filters { position: static; max-height: none; }

@@ -101,7 +101,6 @@ button, select { cursor: pointer; }
   gap: var(--nav-gap);
 }
 #navigation a { position: relative; gap: .5rem; height: 100%; }
-#navigation a:is(:first-child,:last-child) { margin-left: auto; }
 .nav-icon, .outbound, .menu svg {
   stroke: currentColor;
   stroke-width: 1.75;
@@ -114,37 +113,37 @@ button, select { cursor: pointer; }
   color: var(--pine);
 }
 #navigation a:is([aria-current],:hover,:focus-visible) .nav-icon { color: inherit; }
-#navigation:not(.has-line) [aria-current] { box-shadow: 0 2px var(--pine); }
-#navigation.has-line::after {
-  content: "";
-  position: absolute;
-  inset: auto auto -1px 0;
-  width: 1px;
-  height: 2px;
-  background: var(--pine);
-  transform-origin: left center;
-  transform: translateX(var(--offset)) scaleX(var(--length));
-  pointer-events: none;
-}
-.site-header .github {
-  position: relative;
+.site-header .site-link {
   min-height: 2.25rem;
-  padding-inline: .875rem;
+  padding-inline: .75rem .875rem;
   gap: .5rem;
   background: var(--pine);
   border: 1px solid var(--pine);
   border-radius: .4rem;
   color: var(--paper);
-  font-size: 1rem;
-  font-weight: 600;
+  font: 650 1.125rem/1 var(--sans);
 }
-.outbound { width: .84rem; height: .84rem; color: var(--volt); }
-.site-header .github:is(:hover,:focus-visible) { color: var(--volt); }
+.site-link > :first-child { width: 1.375rem; height: 1.375rem; color: var(--volt); }
+.outbound {
+  width: 1rem;
+  height: 1rem;
+  margin-left: .125rem;
+  stroke-width: 1.65;
+  color: var(--volt);
+}
+.site-header .repo-link {
+  width: 2.75rem;
+  justify-content: center;
+  margin-right: calc(1rem - var(--nav-gap));
+  color: var(--pine);
+  border-radius: 50%;
+}
+.repo-link:is(:hover, :focus-visible) { background: var(--wash); }
 .site-header .menu { display: none; }
 .fields svg { fill: none; stroke: currentColor; stroke-width: 1.65; }
 
 @media (prefers-reduced-motion: no-preference) {
-  #navigation.has-line.is-moving::after { transition: transform 265ms var(--sweep); }
+  #navigation a::before { transition: background-color 150ms ease-out; }
   .site-header a, .nav-icon, .outbound {
     transition: color 150ms, border-color 150ms, transform 220ms var(--sweep);
   }
@@ -152,19 +151,36 @@ button, select { cursor: pointer; }
   .mark:is(:hover,:focus-visible) path:first-child { transform: translateY(-3.5px); }
   .mark:is(:hover,:focus-visible) path:last-child { transform: translateY(3.5px); }
   #navigation a:is(:hover,:focus-visible) .nav-icon { transform: translateY(-2px); }
-  .github:is(:hover,:focus-visible) .outbound { transform: translate(1.5px,-1.5px); }
-  .site-header :is(.github,.mark):active { transform: scale(.97); }
+  .site-link:is(:hover,:focus-visible) .outbound { transform: translateX(2px); }
+  .site-header :is(.repo-link,.site-link,.mark):active { transform: scale(.97); }
 }
 
+@media (width > 58rem) {
+  #navigation { justify-content: center; }
+  .nav-icon { display: none; }
+  #navigation [aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    border-bottom: 2px solid var(--pine);
+  }
+  #navigation a { isolation: isolate; }
+  #navigation a::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc(50% - 1.125rem) -.55rem;
+    border-radius: .35rem;
+  }
+  #navigation a:focus-visible { outline: none; }
+  #navigation a:focus-visible::before { outline: 2px solid var(--pine); }
+  @media (hover: hover) {
+    #navigation a:hover::before { background: var(--wash); }
+  }
+}
 @media (max-width: 70rem) {
   .site-header nav { font-size: 1rem; }
-  .site-header .github { padding-inline: .7rem; }
-  #navigation a { gap: .375rem; }
   .mark span { font-size: 1.7rem; }
-}
-@media (max-width: 64rem) {
-  .github span, .github .outbound { display: none; }
-  .site-header .github { width: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; }
 }
 @media (max-width: 58rem) {
   :root { --header: 3.5rem; }
@@ -195,11 +211,7 @@ button, select { cursor: pointer; }
     border-block: 1px solid var(--rule);
   }
   #navigation a { flex: none; gap: .85rem; height: 3.1rem; }
-  #navigation a:is(:first-child,:last-child) { margin: 0; }
-  #navigation a:last-child { border-top: 1px solid var(--rule); margin-top: .4rem; }
   #navigation [aria-current]::after { content: "✓"; margin-left: auto; }
-  #navigation:not(.has-line) [aria-current] { box-shadow: none; }
-  #navigation.has-line::after { display: none; }
   .menu:not([hidden])[aria-expanded="false"] + #navigation {
     opacity: 0;
     transform: translateY(-.5rem);
@@ -217,13 +229,25 @@ button, select { cursor: pointer; }
     padding: 0;
     border: none;
   }
-  .menu[hidden] + #navigation a { margin: 0; border: none; }
   @media (prefers-reduced-motion: no-preference) {
     #navigation.is-moving { transition: opacity 170ms, transform 240ms var(--sweep), visibility 0s; }
     .menu[aria-expanded="false"] + #navigation.is-moving {
       transition: opacity 120ms, transform 150ms var(--sweep), visibility 0s 150ms;
     }
   }
+}
+
+@media (max-width: 36rem) {
+  .site-header nav { --nav-gap: clamp(0rem, 10vw - 2.5rem, .5rem); }
+  .site-header .menu { width: 2.75rem; justify-content: center; }
+  .site-header .menu span { display: none; }
+  .site-header .repo-link { margin-right: 0; }
+  .site-header .site-link { margin-left: .35rem; padding-inline: .5rem .625rem; gap: .4rem; }
+}
+@media (max-width: 23rem) {
+  .site-link .outbound { display: none; }
+  .site-header .mark { gap: .35rem; }
+  .site-header .mark span { font-size: min(6.25vw, 1.5rem); }
 }
 
 /* The plate and the category index use the same reading order and counts. */

@@ -347,6 +347,8 @@ def build(output):
     write_pages(output, pages, asset_version)
     write_discovery_files(output, content, pages)
     copytree(SITE / "fonts", output / "fonts", dirs_exist_ok=True)
+    logo = SITE.parent / "tools" / "assets" / "fang-icon-reverse.svg"
+    copyfile(logo, output / logo.name)
     for name in (*app_assets, "favicon.png", "social-card.png"):
         copyfile(SITE / name, output / name)
 

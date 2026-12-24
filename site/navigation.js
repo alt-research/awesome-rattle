@@ -6,6 +6,8 @@ menu.hidden = false;
 function toggleMenu(open) {
   if (menu.getAttribute("aria-expanded") === String(open)) return;
   nav.classList.add("is-moving");
+  // Skip the links immediately, even while the mobile menu is fading out.
+  nav.inert = !open;
   menu.setAttribute("aria-expanded", String(open));
 }
 
@@ -23,33 +25,15 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// Slide one underline between links. Keep the current page highlighted throughout.
-function indicate(link, animate = true) {
-  if (menu.offsetWidth) return;
-  nav.classList.toggle("is-moving", animate);
-  nav.style.setProperty("--offset", link.offsetLeft + "px");
-  nav.style.setProperty("--length", link.offsetWidth);
-  nav.classList.add("has-line");
-}
-
-for (const link of nav.querySelectorAll("a")) {
-  link.addEventListener("pointerenter", () => indicate(link));
-  link.addEventListener("focus", () => indicate(link));
-}
-nav.addEventListener("pointerleave", () => indicate(nav.querySelector(":focus-visible") || current));
-nav.addEventListener("focusout", (event) => {
-  if (!nav.contains(event.relatedTarget)) indicate(current);
-});
-
 // Never animate the initial layout, a breakpoint change or a restored page.
-function positionNavigation() {
+function resetMenu() {
   nav.classList.remove("is-moving");
+  nav.inert = Boolean(menu.offsetWidth);
   menu.setAttribute("aria-expanded", "false");
-  indicate(current, false);
 }
-new ResizeObserver(positionNavigation).observe(nav);
-window.addEventListener("pageshow", positionNavigation);
-positionNavigation();
+new ResizeObserver(resetMenu).observe(nav);
+window.addEventListener("pageshow", resetMenu);
+resetMenu();
 
 // Single-page guides mark a location instead of a separate page.
 if (current.getAttribute("aria-current") === "location") {
@@ -65,7 +49,6 @@ if (current.getAttribute("aria-current") === "location") {
     current.removeAttribute("aria-current");
     current = next;
     current.setAttribute("aria-current", "location");
-    indicate(current);
   }
   window.addEventListener("scroll", trackSection, { passive: true });
   new ResizeObserver(trackSection).observe(document.body);
