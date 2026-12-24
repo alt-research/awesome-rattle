@@ -52,8 +52,14 @@ jobs:
           sha256sum -c fang-linux-amd64.sha256 rattle-pkg-linux-amd64.sha256
           ./fang-linux-amd64 --help | grep '^usage: fang '
           ./rattle-pkg-linux-amd64 --help | grep '^usage: rattle-pkg '
-      - name: Build the standalone Fang site
+      - name: Build the standalone Fang site and check asset versions
         run: |
           sh site/fang/build.sh "$RUNNER_TEMP/fang-site"
-          test -s "$RUNNER_TEMP/fang-site/index.html"
-          test -s "$RUNNER_TEMP/fang-site/fang-favicon.svg"
+          cd "$RUNNER_TEMP/fang-site"
+          test -s fang-favicon.svg
+          assets=(style.css navigation.js dropdown.js commands.js)
+          version=$(cat "${assets[@]}" | sha256sum | cut -c1-12)
+          for asset in "${assets[@]}"; do
+            grep -Fq "\"./$asset?v=$version\"" index.html
+          done
+          grep -Fq "\"/style.css?v=$version\"" 404.html
