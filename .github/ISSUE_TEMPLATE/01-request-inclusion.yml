@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use the project name in the issue title. Check the [catalog](https://rattle.to/) and [open requests](https://github.com/alt-research/awesome-rattle/issues?q=is%3Aissue+is%3Aopen+label%3Ainclusion-request) for duplicates.
+        Use the project name in the issue title. Read [what qualifies](https://github.com/alt-research/awesome-rattle/blob/master/CONTRIBUTING.md#what-qualifies) and check the [catalog](https://rattle.to/) and [open requests](https://github.com/alt-research/awesome-rattle/issues?q=is%3Aissue+is%3Aopen+label%3Ainclusion-request) for duplicates.
   - type: input
     id: upstream
     attributes:
@@ -31,14 +31,14 @@ body:
     id: use
     attributes:
       label: What does it do?
-      description: Explain how it uses Rattle or AnTT and when a reader would use it. Mention the closest library category if you know it.
+      description: Describe a concrete use case, how the project uses or supports Rattle or AnTT, and what it adds beyond existing listings.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: References and limits
-      description: Link to the relevant docs, a demo, or proof notes. If the project claims proofs, describe what is proved and what is covered by tests. Mention any known limitations.
+      description: Link to setup instructions and a working example, or to a complete learning resource. For proof claims, link the notes at the relevant revision and distinguish proofs, tests, and limitations.
     validations:
       required: true
   - type: input

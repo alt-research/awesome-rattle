@@ -10,6 +10,17 @@ Planning a port? [Find an open library and claim it](REWRITES.md) before startin
 2. Open an [inclusion request](https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml) with the upstream link, its use case, and supporting references. Include the commit or release and proof scope if you know them.
 3. A maintainer reviews the request and checks the sources before adding the project. Use the issue to discuss the listing and record any follow-up.
 
+### What qualifies
+
+Each entry should solve a specific problem for a Rattle user or teach something they can apply.
+
+- **Relevant to Rattle or AnTT.** Point to the source or documentation that shows how the project uses them or supports their tooling.
+- **Distinct value.** Explain what readers gain beyond existing listings. A fork needs a substantial new capability, with evidence, to warrant a separate entry. Use a correction request to update an existing listing.
+- **Ready to use or study.** For software, link public source, a license, setup instructions, and a working example. For a learning resource, link to a complete explanation or example readers can follow.
+- **Claims backed by evidence.** Tie proof claims to the relevant revision and proof notes. Identify what was proved, what was tested, and any important limits.
+
+Research previews and small examples qualify when they demonstrate something useful and document their scope.
+
 ## Prepare a catalog pull request
 
 1. Link the inclusion issue if one exists. For a new repository, record the [source review](#review-a-new-repository) before merging.
@@ -20,7 +31,7 @@ Planning a port? [Find an open library and claim it](REWRITES.md) before startin
 
 ## Review a new repository
 
-A maintainer should review every new repository before merge. Record the source link, the commit or tag reviewed, and any outstanding concern in the pull request.
+A maintainer checks the [inclusion criteria](#what-qualifies) and reviews every new repository before merge. Record the source link, the commit or tag reviewed, and any outstanding concern in the pull request.
 
 1. Confirm that the link leads to the maintainer’s upstream project. Check the owner, fork status, recent history, and links from the project’s official documentation. Use a direct GitHub repository URL for each library.
 2. Inspect the public source and license. Read the dependency manifests, install scripts, and workflows as text. Check whether any advertised release can be traced to the source.
