@@ -57,9 +57,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 - [Expression compiler](https://github.com/anthropics/rattle/blob/main/rattle/examples/exprc/README.md) — A small official example that proves compilation to x86 preserves the meaning of source expressions.
 - [Zlib compression](https://github.com/anthropics/rattle/blob/main/rattle/examples/zlib/README.md) — An official example of proving compression and decompression against a format specification.
 - [discv5-rattle](https://github.com/jiayaoqijia/discv5-rattle) — Ethereum node discovery with proofs that the executable avoids panics and undefined behavior. Protocol compatibility is tested against specification vectors and other clients.
-- [eth-cl-rattle](https://github.com/jiayaoqijia/eth-cl-rattle) — Ethereum consensus rules, proved free of panics and undefined behavior. Agreement with Ethereum’s specification is tested, not proved.
-- [eth-rattle](https://github.com/jiayaoqijia/eth-rattle) — Ethereum execution prototype with proofs scoped to absence of undefined behavior.
-- [evm-rattle](https://github.com/jiayaoqijia/evm-rattle) — Ethereum Virtual Machine whose opcodes are proved to follow a written specification. Its pairing and BLS12-381 contracts are tested, not proved.
+- [eth-cl-rattle](https://github.com/alt-research/eth-cl-rattle) — Ethereum consensus rules, proved free of panics and undefined behavior. Agreement with Ethereum’s specification is tested, not proved.
+- [eth-rattle](https://github.com/alt-research/eth-rattle) — Ethereum execution prototype with proofs scoped to absence of undefined behavior.
+- [evm-rattle](https://github.com/alt-research/evm-rattle) — Ethereum Virtual Machine whose opcodes are proved to follow a written specification. Its pairing and BLS12-381 contracts are tested, not proved.
 - [Keratine](https://github.com/benelog/keratine) — Web framework written in Rattle, with routing, templates, and database adapters.
 - [LemmaDB](https://github.com/reachjalil/lemmadb) — Research database with a PostgreSQL-compatible protocol, checked Rattle engine contracts, and tests for SQL, storage, and networking.
 - [llm.rattle](https://github.com/bruce3401/llm.rattle) — Small Llama inference engine with memory-safety proofs and a proved INT8 dot-product routine.
@@ -91,7 +91,7 @@ See the [upstream proof notes](PROOF_SOURCES.md) for the evidence behind these l
 
 | Library | Proof | Details |
 | --- | --- | --- |
-| [leanVM-rattle](https://github.com/jiayaoqijia/leanVM-rattle) | 🔴&nbsp;Memory | Ethereum’s leanVM for post-quantum signature aggregation. Agreement is tested. <!-- site-details: Port of Ethereum’s leanVM stack for aggregating post-quantum signatures. Agreement with leanVM is tested, not proved. --> |
+| [leanVM-rattle](https://github.com/alt-research/leanVM-rattle) | 🔴&nbsp;Memory | Ethereum’s leanVM for post-quantum signature aggregation. Agreement is tested. <!-- site-details: Port of Ethereum’s leanVM stack for aggregating post-quantum signatures. Agreement with leanVM is tested, not proved. --> |
 | [pqc-rattle](https://github.com/jiayaoqijia/pqc-rattle) | 🔴&nbsp;Memory | Post-quantum key encapsulation and signatures. Proofs cover memory safety. <!-- site-details: Post-quantum key encapsulation and signatures, including ML-KEM, ML-DSA, and SLH-DSA. What the schemes compute is tested, not proved. --> |
 
 ### Cryptography and randomness
