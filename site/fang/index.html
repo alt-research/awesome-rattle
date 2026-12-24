@@ -68,6 +68,7 @@
   <link rel="preload" href="./fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <script src="./navigation.js" defer></script>
+  <script src="./dropdown.js" defer></script>
   <script src="./commands.js" defer></script>
 </head>
 <body id="top">
@@ -75,13 +76,16 @@
   <header class="site-header">
     <nav class="wrap" aria-label="Main navigation">
       <a class="mark" href="#top" aria-label="Fang home">
-        <img src="./fang-horizontal-primary.svg" width="140" height="45" alt="Fang">
+        <picture>
+          <source media="(max-width: 23rem)" srcset="./fang-icon-primary.svg">
+          <img src="./fang-horizontal-primary.svg" width="140" height="45" alt="Fang">
+        </picture>
       </a>
-      <button type="button" class="menu" aria-controls="navigation" aria-expanded="false" hidden>
+      <button type="button" class="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false" hidden>
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
           <path d="M2 6.5h16"/><path d="M2 13.5h16"/>
         </svg>
-        Menu
+        <span>Menu</span>
       </button>
       <div id="navigation">
         <a href="#install" aria-current="location">
@@ -96,18 +100,21 @@
           <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1-1.5 2.4m0 3h.01"/></svg>
           FAQ
         </a>
-        <a href="https://rattle.to/">
-          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16h4V4zM3 8h4M10.5 3v17M14 5l4-1 4 15-4 1zM15 9l4-1"/></svg>
-          Awesome Rattle <span aria-hidden="true">↗</span>
-        </a>
       </div>
-      <a class="github" href="https://github.com/alt-research/awesome-rattle/tree/master/tools" aria-label="Fang on GitHub">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <a class="repo-link" href="https://github.com/alt-research/awesome-rattle/tree/master/tools" aria-label="Fang on GitHub" title="Fang on GitHub">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
           <path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.25.8-.57v-2.25c-3.25.71-3.94-1.4-3.94-1.4-.54-1.35-1.3-1.7-1.3-1.7-1.06-.74.08-.72.08-.72 1.17.08 1.79 1.21 1.79 1.21 1.04 1.8 2.73 1.28 3.4.98.11-.75.41-1.27.75-1.56-2.6-.29-5.33-1.3-5.33-5.79 0-1.28.46-2.33 1.21-3.15-.12-.3-.52-1.49.12-3.1 0 0 .99-.32 3.22 1.2A11 11 0 0 1 12 6.16a11 11 0 0 1 2.91.39c2.24-1.52 3.22-1.2 3.22-1.2.64 1.61.24 2.8.12 3.1.75.82 1.2 1.87 1.2 3.15 0 4.5-2.73 5.5-5.34 5.79.42.36.8 1.07.8 2.17v3.27c0 .32.21.68.81.57A11.7 11.7 0 0 0 12 .6Z"/>
         </svg>
-        <span>GitHub</span>
-        <svg class="outbound" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M3.2 12.8 12.8 3.2M4.3 3.2h8.5v8.5"/>
+      </a>
+      <a class="site-link" href="https://rattle.to/">
+        <svg width="22" height="22" viewBox="0 0 38 38" fill="currentColor" aria-hidden="true">
+          <path d="M1 11 22 3l15 7-21 8z"/>
+          <path d="M1 16l15 7 21-8v4l-21 8-15-7z"/>
+          <path d="M1 25l15 7 21-8v3l-21 8-15-7z"/>
+        </svg>
+        <span>Awesome Rattle</span>
+        <svg class="outbound" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M1.5 8H14M9.5 3.5Q11 6.5 14 8q-3 1.5-4.5 4.5"/>
         </svg>
       </a>
     </nav>
@@ -115,13 +122,13 @@
   <main class="wrap" id="content">
     <section class="intro" id="install" aria-labelledby="title">
       <div>
-        <h1 id="title">Package manager<br> for <i>Rattle</i></h1>
+        <h1 id="title"><i>Package manager</i><br> for Rattle</h1>
         <p class="lead">Use Fang to find libraries, see what their proofs cover, and pin exact revisions in Bazel from the command line.</p>
         <div class="install-line">
           <span aria-hidden="true">$</span>
           <code id="install-command">go install github.com/<wbr>alt-research/<wbr>awesome-rattle/<wbr>cmd/fang@master</code>
         </div>
-        <p class="requirements">Linux or macOS <span>·</span> Go 1.23+ <span>·</span> Python 3.10+</p>
+        <p class="requirements">Requires Go&nbsp;1.23+ and Python&nbsp;3.10+ on Linux or macOS.</p>
         <details class="notes">
           <summary>Verify installation</summary>
           <p>Run <code>fang --version</code>. If your shell can’t find Fang, add Go’s bin directory to your <code>PATH</code>. To update Fang, run the install command again.</p>
@@ -146,9 +153,12 @@
               <input type="search" aria-label="Search commands" placeholder="Search commands" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
               <kbd aria-hidden="true">/</kbd>
             </label>
-            <label class="select category">
-              <select aria-label="Filter commands by task"></select>
-            </label>
+            <div class="dropdown category">
+              <button class="select" type="button" id="task-filter">
+                <span class="visually-hidden">Filter commands by task</span>
+                <span class="select-value"></span>
+              </button>
+            </div>
           </div>
           <p class="visually-hidden" id="results" role="status"></p>
         </div>
@@ -225,7 +235,7 @@
       <button type="button" class="copy">
         <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
           <g><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></g>
-          <path class="check" d="m4 12 5 5L20 6"/>
+          <path class="check" pathLength="1" d="m4 12 5 5L20 6"/>
         </svg>
       </button>
     </template>

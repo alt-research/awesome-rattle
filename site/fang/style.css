@@ -1,6 +1,7 @@
 
 /* Align the visible logo with the text, accounting for the SVG padding. */
 .mark img, .wordmark img, .not-found img { display: block; height: auto; margin-left: -5px; }
+.site-link span { padding-top: .125rem; }
 
 .intro {
   display: grid;
@@ -10,7 +11,7 @@
   padding-block: clamp(2rem, 3.4vw, 3.5rem);
   border-bottom: 1px solid var(--ink);
 }
-.intro h1 { line-height: .95; letter-spacing: -.045em; }
+.intro h1 { line-height: .95; letter-spacing: -.035em; }
 .lead {
   max-width: 51ch;
   margin-block: 1.25rem 1.65rem;
@@ -45,8 +46,7 @@ code {
   user-select: all;
 }
 .requirements, .notes { font-size: 1rem; }
-.requirements { color: var(--body); margin-top: .8rem; }
-.requirements span { margin-inline: .28em; color: var(--muted); }
+.requirements { color: var(--body); margin-top: .8rem; text-wrap: balance; }
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 .notes summary {
@@ -67,6 +67,14 @@ summary::-webkit-details-marker { display: none; }
 }
 .notes[open] summary::after { transform: translateY(.1em) rotate(225deg); }
 details p { color: var(--body); max-width: 68ch; text-wrap: pretty; }
+.notes p {
+  max-width: none;
+  margin-top: .35rem;
+  padding: .75rem 1rem;
+  border-radius: .35rem;
+  background: var(--wash);
+}
+.notes code { color: var(--pine); font-weight: 600; }
 
 h2 { font: 400 clamp(2rem, 2.7vw, 2.5rem)/1.15 var(--serif); letter-spacing: -.04em; }
 /* Keep the command index in place when a search returns only a few rows. */
@@ -117,17 +125,33 @@ dd { margin: 0; color: var(--body); }
   width: 2.65rem;
   height: 2.65rem;
   border-radius: .25rem;
+  -webkit-tap-highlight-color: transparent;
   color: var(--muted);
 }
 .copy svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
-.copy:is(:hover,:focus-visible), .copy[data-message] { background: var(--wash); color: var(--pine); }
-.copy:not(.copied) .check, .copied g { display: none; }
+.copy:is(:active, :focus-visible, .copied, [data-error]) { background: var(--wash); color: var(--pine); }
+.copy .check { opacity: 0; stroke-width: 2.3; stroke-dasharray: 1; }
+.copied g { opacity: 0; }
+.copied .check { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .copy { transition: background-color 140ms ease-out; }
+  .copy g, .copy .check { transition: opacity 100ms ease-out; }
+  .copied .check { animation: draw-check 200ms ease-out; }
+  @keyframes draw-check {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
 .install-line .copy { background: var(--volt); color: var(--pine); outline-color: var(--volt); }
-.install-line .copy:is(:hover,:focus-visible) { background: var(--paper); }
-.copy[data-message]::after {
-  content: attr(data-message);
+.install-line .copy:not(.copied):is(:active, :focus-visible) { background: var(--paper); }
+@media (hover: hover) {
+  .library-group .copy:hover { background: var(--wash); color: var(--pine); }
+  .install-line .copy:not(.copied):hover { background: var(--paper); }
+}
+.copy[data-error]::after {
+  content: attr(data-error);
   position: absolute;
-  bottom: calc(100% + .35rem);
+  bottom: calc(100% + .85rem);
   right: 0;
   white-space: nowrap;
   padding: .3rem .65rem;
@@ -171,6 +195,7 @@ dd { margin: 0; color: var(--body); }
   #catalog-controls { padding-top: .5rem; }
   .fields { grid-template-columns: minmax(0, 1fr) minmax(11rem, 32%); }
   .fields .search { grid-column: auto; height: 2.75rem; }
+  .category .select-menu { left: auto; right: 0; }
   .library-group h3 { scroll-margin-top: 6rem; }
 }
 @media (max-width: 58rem) {
@@ -192,14 +217,22 @@ dd { margin: 0; color: var(--body); }
   #questions summary { font-size: 1.125rem; }
 }
 @media (max-width: 36rem) {
+  .site-header .site-link { font-size: 1rem; }
+  .mark img { width: 24vw; }
   footer { display: grid; grid-template-columns: 1fr auto; }
   .wordmark { grid-column: 1 / -1; }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .fields .category { grid-column: auto; }
   .library-group h3 { scroll-margin-top: 10rem; }
-  .requirements span { margin-inline: .1em; }
   .install-line code { font-size: .8125rem; }
   .filters { flex-wrap: wrap; }
+}
+@media (max-width: 27rem) {
+  .site-header .site-link { margin-left: .25rem; padding-inline: .45rem; }
+  .site-link .outbound { display: none; }
+}
+@media (max-width: 23rem) {
+  .mark img { width: 2.25rem; margin-left: -.125rem; }
 }
 @media (max-height: 32rem) {
   .filters { position: static; max-height: none; }

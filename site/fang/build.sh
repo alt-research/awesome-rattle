@@ -10,6 +10,6 @@ out=$(cd "$1" && pwd)
 cp "$site/index.html" "$site/404.html" "$site/commands.js" "$site/package.svg" \
    "$site/llms.txt" "$site/robots.txt" "$site/sitemap.xml" "$out/"
 cp "$site/../fonts/"* "$out/fonts/"
-cp "$site/../navigation.js" "$assets/fang-social.png" \
-   "$assets/fang-horizontal-primary.svg" "$assets/fang-favicon.svg" "$out/"
+cp "$site/../navigation.js" "$site/../dropdown.js" "$assets/fang-social.png" \
+   "$assets/fang-horizontal-primary.svg" "$assets/fang-icon-primary.svg" "$assets/fang-favicon.svg" "$out/"
 cat "$site/../styles.css" "$site/style.css" > "$out/style.css"

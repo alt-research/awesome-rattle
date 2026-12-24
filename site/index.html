@@ -49,22 +49,27 @@
               <input id="library-query" type="search" aria-label="Search libraries" placeholder="Search by name, purpose, or category" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
               <kbd aria-hidden="true">/</kbd>
             </label>
-            <label class="select category">
-              <select id="category-filter" aria-label="Category"></select>
-            </label>
-            <label class="select proof">
-              <select id="proof-filter" aria-label="Proof scope"><option value="">All scopes</option></select>
-            </label>
-            <label class="select order">
-              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                <path d="M1 4h16M1 9h11M1 14h6"/>
-              </svg>
-              <select id="order" aria-label="Order libraries">
-                <option value="category">By category</option>
-                <option value="proof">By proof scope</option>
-                <option value="name">By name</option>
-              </select>
-            </label>
+            <div class="dropdown category">
+              <button class="select" type="button" id="category-filter">
+                <span class="visually-hidden">Category</span>
+                <span class="select-value"></span>
+              </button>
+            </div>
+            <div class="dropdown proof">
+              <button class="select" type="button" id="proof-filter">
+                <span class="visually-hidden">Proof scope</span>
+                <span class="select-value"></span>
+              </button>
+            </div>
+            <div class="dropdown order">
+              <button class="select" type="button" id="order">
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M1 4h16M1 9h11M1 14h6"/>
+                </svg>
+                <span class="visually-hidden">Order libraries</span>
+                <span class="select-value" id="order-label"></span>
+              </button>
+            </div>
           </div>
           <div class="summary">
             <p id="library-status" role="status"></p>

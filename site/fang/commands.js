@@ -6,13 +6,14 @@ const groups = [...document.querySelectorAll(".library-group")].map(section => (
 }));
 const search = document.querySelector(".search input");
 const categories = document.querySelector("#groups");
-const select = document.querySelector(".category select");
+const select = document.querySelector("#task-filter");
 const results = document.querySelector("#results");
 const empty = document.querySelector("#empty");
 const commandIndex = document.querySelector("#commands");
 const controls = document.querySelector("#catalog-controls");
 
 function filter(event) {
+  syncTaskFilter();
   const terms = search.value.trim().toLowerCase().split(/\s+/);
   let count = 0;
   for (const { section, name, rows } of groups) {
@@ -48,11 +49,13 @@ function addFilter(label, value, count) {
     filter(event);
   });
   categories.append(button);
-  select.add(new Option(label, value));
 }
 
 addFilter("All commands", "", groups.reduce((sum, group) => sum + group.rows.length, 0));
 for (const { name, rows } of groups) addFilter(name, name, rows.length);
+const syncTaskFilter = setupDropdown(select, [...categories.children].map(button => [
+  button.value, button.firstChild.textContent,
+]));
 controls.hidden = categories.hidden = false;
 search.addEventListener("input", filter);
 select.addEventListener("change", filter);
@@ -76,24 +79,23 @@ for (const code of document.querySelectorAll("#install-command, dt code")) {
   const button = template.content.firstElementChild.cloneNode(true);
   const label = code.id ? "Copy install command" : "Copy " + code.textContent;
   button.setAttribute("aria-label", label);
-  button.title = label;
   let timer;
   button.addEventListener("click", async () => {
+    clearTimeout(timer);
+    button.classList.remove("copied");
+    delete button.dataset.error;
+    copyStatus.textContent = "";
     try {
       await navigator.clipboard.writeText(code.textContent);
       button.classList.add("copied");
-      button.dataset.message = "Copied";
+      copyStatus.textContent = "Copied " + code.textContent;
+      timer = setTimeout(() => button.classList.remove("copied"), 1000);
     } catch {
       window.getSelection().selectAllChildren(code);
-      button.classList.remove("copied");
-      button.dataset.message = "Text selected. Copy manually.";
+      button.dataset.error = "Text selected. Copy manually.";
+      copyStatus.textContent = button.dataset.error + " " + code.textContent;
+      timer = setTimeout(() => { delete button.dataset.error; }, 3000);
     }
-    copyStatus.textContent = button.dataset.message + " " + code.textContent;
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      button.classList.remove("copied");
-      delete button.dataset.message;
-    }, 2000);
   });
   code.parentElement.append(button);
 }

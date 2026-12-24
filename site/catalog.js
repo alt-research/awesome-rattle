@@ -46,17 +46,23 @@ const entries = groups.flatMap((group) => [...group.body.rows].map((row) => {
   return { row, group, name, scope, text };
 }));
 
-category.add(new Option(links[0].firstChild.textContent, ""));
-for (const group of groups) category.add(new Option(group.name, group.id));
-for (const button of scopes) proof.add(new Option(button.value, button.value));
-
+const compact = matchMedia("(max-width: 32rem)");
+const categoryIds = links.map((link, index) => index ? link.hash.slice(1) : "");
+const syncDropdowns = [
+  setupDropdown(category, links.map((link, index) => [categoryIds[index], link.firstChild.textContent])),
+  setupDropdown(proof, [["", "All scopes"], ...scopes.map((button) => [button.value])]),
+  setupDropdown(order, [
+    ["category", "By category"],
+    ["proof", "By proof scope", "By proof"],
+    ["name", "By name"],
+  ]),
+];
 const controls = { q: query, category, proof, order };
 
 function restoreView() {
   const params = new URLSearchParams(location.search);
   for (const [key, field] of Object.entries(controls)) {
     field.value = params.get(key) || "";
-    if (field !== query && field.selectedIndex < 0) field.selectedIndex = 0;
   }
   // A bookmarked category can start beyond the first page of the full catalog.
   const target = groups.find((group) => location.hash === "#" + group.id);
@@ -189,6 +195,7 @@ function renderGroups(matches) {
 }
 
 function filterLibraries(requestedPage = 1) {
+  for (const sync of syncDropdowns) sync();
   const terms = query.value.toLowerCase().split(/\s+/).filter(Boolean);
   const totals = new Map();
   const increment = (key) => totals.set(key, (totals.get(key) || 0) + 1);
@@ -206,7 +213,7 @@ function filterLibraries(requestedPage = 1) {
   });
 
   links.forEach((link, index) => {
-    const id = category.options[index].value;
+    const id = categoryIds[index];
     link.setAttribute("aria-current", String(id === category.value));
     link.querySelector("span").textContent = totals.get(id) || 0;
   });
@@ -243,7 +250,7 @@ function update() {
 links.forEach((link, index) => link.addEventListener("click", (event) => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  category.selectedIndex = index;
+  category.value = categoryIds[index];
   update();
 }));
 for (const stack of document.querySelectorAll(".stacks a")) {
@@ -264,7 +271,7 @@ for (const button of scopes) {
   });
 }
 query.addEventListener("input", update);
-for (const control of [proof, category, order]) control.addEventListener("change", update);
+for (const trigger of [category, proof, order]) trigger.addEventListener("change", update);
 reset.addEventListener("click", () => {
   category.value = proof.value = query.value = "";
   update();
@@ -279,16 +286,13 @@ document.addEventListener("keydown", (event) => {
   query.focus({ preventScroll: true });
 });
 
-const compact = matchMedia("(max-width: 32rem)");
 const placeholder = query.placeholder;
-const proofOrder = order.querySelector('[value="proof"]');
-const proofOrderLabel = proofOrder.text;
-function updateFieldLabels() {
-  proofOrder.text = compact.matches ? "By proof" : proofOrderLabel;
+function updatePlaceholder() {
   query.placeholder = compact.matches ? "Search libraries" : placeholder;
 }
-compact.addEventListener("change", updateFieldLabels);
-updateFieldLabels();
+compact.addEventListener("change", updatePlaceholder);
+updatePlaceholder();
+
 restoreView();
 document.querySelector("#catalog-controls").hidden = false;
 document.querySelector(".proof-filters").hidden = false;

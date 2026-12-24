@@ -12,10 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="https://fang.rattle.to/"><strong>Website</strong></a>
-  &nbsp;·&nbsp; <a href="#install-fang">Install</a>
-  &nbsp;·&nbsp; <a href="#create-build-and-run">Build</a>
-  &nbsp;·&nbsp; <a href="#read-only-mcp-server">MCP</a>
+  <a href="https://fang.rattle.to/"><strong>Website</strong></a>&emsp;
+  <a href="#install-fang">Install</a>&emsp;
+  <a href="#create-build-and-run">Build</a>&emsp;
+  <a href="#read-only-mcp-server">MCP</a>
 </p>
 
 <p align="center">
