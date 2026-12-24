@@ -7,9 +7,16 @@ site=$(cd "$(dirname "$0")" && pwd)
 assets="$site/../../tools/assets"
 mkdir -p "$1/fonts"
 out=$(cd "$1" && pwd)
-cp "$site/index.html" "$site/404.html" "$site/commands.js" "$site/package.svg" \
+cp "$site/commands.js" "$site/package.svg" \
    "$site/llms.txt" "$site/robots.txt" "$site/sitemap.xml" "$out/"
 cp "$site/../fonts/"* "$out/fonts/"
 cp "$site/../navigation.js" "$site/../dropdown.js" "$assets/fang-social.png" \
    "$assets/fang-horizontal-primary.svg" "$assets/fang-icon-primary.svg" "$assets/fang-favicon.svg" "$out/"
 cat "$site/../styles.css" "$site/style.css" > "$out/style.css"
+
+# Match the catalog's 12-character SHA-256 version across the deployed CSS and JS.
+digest=$(cat "$out/style.css" "$out/navigation.js" "$out/dropdown.js" "$out/commands.js" | sha256sum)
+asset_version=$(printf '%.12s' "$digest")
+for page in index.html 404.html; do
+  sed "s/__ASSET_VERSION__/$asset_version/g" "$site/$page" > "$out/$page"
+done
