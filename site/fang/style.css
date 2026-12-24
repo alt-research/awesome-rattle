@@ -11,7 +11,7 @@
   padding-block: clamp(2rem, 3.4vw, 3.5rem);
   border-bottom: 1px solid var(--ink);
 }
-.intro h1 { line-height: .95; letter-spacing: -.045em; }
+.intro h1 { line-height: .95; letter-spacing: -.035em; }
 .lead {
   max-width: 51ch;
   margin-block: 1.25rem 1.65rem;
@@ -67,6 +67,14 @@ summary::-webkit-details-marker { display: none; }
 }
 .notes[open] summary::after { transform: translateY(.1em) rotate(225deg); }
 details p { color: var(--body); max-width: 68ch; text-wrap: pretty; }
+.notes p {
+  max-width: none;
+  margin-top: .35rem;
+  padding: .75rem 1rem;
+  border-radius: .35rem;
+  background: var(--wash);
+}
+.notes code { color: var(--pine); font-weight: 600; }
 
 h2 { font: 400 clamp(2rem, 2.7vw, 2.5rem)/1.15 var(--serif); letter-spacing: -.04em; }
 /* Keep the command index in place when a search returns only a few rows. */
@@ -117,17 +125,33 @@ dd { margin: 0; color: var(--body); }
   width: 2.65rem;
   height: 2.65rem;
   border-radius: .25rem;
+  -webkit-tap-highlight-color: transparent;
   color: var(--muted);
 }
 .copy svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
-.copy:is(:hover,:focus-visible), .copy[data-message] { background: var(--wash); color: var(--pine); }
-.copy:not(.copied) .check, .copied g { display: none; }
+.copy:is(:active, :focus-visible, .copied, [data-error]) { background: var(--wash); color: var(--pine); }
+.copy .check { opacity: 0; stroke-width: 2.3; stroke-dasharray: 1; }
+.copied g { opacity: 0; }
+.copied .check { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .copy { transition: background-color 140ms ease-out; }
+  .copy g, .copy .check { transition: opacity 100ms ease-out; }
+  .copied .check { animation: draw-check 200ms ease-out; }
+  @keyframes draw-check {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
 .install-line .copy { background: var(--volt); color: var(--pine); outline-color: var(--volt); }
-.install-line .copy:is(:hover,:focus-visible) { background: var(--paper); }
-.copy[data-message]::after {
-  content: attr(data-message);
+.install-line .copy:not(.copied):is(:active, :focus-visible) { background: var(--paper); }
+@media (hover: hover) {
+  .library-group .copy:hover { background: var(--wash); color: var(--pine); }
+  .install-line .copy:not(.copied):hover { background: var(--paper); }
+}
+.copy[data-error]::after {
+  content: attr(data-error);
   position: absolute;
-  bottom: calc(100% + .35rem);
+  bottom: calc(100% + .85rem);
   right: 0;
   white-space: nowrap;
   padding: .3rem .65rem;

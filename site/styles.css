@@ -265,7 +265,7 @@ h1 {
   margin-left: -.02em;
 }
 .masthead h1 { margin-left: .045em; letter-spacing: -.035em; }
-.masthead h1 i { letter-spacing: -.043em; }
+h1 i { letter-spacing: -.043em; }
 .masthead p {
   margin-top: 1rem;
   font: 400 clamp(1.0625rem, 1.5vw, 1.25rem)/1.5 var(--sans);
