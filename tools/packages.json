@@ -365,8 +365,8 @@
   },
   "fatfs-rattle": {
     "module": "fatfs_rattle",
-    "revision": "4a33823b9c3c1b4260ae0085177eaa4eec9f6005",
-    "skill_sha256": "1f333277169e6bfaf291f25da3ce97614f71865d4d50b0af144b85a0b1e2e86b",
+    "revision": "ba3e5505ddf7356deffcef2d62c848904d1defea",
+    "skill_sha256": "05229e94fd45c6dcc7cf531a052ab7fb380c74baf7ca12acd91236f84e09d261",
     "target": "//fatfs:fatfs",
     "url": "https://github.com/jiayaoqijia/fatfs-rattle"
   },
