@@ -133,7 +133,7 @@ def draw_stack(title, count, tallest):
         f'<use href="#shadow" y="166"/>{"".join(sheets)}'
         f'<text x="47" y="{top - 36:.2f}">{count}</text></svg>'
         f'<span class="stack-caption" aria-hidden="true">{escape(title)}'
-        f'<small>{quantity}</small></span></a>'
+        f'<small>({quantity})</small></span></a>'
     )
 
 

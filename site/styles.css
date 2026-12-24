@@ -282,18 +282,18 @@ h1 {
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: .65rem;
+  gap: .3em;
   color: var(--ink);
   font: 500 clamp(.875rem, 1.2vw, 1rem)/1.4 var(--sans);
   opacity: var(--spread);
   pointer-events: none;
 }
 .stack-caption small {
-  color: var(--pine);
+  color: var(--muted);
   font-size: inherit;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.stack-caption small::before { content: "·"; color: var(--muted); margin-right: .65rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .stacks .leaf, .stacks text {

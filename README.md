@@ -8,7 +8,11 @@
   <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-151_of_211-1a7f37" alt="Core behavior proved in 151 of 211 libraries"></a>
 </p>
 
-<p align="center"><a href="https://rattle.to/">Browse the website</a> · <a href="REWRITES.md">Library rewrite tracker</a> · <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a></p>
+<p align="center">
+  <a href="https://rattle.to/">Browse the website</a>&emsp;
+  <a href="REWRITES.md">Library rewrite tracker</a>&emsp;
+  <a href="https://github.com/alt-research/awesome-rattle/issues/new?template=01-request-inclusion.yml">Request project inclusion</a>
+</p>
 
 ## Contents
 
