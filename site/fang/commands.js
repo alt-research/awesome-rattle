@@ -6,13 +6,14 @@ const groups = [...document.querySelectorAll(".library-group")].map(section => (
 }));
 const search = document.querySelector(".search input");
 const categories = document.querySelector("#groups");
-const select = document.querySelector(".category select");
+const select = document.querySelector("#task-filter");
 const results = document.querySelector("#results");
 const empty = document.querySelector("#empty");
 const commandIndex = document.querySelector("#commands");
 const controls = document.querySelector("#catalog-controls");
 
 function filter(event) {
+  syncTaskFilter();
   const terms = search.value.trim().toLowerCase().split(/\s+/);
   let count = 0;
   for (const { section, name, rows } of groups) {
@@ -48,11 +49,13 @@ function addFilter(label, value, count) {
     filter(event);
   });
   categories.append(button);
-  select.add(new Option(label, value));
 }
 
 addFilter("All commands", "", groups.reduce((sum, group) => sum + group.rows.length, 0));
 for (const { name, rows } of groups) addFilter(name, name, rows.length);
+const syncTaskFilter = setupDropdown(select, [...categories.children].map(button => [
+  button.value, button.firstChild.textContent,
+]));
 controls.hidden = categories.hidden = false;
 search.addEventListener("input", filter);
 select.addEventListener("change", filter);

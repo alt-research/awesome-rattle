@@ -68,6 +68,7 @@
   <link rel="preload" href="./fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./style.css">
   <script src="./navigation.js" defer></script>
+  <script src="./dropdown.js" defer></script>
   <script src="./commands.js" defer></script>
 </head>
 <body id="top">
@@ -146,9 +147,12 @@
               <input type="search" aria-label="Search commands" placeholder="Search commands" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
               <kbd aria-hidden="true">/</kbd>
             </label>
-            <label class="select category">
-              <select aria-label="Filter commands by task"></select>
-            </label>
+            <div class="dropdown category">
+              <button class="select" type="button" id="task-filter">
+                <span class="visually-hidden">Filter commands by task</span>
+                <span class="select-value"></span>
+              </button>
+            </div>
           </div>
           <p class="visually-hidden" id="results" role="status"></p>
         </div>

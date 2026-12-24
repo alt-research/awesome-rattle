@@ -239,7 +239,10 @@ def write_pages(output, pages, asset_version):
             website_schema=schema,
             skip_target="content" if path else "libraries",
             navigation="\n        ".join(links),
-            catalog_script="" if path else f'<script defer src="./catalog.js?v={asset_version}"></script>',
+            catalog_script="" if path else "\n  ".join(
+                f'<script defer src="./{name}?v={asset_version}"></script>'
+                for name in ("dropdown.js", "catalog.js")
+            ),
             main=body,
         )
         directory = output / path
@@ -339,7 +342,7 @@ def build(output):
             contribution_page(content),
         ),
     }
-    app_assets = ("styles.css", "navigation.js", "catalog.js")
+    app_assets = ("styles.css", "navigation.js", "dropdown.js", "catalog.js")
     asset_version = sha256(b"".join((SITE / name).read_bytes() for name in app_assets)).hexdigest()[:12]
     write_pages(output, pages, asset_version)
     write_discovery_files(output, content, pages)

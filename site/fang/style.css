@@ -170,6 +170,7 @@ dd { margin: 0; color: var(--body); }
   #catalog-controls { padding-top: .5rem; }
   .fields { grid-template-columns: minmax(0, 1fr) minmax(11rem, 32%); }
   .fields .search { grid-column: auto; height: 2.75rem; }
+  .category .select-menu { left: auto; right: 0; }
   .library-group h3 { scroll-margin-top: 6rem; }
 }
 @media (max-width: 58rem) {
