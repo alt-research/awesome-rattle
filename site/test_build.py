@@ -1,10 +1,12 @@
 """Check the static catalog and every detail page against Fang's checkout data."""
 
 from html import escape
+from importlib.util import find_spec
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 import unittest
+from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
 from build import CANONICAL, Catalog, bazel, build
@@ -19,6 +21,51 @@ class LibraryPages(unittest.TestCase):
         build(cls.root)
         cls.index = (cls.root / "index.html").read_text(encoding="utf-8")
         cls.catalog = Catalog()
+
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_search_order_after_clearing_query(self):
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page()
+            page.route("https://**/*", lambda route: route.abort())
+            index_url = (self.root / "index.html").as_uri()
+            page.goto(index_url)
+            query = page.locator("#library-query")
+            order = page.locator("#order-label")
+
+            query.fill("serde-json")
+            self.assertEqual(order.inner_text(), "Best match")
+            query.clear()
+            self.assertEqual(order.inner_text(), "By category")
+            self.assertNotIn("order", parse_qs(urlsplit(page.url).query))
+
+            query.fill("serde-json")
+            page.locator("#order").click()
+            page.get_by_role("menuitemradio", name="By category").click()
+            query.clear()
+            query.fill("serde-json")
+            self.assertEqual(order.inner_text(), "By category")
+            self.assertTrue(page.locator("#library-list").is_visible())
+
+            query.clear()
+            self.assertEqual(parse_qs(urlsplit(page.url).query).get("order"), ["category"])
+            page.reload()
+            query.fill("serde-json")
+            self.assertEqual(order.inner_text(), "By category")
+
+            page.locator("#order").click()
+            page.get_by_role("menuitemradio", name="Best match").click()
+            page.locator("#reset").click()
+            self.assertEqual(order.inner_text(), "Best match")
+            self.assertTrue(page.locator("#library-list").is_visible())
+
+            # Choosing the already displayed default is also an explicit choice.
+            page.goto(index_url)
+            page.locator("#order").click()
+            page.get_by_role("menuitemradio", name="By category").click()
+            query.fill("serde-json")
+            self.assertEqual(order.inner_text(), "By category")
 
     def test_detail_routes(self):
         routes = re.findall(r'class="library-name" href="\./(libs/[^"]+/)"', self.index)

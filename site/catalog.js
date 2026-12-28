@@ -67,28 +67,23 @@ const entries = groups.flatMap((group) => [...group.body.rows].map((row) => {
 
 const compact = matchMedia("(max-width: 32rem)");
 const categoryIds = links.map((link, index) => index ? link.hash.slice(1) : "");
-const syncDropdowns = [
-  setupDropdown(category, links.map((link, index) => [categoryIds[index], link.firstChild.textContent])),
-  setupDropdown(proof, [["", "All scopes"], ...scopes.map((button) => [button.value])]),
-  setupDropdown(order, [
-    ["category", "By category"],
-    ["relevance", "Best match"],
-    ["proof", "By proof scope", "By proof"],
-    ["name", "By name"],
-  ]),
-];
+const syncCategory = setupDropdown(category, links.map((link, index) => [
+  categoryIds[index], link.firstChild.textContent,
+]));
+const syncProof = setupDropdown(proof, [["", "All scopes"], ...scopes.map((button) => [button.value])]);
+const syncOrder = setupDropdown(order, [
+  ["category", "By category"],
+  ["relevance", "Best match"],
+  ["proof", "By proof scope", "By proof"],
+  ["name", "By name"],
+]);
 const controls = { q: query, category, proof, order };
-
-function defaultOrder() {
-  return query.value.trim() ? "relevance" : "category";
-}
 
 function restoreView() {
   const params = new URLSearchParams(location.search);
   for (const [key, field] of Object.entries(controls)) {
     field.value = params.get(key) || "";
   }
-  if (!order.value) order.value = defaultOrder();
   // A bookmarked category can start beyond the first page of the full catalog.
   const target = groups.find((group) => location.hash === "#" + group.id);
   if (target) category.value = target.id;
@@ -99,7 +94,7 @@ function restoreView() {
 function catalogUrl(page) {
   const url = new URL(location.href);
   for (const [key, field] of Object.entries(controls)) {
-    if (!field.value || (field === order && field.value === defaultOrder())) url.searchParams.delete(key);
+    if (!field.value) url.searchParams.delete(key);
     else url.searchParams.set(key, field.value);
   }
   if (page > 1) url.searchParams.set("page", page);
@@ -194,9 +189,9 @@ function addGroup(title, rows, definition) {
   sortedList.append(section);
 }
 
-function renderGroups(matches) {
+function renderGroups(matches, sortOrder) {
   const wasSorted = list.hidden;
-  const byCategory = order.value === "category" || (order.value === "relevance" && !query.value.trim());
+  const byCategory = sortOrder === "category" || (sortOrder === "relevance" && !query.value.trim());
   list.hidden = !byCategory;
   sortedList.hidden = byCategory;
   if (byCategory) {
@@ -211,9 +206,9 @@ function renderGroups(matches) {
   }
 
   sortedList.replaceChildren();
-  if (order.value === "relevance") {
+  if (sortOrder === "relevance") {
     addGroup("Search results", matches);
-  } else if (order.value === "name") {
+  } else if (sortOrder === "name") {
     addGroup("Libraries A–Z", matches);
   } else {
     for (const button of scopes) {
@@ -224,12 +219,14 @@ function renderGroups(matches) {
 }
 
 function filterLibraries(requestedPage = 1) {
-  for (const sync of syncDropdowns) sync();
+  syncCategory();
+  syncProof();
   const terms = normalize(query.value).split(/\s+/).filter(Boolean);
+  const sortOrder = syncOrder(terms.length ? "relevance" : "category");
   const catalogOnly = terms.join(" ") === "catalog only";
   const totals = new Map();
   const increment = (key) => totals.set(key, (totals.get(key) || 0) + 1);
-  const matches = orders[order.value].filter((entry) => {
+  const matches = orders[sortOrder].filter((entry) => {
     const textMatch = catalogOnly ? !entry.pinnable : terms.every((term) =>
       term === "fang" ? entry.pinnable : entry.text.includes(term));
     const scopeMatch = !proof.value || proof.value === entry.scope;
@@ -242,7 +239,7 @@ function filterLibraries(requestedPage = 1) {
     if (textMatch && categoryMatch) increment(entry.scope);
     return textMatch && scopeMatch && categoryMatch;
   });
-  if (terms.length && order.value === "relevance") rankMatches(matches, terms);
+  if (terms.length && sortOrder === "relevance") rankMatches(matches, terms);
 
   links.forEach((link, index) => {
     const id = categoryIds[index];
@@ -259,7 +256,7 @@ function filterLibraries(requestedPage = 1) {
   const start = (page - 1) * PAGE_SIZE;
   const visible = matches.slice(start, start + PAGE_SIZE);
   for (const entry of entries) entry.row.hidden = !visible.includes(entry);
-  renderGroups(visible);
+  renderGroups(visible, sortOrder);
   renderPagination(page, pageCount);
   resultCount.textContent = pageCount > 1
     ? `${start + 1}–${start + visible.length} of ${total} libraries`
@@ -272,11 +269,7 @@ function filterLibraries(requestedPage = 1) {
   if (url.href !== location.href) history.replaceState(null, "", url);
 }
 
-function update(event) {
-  // Use relevance when a search starts, unless a different order was explicitly chosen.
-  if (event?.target !== order && !new URLSearchParams(location.search).has("order")) {
-    order.value = defaultOrder();
-  }
+function update() {
   filterLibraries();
   if (catalog.getBoundingClientRect().top < document.querySelector("header").offsetHeight) {
     catalog.scrollIntoView();

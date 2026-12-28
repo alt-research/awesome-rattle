@@ -18,8 +18,8 @@ jobs:
           persist-credentials: false
       - name: Check library links, counts, and badges
         run: python3 .github/scripts/check-readme.py
-      - name: Check static library pages and Fang commands
+      - name: Check library pages, search and Fang commands
         run: |
           python3 -m venv .venv
-          .venv/bin/pip install -r site/requirements.txt
+          .venv/bin/pip install -r site/requirements.txt playwright==1.56.0
           .venv/bin/python -m unittest discover -s site
