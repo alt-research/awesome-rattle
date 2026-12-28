@@ -1,0 +1,88 @@
+// Keep detail URLs shareable while returning visitors to the same filters and page.
+const backToLibraries = document.querySelector("#back-to-libraries");
+if (backToLibraries && document.referrer) {
+  const previous = new URL(document.referrer);
+  const index = new URL(backToLibraries.href);
+  if (previous.origin === index.origin && previous.pathname === index.pathname && previous.search) {
+    index.search = previous.search;
+    backToLibraries.href = index.href;
+    backToLibraries.textContent = "Back to results";
+  }
+}
+
+const copyStatus = document.createElement("p");
+copyStatus.className = "visually-hidden";
+copyStatus.setAttribute("role", "status");
+document.body.append(copyStatus);
+
+// The static catalog links to the command on the detail page. Enhance it in place.
+function copyButton(target, label, inline = false) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = label ? "copy-command" : "copy-value";
+  button.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+    <g><rect x="8" y="8" width="13" height="13" rx="2"/>
+    <path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></g>
+    <path class="check" d="m4 12 5 5L20 6"/>
+  </svg>`;
+  const text = document.createElement("span");
+  if (label) button.append(text);
+  let timer;
+  const value = () => inline ? target.dataset.command : target.textContent;
+  function reset() {
+    clearTimeout(timer);
+    button.classList.remove("copied");
+    text.textContent = label || "";
+    const subject = label ? value() : target.parentElement.previousElementSibling.textContent;
+    button.title = "Copy " + subject;
+    button.setAttribute("aria-label", button.title);
+  }
+  reset();
+  if (inline) target.replaceWith(button);
+  else target.after(button);
+  button.addEventListener("click", async () => {
+    const content = value();
+    reset();
+    copyStatus.textContent = "";
+    try {
+      await navigator.clipboard.writeText(content);
+      copyStatus.textContent = "Copied " + content;
+      text.textContent = "Copied";
+      button.classList.add("copied");
+    } catch {
+      const code = inline ? document.createElement("code") : target;
+      if (inline) {
+        code.textContent = content;
+        button.replaceWith(code);
+      }
+      code.classList.add("manual-copy");
+      window.getSelection().selectAllChildren(code);
+      copyStatus.textContent = "Text selected. Copy manually.";
+      text.textContent = "Selected";
+    }
+    timer = setTimeout(reset, 1500);
+  });
+  return reset;
+}
+
+for (const link of document.querySelectorAll("[data-command]")) copyButton(link, "fang add", true);
+for (const code of document.querySelectorAll(".pin code, .declarations code")) {
+  if (code.closest(".revision")) code.title = code.textContent;
+  copyButton(code);
+}
+const command = document.querySelector(".fang-command code");
+if (command) {
+  const reset = copyButton(command, "Copy");
+  const preview = document.querySelector("#dry-run");
+  if (preview) {
+    const addCommand = command.textContent;
+    preview.parentElement.hidden = false;
+    function syncPreview() {
+      command.textContent = addCommand + (preview.checked ? " --dry-run" : "");
+      reset();
+    }
+    preview.addEventListener("change", syncPreview);
+    // Back navigation can restore a checked box after the initial scripts run.
+    window.addEventListener("pageshow", syncPreview);
+  }
+}

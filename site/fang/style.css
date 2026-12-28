@@ -57,15 +57,6 @@ summary::-webkit-details-marker { display: none; }
   color: var(--pine);
   padding-block: .3rem;
 }
-.notes summary::after {
-  content: "";
-  width: .45em;
-  height: .45em;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-.1em) rotate(45deg);
-}
-.notes[open] summary::after { transform: translateY(.1em) rotate(225deg); }
 details p { color: var(--body); max-width: 68ch; text-wrap: pretty; }
 .notes p {
   max-width: none;
@@ -219,8 +210,6 @@ dd { margin: 0; color: var(--body); }
 @media (max-width: 36rem) {
   .site-header .site-link { font-size: 1rem; }
   .mark img { width: 24vw; }
-  footer { display: grid; grid-template-columns: 1fr auto; }
-  .wordmark { grid-column: 1 / -1; }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .fields .category { grid-column: auto; }
   .library-group h3 { scroll-margin-top: 10rem; }
@@ -229,7 +218,7 @@ dd { margin: 0; color: var(--body); }
 }
 @media (max-width: 27rem) {
   .site-header .site-link { margin-left: .25rem; padding-inline: .45rem; }
-  .site-link .outbound { display: none; }
+  .site-link::after { display: none; }
 }
 @media (max-width: 23rem) {
   .mark img { width: 2.25rem; margin-left: -.125rem; }

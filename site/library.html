@@ -1,0 +1,49 @@
+    <article class="library-detail">
+      <header class="library-heading">
+        <div>
+          <nav aria-label="Library navigation">
+            <a id="back-to-libraries" href="../../#libraries">Libraries</a>
+            <span aria-hidden="true">/</span>
+            <a href="../../#$category_id">$category</a>
+          </nav>
+          <div class="library-title">
+            <h1>$name</h1>
+            <a class="upstream arrow-out" href="$repository">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#github-mark"/></svg>
+              GitHub
+            </a>
+          </div>
+          <p>$details</p>
+        </div>
+        $neighbors
+      </header>
+
+      <div class="library-body">
+        <div>
+          <section id="proof">
+            <div class="section-title">
+              <h2>Proof scope</h2>
+              <strong class="scope" data-scope="$scope">$label</strong>
+            </div>
+            <p>$coverage</p>
+            <div class="proof-links">
+              <a class="arrow-out" href="$evidence">$evidence_label</a>
+              $attribution
+              <a class="arrow-right" href="../../proofs/#proof-$proof_id">Proof guide</a>
+            </div>
+          </section>
+
+          <section id="fang">
+            <div class="section-title">
+              <h2><img src="../../fang-icon-primary.svg" width="32" height="32" alt="">$fang_title</h2>
+              <a class="arrow-out" href="https://fang.rattle.to/#install">Install Fang</a>
+            </div>
+            $fang
+          </section>
+        </div>
+        <aside aria-labelledby="package-title">
+          <h2 id="package-title">Package details</h2>
+          $package
+        </aside>
+      </div>
+    </article>
