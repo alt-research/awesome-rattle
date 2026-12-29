@@ -158,6 +158,43 @@ class LibraryPages(unittest.TestCase):
                     neighbors = [names[i] for i in (index - 1, index + 1) if 0 <= i < len(names)]
                     self.assertEqual(re.findall(r'href="\.\./([^/]+)/"', browser), neighbors)
 
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_return_to_results_after_browsing_neighbors(self):
+        from playwright.sync_api import sync_playwright
+
+        def serve(route):
+            path = self.root / urlsplit(route.request.url).path.lstrip("/")
+            route.fulfill(path=path / "index.html" if path.is_dir() else path)
+
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page(viewport={"width": 375, "height": 667})
+            page.route("https://**/*", lambda route: route.abort())
+            page.route(CANONICAL + "**/*", serve)
+            results = CANONICAL + "?q=rattle&proof=Core&order=name&page=2#libraries"
+            page.goto(results)
+            rows = page.locator(".library-name:visible")
+            expected = rows.all_text_contents()
+            self.assertTrue(expected)
+            # Pick a result that has a successor in its own category.
+            rows.nth(1).click()
+            back = page.locator("#back-to-libraries")
+            self.assertEqual(back.get_attribute("href"), results)
+            start = page.url
+            for direction in ("next", "previous"):
+                page.locator(f".category-browser a.{direction}").click()
+                self.assertEqual(back.get_attribute("href"), results)
+                page.wait_for_url(page.locator('link[rel="canonical"]').get_attribute("href"))
+            self.assertEqual(page.url, start)
+            page.reload()
+            back.click()
+            self.assertEqual(page.url, results)
+            self.assertEqual(rows.all_text_contents(), expected)
+
+            page.goto(start, referer="https://outside.example/?q=other")
+            self.assertEqual(back.inner_text(), "Libraries")
+            page.goto(start, referer="")
+            self.assertEqual(back.inner_text(), "Libraries")
+
     def test_library_actions(self):
         rows = re.findall(r'<tr data-proof="[^"]+">(.+?)</tr>', self.index)
         self.assertEqual(len(rows), len(self.catalog.libraries))

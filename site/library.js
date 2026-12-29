@@ -1,12 +1,27 @@
-// Keep detail URLs shareable while returning visitors to the same filters and page.
+// Carry only catalog filters between neighbors. Consume the fragment on arrival
+// so copied detail URLs stay clean and a reload keeps the same return link.
 const backToLibraries = document.querySelector("#back-to-libraries");
-if (backToLibraries && document.referrer) {
-  const previous = new URL(document.referrer);
+if (backToLibraries) {
   const index = new URL(backToLibraries.href);
-  if (previous.origin === index.origin && previous.pathname === index.pathname && previous.search) {
-    index.search = previous.search;
+  const previous = document.referrer && new URL(document.referrer);
+  const prefix = "#results?";
+  let search = history.state?.catalogSearch;
+  if (location.hash.startsWith(prefix)) {
+    search = location.hash.slice(prefix.length);
+    history.replaceState({ ...history.state, catalogSearch: search }, "", location.pathname + location.search);
+  } else if (previous && previous.origin === index.origin && previous.pathname === index.pathname) {
+    search = previous.search;
+  }
+  const params = new URLSearchParams(search);
+  for (const key of ["q", "category", "proof", "order", "page"]) {
+    if (params.has(key)) index.searchParams.set(key, params.get(key));
+  }
+  if (index.search) {
     backToLibraries.href = index.href;
     backToLibraries.textContent = "Back to results";
+    for (const link of document.querySelectorAll(".category-browser a")) {
+      link.hash = prefix + index.searchParams;
+    }
   }
 }
 
