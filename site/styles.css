@@ -536,6 +536,12 @@ input:not(:placeholder-shown) + kbd { display: none; }
   border-radius: .25rem;
   outline-offset: -2px;
 }
+#catalog-controls .category .select-menu { width: max(100%, min(20rem, 90vw)); }
+#catalog-controls :is(.category, .proof) .select-menu button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto .6rem;
+  column-gap: .9rem;
+}
 .select-menu button:is(:hover, :active, :focus-visible) { background: var(--wash); }
 .select-menu [aria-checked="true"] { color: var(--pine); font-weight: 600; }
 .select-menu [aria-checked="true"]::after {

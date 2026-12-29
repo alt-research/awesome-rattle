@@ -89,6 +89,48 @@ class LibraryPages(unittest.TestCase):
             self.assertEqual(static.locator(".resources li:visible > a").all_text_contents(), all_names)
 
     @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_mobile_filter_counts(self):
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page(viewport={"width": 320, "height": 568}, has_touch=True)
+            page.route("https://**/*", lambda route: route.abort())
+            page.goto((self.root / "index.html").as_uri() + "?proof=Core#libraries")
+            categories = page.locator("#category-filter")
+            proof = page.locator("#proof-filter")
+            menu = page.get_by_role("menu")
+
+            def check_counts(trigger, desktop):
+                trigger.tap()
+                counts = menu.locator(".count").all_text_contents()
+                expected = page.locator(desktop).all_text_contents()
+                if trigger == proof:
+                    expected.insert(0, str(sum(map(int, expected))))
+                self.assertEqual(counts, expected)
+                self.assertTrue(menu.evaluate("el => el.scrollWidth <= el.clientWidth"))
+                return counts
+
+            counts = check_counts(categories, "#category-links span")
+            core_count = self.index.count('data-proof="Core"')
+            self.assertEqual(int(counts[0]), core_count)
+            self.assertEqual(sum(map(int, counts[1:])), core_count)
+            menu.get_by_role("menuitemradio").nth(1).tap()
+            self.assertEqual(categories.locator(".select-value").inner_text(),
+                             page.locator("#category-links a").nth(1).evaluate("a => a.firstChild.textContent"))
+            check_counts(proof, ".proof-filters .count")
+            page.keyboard.press("Escape")
+            page.get_by_role("searchbox").fill("no-such-library")
+            self.assertEqual(set(check_counts(proof, ".proof-filters .count")), {"0"})
+            page.keyboard.press("Escape")
+            page.locator("#reset").tap()
+            total = str(len(self.catalog.libraries))
+            self.assertEqual(check_counts(categories, "#category-links span")[0], total)
+            page.keyboard.press("Escape")
+            page.set_viewport_size({"width": 768, "height": 1024})
+            self.assertEqual(proof.locator(".select-value").inner_text(), "All scopes")
+            self.assertEqual(check_counts(proof, ".proof-filters .count")[0], total)
+
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
     def test_search_order_after_clearing_query(self):
         from playwright.sync_api import sync_playwright
 
@@ -132,6 +174,44 @@ class LibraryPages(unittest.TestCase):
             page.get_by_role("menuitemradio", name="By category").click()
             query.fill("serde-json")
             self.assertEqual(order.inner_text(), "By category")
+
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_open_catalog_menus_follow_scroll(self):
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page(viewport={"width": 375, "height": 667}, has_touch=True)
+            page.route("https://**/*", lambda route: route.abort())
+            page.goto((self.root / "index.html").as_uri())
+            page.evaluate("document.fonts.ready")
+            header = page.locator(".site-header").bounding_box()["height"]
+            for selector in ("#category-filter", "#proof-filter", "#order"):
+                with self.subTest(selector=selector):
+                    page.evaluate("window.scrollTo(0, 0)")
+                    trigger = page.locator(selector)
+                    trigger.tap()
+                    menu = page.get_by_role("menu")
+                    self.assertLess(menu.bounding_box()["y"], trigger.bounding_box()["y"])
+                    page.keyboard.press("End")
+                    # Shrink the open menu, then scroll until the toolbar sticks.
+                    for y in (92, 500):
+                        page.evaluate("""y => new Promise(resolve => {
+                          window.addEventListener("scroll", () => requestAnimationFrame(() => resolve()), { once: true });
+                          window.scrollTo(0, y);
+                        })""", y)
+                        box = menu.bounding_box()
+                        self.assertGreaterEqual(box["y"], header)
+                        self.assertLessEqual(box["y"] + box["height"], 667)
+                        last = menu.get_by_role("menuitemradio").last
+                        self.assertTrue(last.evaluate("el => el === document.activeElement"))
+                        self.assertTrue(menu.evaluate("""el => {
+                          const top = el.getBoundingClientRect().top + el.clientTop;
+                          const option = document.activeElement.getBoundingClientRect();
+                          return option.top >= top - 1 && option.bottom <= top + el.clientHeight + 1;
+                        }"""), f"Focused option clipped at scroll position {y}")
+                    page.keyboard.press("Escape")
+                    self.assertFalse(menu.is_visible())
+                    self.assertTrue(trigger.evaluate("el => el === document.activeElement"))
 
     @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
     def test_catalog_focus_clears_sticky_controls(self):
