@@ -19,6 +19,7 @@ function setupDropdown(trigger, options) {
     item.tabIndex = -1;
     item.value = value;
     item.textContent = text;
+    item.dataset.label = text;
     if (shortText) item.dataset.short = shortText;
     item.setAttribute("role", "menuitemradio");
     item.setAttribute("aria-checked", "false");
@@ -47,7 +48,7 @@ function setupDropdown(trigger, options) {
     return selected.value;
   }
   function updateLabel() {
-    label.textContent = compact.matches && selected.dataset.short ? selected.dataset.short : selected.textContent;
+    label.textContent = compact.matches && selected.dataset.short ? selected.dataset.short : selected.dataset.label;
   }
   compact.addEventListener("change", updateLabel);
 
