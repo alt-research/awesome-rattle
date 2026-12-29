@@ -67,6 +67,15 @@ function setupDropdown(trigger, options) {
     const upward = below < menuHeight + 12 && above > below;
     menu.classList.toggle("opens-up", upward);
     menu.style.setProperty("--menu-space", ((upward ? above : below) - 12) + "px");
+
+    // A shorter popup can clip keyboard focus. Scroll only the options, not the page.
+    const active = document.activeElement;
+    if (menu.contains(active) && active.matches(":focus-visible")) {
+      const start = active.offsetTop;
+      const end = start + active.offsetHeight;
+      if (start < menu.scrollTop) menu.scrollTop = start;
+      else if (end > menu.scrollTop + menu.clientHeight) menu.scrollTop = end - menu.clientHeight;
+    }
   }
 
   function toggle(open) {

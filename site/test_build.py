@@ -192,15 +192,23 @@ class LibraryPages(unittest.TestCase):
                     trigger.tap()
                     menu = page.get_by_role("menu")
                     self.assertLess(menu.bounding_box()["y"], trigger.bounding_box()["y"])
-                    # Scroll the page, not the options, until the toolbar sticks.
-                    page.evaluate("""() => new Promise(resolve => {
-                      window.addEventListener("scroll", () => requestAnimationFrame(() => resolve()), { once: true });
-                      window.scrollBy(0, 500);
-                    })""")
-                    box = menu.bounding_box()
-                    self.assertGreaterEqual(box["y"], header)
-                    self.assertLessEqual(box["y"] + box["height"], 667)
-                    self.assertTrue(menu.locator('[aria-checked="true"]:focus').is_visible())
+                    page.keyboard.press("End")
+                    # Shrink the open menu, then scroll until the toolbar sticks.
+                    for y in (92, 500):
+                        page.evaluate("""y => new Promise(resolve => {
+                          window.addEventListener("scroll", () => requestAnimationFrame(() => resolve()), { once: true });
+                          window.scrollTo(0, y);
+                        })""", y)
+                        box = menu.bounding_box()
+                        self.assertGreaterEqual(box["y"], header)
+                        self.assertLessEqual(box["y"] + box["height"], 667)
+                        last = menu.get_by_role("menuitemradio").last
+                        self.assertTrue(last.evaluate("el => el === document.activeElement"))
+                        self.assertTrue(menu.evaluate("""el => {
+                          const top = el.getBoundingClientRect().top + el.clientTop;
+                          const option = document.activeElement.getBoundingClientRect();
+                          return option.top >= top - 1 && option.bottom <= top + el.clientHeight + 1;
+                        }"""), f"Focused option clipped at scroll position {y}")
                     page.keyboard.press("Escape")
                     self.assertFalse(menu.is_visible())
                     self.assertTrue(trigger.evaluate("el => el === document.activeElement"))
