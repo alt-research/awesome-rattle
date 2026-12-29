@@ -32,15 +32,18 @@ function setupDropdown(trigger, options) {
   });
 
   let selected;
-  function sync() {
-    // Bookmarks, sidebar links and the mobile controls share the same values.
-    const next = items.find((item) => item.value === trigger.value) || items[0];
-    if (trigger.value !== next.value) trigger.value = next.value;
-    if (selected === next) return;
-    selected?.setAttribute("aria-checked", "false");
-    selected = next;
-    selected.setAttribute("aria-checked", "true");
-    updateLabel();
+  function sync(defaultValue = "") {
+    // Show the default without recording it as a choice in the URL.
+    const choice = items.find((item) => item.value === trigger.value);
+    if (!choice) trigger.value = "";
+    const next = choice || items.find((item) => item.value === defaultValue) || items[0];
+    if (selected !== next) {
+      selected?.setAttribute("aria-checked", "false");
+      selected = next;
+      selected.setAttribute("aria-checked", "true");
+      updateLabel();
+    }
+    return selected.value;
   }
   function updateLabel() {
     label.textContent = compact.matches && selected.dataset.short ? selected.dataset.short : selected.textContent;

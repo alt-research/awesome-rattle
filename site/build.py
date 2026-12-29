@@ -8,18 +8,24 @@ from pathlib import Path
 import re
 from shutil import copyfile, copytree
 from string import Template
+import sys
 from typing import NamedTuple
 
 from markdown_it import MarkdownIt
 
 
 SITE = Path(__file__).resolve().parent
+# Use Fang's checkout catalog, including its source and pin validation. Never read a user cache.
+sys.path.insert(0, str(SITE.parent / "tools"))
+from rattle_pkg.catalog import Catalog, ROW, bazel
+
 REPO = "https://github.com/alt-research/awesome-rattle"
 CANONICAL = "https://rattle.to/"
 SOCIAL_IMAGE = CANONICAL + "social-card.png"
 IMAGE_ALT = "Awesome Rattle — six stacks of paper representing library categories in the Rattle catalog."
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable("table")
-ENTRY = r"\| (\[[^\]]+\]\([^)]+\)) \| [🟢🟠🔴⚪]&nbsp;([\w-]+) \| (.+) \|"
+PACKAGE = Template((SITE / "package.html").read_text(encoding="utf-8"))
+LIBRARY = Template((SITE / "library.html").read_text(encoding="utf-8"))
 
 
 class Page(NamedTuple):
@@ -82,23 +88,162 @@ def proof_label(short, label):
     )
 
 
-def library_table(body, labels):
+def library_id(name):
+    identifier = slug(name.removesuffix("-rattle"))
+    if not identifier:
+        raise ValueError(f"Invalid library path for {name}")
+    return identifier
+
+
+def category_browser(names, index, category):
+    """Draw the same category as the index, with this library pulled out of the stack."""
+    def neighbor(offset, direction):
+        classes = f"page-arrow {direction.lower()}"
+        position = index + offset
+        if not 0 <= position < len(names):
+            return f'<span class="{classes}" aria-hidden="true"></span>'
+        name = names[position]
+        label = f"{direction} library in {category}, {name}"
+        return (
+            f'<a class="{classes}" href="../{library_id(name)}/" title="{escape(name)}" '
+            f'aria-label="{escape(label)}"></a>'
+        )
+
+    count = len(names)
+    step = min(3, 48 / max(1, count - 1))
+    height = step * (count - 1)
+    layers = []
+    for position in reversed(range(count)):
+        selected = position == index
+        x = -22 if selected else 0
+        y = position * step + (9 if selected else 0)
+        marks = '<use href="#print"/>' if selected or not position else ""
+        fill = '<use href="#cover" fill="var(--volt)"/>' if selected else ""
+        layers.append(
+            f'<g transform="translate({x} {y:.2f})"><use href="#sheet"/>{fill}{marks}</g>'
+        )
+    return (
+        f'<nav class="category-browser" aria-label="Browse {escape(category)}">'
+        f'<svg viewBox="-30 {height / 2 - 50:.2f} 126 108" aria-hidden="true" '
+        f'style="--sheet-rule:{min(.85, step * .64):.2f}">'
+        f'<use href="#shadow" y="{height + 4:.2f}"/>{"".join(layers)}</svg>'
+        f'{neighbor(-1, "Previous")}'
+        f'<span>Library {index + 1} of {count}</span>'
+        f'{neighbor(1, "Next")}</nav>'
+    )
+
+
+def listed_notes():
+    """Only a reviewed row for the exact upstream repository can supplement an entry."""
+    tracker = (SITE.parent / "REWRITES.md").read_text(encoding="utf-8")
+    notes = {}
+    for heading, body in sections(tracker, 2).items():
+        for url, note in re.findall(
+            r"(?m)^\| \d+ \| \[[^\]]+\]\(([^)]+)\) \| Listed \| [^|]+ \| (.+) \|$", body
+        ):
+            notes[url] = (note, f"{REPO}/blob/master/REWRITES.md#{slug(heading)}")
+    return notes
+
+
+def fang_section(command, plan):
+    line = f'<div class="fang-command"><span aria-hidden="true">$</span><code>{command}</code></div>'
+    if not plan:
+        return '<p>Inspect the listing from any directory.</p>' + line
+    declarations = bazel(plan).partition("\n\n")[2].rstrip()
+    return (
+        '<div class="command-options"><p>Run in your Fang project.</p>'
+        '<label hidden><input type="checkbox" id="dry-run"> Preview only</label></div>'
+        + line
+        + '<p class="preview">Your local catalog may differ. Use <code>--dry-run</code> '
+        'to check the revision before writing files.</p>'
+        '<details class="declarations"><summary>Bazel declarations</summary>'
+        f'<pre><code>{escape(declarations)}</code></pre></details>'
+    )
+
+
+def library_page(item, short, proof, details, source, neighbors, note, fang):
+    name = item["name"]
+    label, definition = proof
+    attribution = ""
+    if note:
+        text, url = note
+        # Keep the catalog description intact. Don't print identical sentences twice.
+        sentences = re.split(r"(?<=\.) +", text)
+        existing = set(re.split(r"(?<=\.) +", details))
+        extra = [part for part in sentences if MARKDOWN.renderInline(part) not in existing]
+        if extra:
+            definition = " ".join(extra)
+            attribution = f'<a class="arrow-out" href="{escape(url)}">Port notes</a>'
+    # A branch in the review notes can move. Link to the exact Fang revision when available.
+    if item["installable"]:
+        evidence = item["evidence"]
+        link = f'Proof notes<span> at {item["revision"][:10]}</span>'
+        package = PACKAGE.substitute(
+            revision=item["revision"], module=escape(item["module"]), target=escape(item["label"]),
+            readme=escape(f'{item["url"]}/blob/{item["revision"]}/README.md'),
+            skill=escape(item["skill"]),
+        )
+    else:
+        evidence = source or item["url"]
+        link = "Proof notes" if source else "Project documentation"
+        package = (
+            '<p><strong>Catalog only.</strong> You can find this library with Fang, '
+            'but the catalog has no pinned revision to add to a project.</p>'
+        )
+    body = LIBRARY.substitute(
+        name=escape(name), repository=escape(item["url"]),
+        category=escape(item["category"]), category_id=slug(item["category"]),
+        details=details, scope=escape(short), label=escape(label), neighbors=neighbors,
+        coverage=MARKDOWN.renderInline(definition), proof_id=slug(short), attribution=attribution,
+        evidence=escape(evidence), evidence_label=link,
+        fang_title="Use with Fang" if item["installable"] else "Find with Fang",
+        fang=fang, package=package,
+    )
+    description = item["description"].replace("`", "")
+    return Page(name, f"{name} — Awesome Rattle", f"{name} — {label}. {description}", body)
+
+
+def library_table(body, labels, catalog, sources, notes_by_url, detail_pages):
     """Keep the source order and any category notes above the table."""
     notes, _, table = body.partition("| Library | Proof | Details |")
-    rows = []
+    matches = []
     for line in table.splitlines():
         if not line.startswith("| ["):
             continue
-        match = re.fullmatch(ENTRY, line)
+        match = ROW.fullmatch(line)
         if not match:
             raise ValueError(f"Unexpected library row: {line}")
-        name, short, details = match.groups()
-        label = labels[short]
+        matches.append(match)
+    names = [match[1] for match in matches]
+    rows = []
+    for index, match in enumerate(matches):
+        name, url, _, _, short, details = match.groups()
+        item = catalog.get(name)
+        package = name.removesuffix("-rattle")
+        path = f"libs/{library_id(name)}/"
+        if path in detail_pages:
+            raise ValueError(f"Invalid or duplicate library path for {name}")
+        plan = catalog.plan([name]) if item["installable"] else None
+        command = f'fang {"add" if plan else "info"} {escape(package)}'
+        description = MARKDOWN.renderInline(details)
+        detail_pages[path] = library_page(
+            item, short, labels[short], description, sources.get(name),
+            category_browser(names, index, item["category"]), notes_by_url.get(url),
+            fang_section(command, plan),
+        )
+        label, _ = labels[short]
+        action = (
+            f'<a href="./{path}#fang" data-command="{command}">Use with Fang</a>'
+            if item["installable"] else '<span>Catalog only</span>'
+        )
         rows.append(
             f'<tr data-proof="{escape(short)}">'
-            f'<th scope="row">{MARKDOWN.renderInline(name)}</th>'
-            f'<td>{MARKDOWN.renderInline(details)}</td>'
-            f'<td><a href="./proofs/#proof-{slug(short)}" aria-label="{escape(short)} — {escape(label)}">'
+            f'<th scope="row"><a class="library-name" href="./{path}">{escape(name)}</a>'
+            f'<span class="library-actions"><a href="{escape(url)}" aria-label="{escape(name)} on GitHub">'
+            '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg>'
+            f'GitHub</a>{action}</span></th>'
+            f'<td>{description}</td>'
+            f'<td><a href="./{path}#proof" aria-label="{escape(short)} — {escape(label)}">'
             f'{proof_label(short, label)}</a></td></tr>'
         )
     if not rows:
@@ -147,13 +292,13 @@ def proof_guide(coverage, legend):
         raise ValueError("Expected a proof legend with counts and definitions.")
     for match in matches:
         short, label, stats, definition = match.groups()
-        labels[short] = label
+        labels[short] = (label, definition)
         marker = proof_label(short, label)
         items.append(
             f'<li id="proof-{slug(short)}">{marker}'
             f'<div><h2>{escape(label)}</h2><p>{MARKDOWN.renderInline(definition)}</p></div>'
-            f'<a href="../?proof={escape(short)}#libraries">{MARKDOWN.renderInline(stats)}'
-            ' <span aria-hidden="true">→</span></a></li>'
+            f'<a class="arrow-right" href="../?proof={escape(short)}#libraries">'
+            f'{MARKDOWN.renderInline(stats)}</a></li>'
         )
         filters.append(
             f'<button type="button" value="{escape(short)}" aria-pressed="false" '
@@ -195,13 +340,16 @@ def contribution_page(content):
     )
 
 
-def write_pages(output, pages, asset_version):
+def write_pages(output, pages, navigation, asset_version):
     layout = Template((SITE / "layout.html").read_text(encoding="utf-8"))
     for path, page in pages.items():
-        root = "../" if path else "./"
+        root = "../" * path.count("/") or "./"
+        detail = path not in navigation
         links = []
-        for route, target in pages.items():
+        for route, target in navigation.items():
             current = ' aria-current="page"' if route == path else ""
+            if detail and not route:
+                current = ' aria-current="true"'
             href = root + route if route or path else "#libraries"
             icon = route.rstrip("/") or "libraries"
             links.append(
@@ -212,7 +360,7 @@ def write_pages(output, pages, asset_version):
 
         canonical = CANONICAL + path
         body = page.body
-        if path:
+        if path and not detail:
             body = (
                 '<article class="reference"><header>'
                 f'<h1>{escape(page.label)}</h1><p>{escape(page.description)}</p>'
@@ -228,6 +376,11 @@ def write_pages(output, pages, asset_version):
             "image": SOCIAL_IMAGE,
             "inLanguage": "en",
         })
+        scripts = []
+        if not path:
+            scripts.extend(("dropdown.js", "catalog.js"))
+        if not path or detail:
+            scripts.append("library.js")
         html = layout.substitute(
             asset_version=asset_version,
             canonical=escape(canonical),
@@ -236,12 +389,11 @@ def write_pages(output, pages, asset_version):
             description=escape(page.description),
             image_alt=escape(IMAGE_ALT),
             social_image=SOCIAL_IMAGE,
-            website_schema=schema,
+            website_schema=schema.replace("<", r"\u003c"),
             skip_target="content" if path else "libraries",
             navigation="\n        ".join(links),
-            catalog_script="" if path else "\n  ".join(
-                f'<script defer src="./{name}?v={asset_version}"></script>'
-                for name in ("dropdown.js", "catalog.js")
+            catalog_script="\n  ".join(
+                f'<script defer src="{root}{name}?v={asset_version}"></script>' for name in scripts
             ),
             main=body,
         )
@@ -261,12 +413,19 @@ def build(output):
     legend = r"(?m)^- [🟢🟠🔴⚪] \*\*([\w-]+)\*\* — ([^\\\n]+)(?=\\$)"
     labels, filters, proofs = proof_guide(coverage, legend)
     categories = sections(libraries, 3)
+    packages = Catalog()
+    sources = dict(re.findall(
+        r"(?m)^- \[([^\]]+)\]\((https://github\.com/[^)]+)\)$",
+        (SITE.parent / "PROOF_SOURCES.md").read_text(encoding="utf-8"),
+    ))
+    notes_by_url = listed_notes()
+    detail_pages = {}
     group_html = []
     category_links = []
     counts = {}
     for title, body in categories.items():
         target = slug(title)
-        notes, rows, count = library_table(body, labels)
+        notes, rows, count = library_table(body, labels, packages, sources, notes_by_url, detail_pages)
         counts[title] = count
         group_html.append(
             f'<section class="library-group" aria-labelledby="{target}">'
@@ -282,10 +441,11 @@ def build(output):
 
     # The downloadable catalog spells out each proof scope in the Details column.
     def markdown_row(match):
-        return f"| {match[1]} | {match[3]} (*{labels[match[2]]}*) |"
+        name, url, _, _, short, details = match.groups()
+        return f"| [{name}]({url}) | {details} (*{labels[short][0]}*) |"
 
     content["Libraries"] = (
-        re.sub(f"(?m)^{ENTRY}$", markdown_row, libraries)
+        re.sub(f"(?m)^{ROW.pattern}$", markdown_row, libraries)
         .replace("| Library | Proof | Details |", "| Library | Details |")
         .replace("| --- | --- | --- |", "| --- | --- |")
     )
@@ -303,7 +463,7 @@ def build(output):
         libraries="\n".join(group_html),
     )
     # One entry supplies the navigation, page metadata and sitemap for each route.
-    pages = {
+    navigation = {
         "": Page(
             "Libraries",
             "Awesome Rattle — Libraries, Tools & Proof Coverage",
@@ -342,13 +502,14 @@ def build(output):
             contribution_page(content),
         ),
     }
-    app_assets = ("styles.css", "navigation.js", "dropdown.js", "catalog.js")
+    pages = {**navigation, **detail_pages}
+    app_assets = ("styles.css", "navigation.js", "dropdown.js", "catalog.js", "library.js")
     asset_version = sha256(b"".join((SITE / name).read_bytes() for name in app_assets)).hexdigest()[:12]
-    write_pages(output, pages, asset_version)
+    write_pages(output, pages, navigation, asset_version)
     write_discovery_files(output, content, pages)
     copytree(SITE / "fonts", output / "fonts", dirs_exist_ok=True)
-    logo = SITE.parent / "tools" / "assets" / "fang-icon-reverse.svg"
-    copyfile(logo, output / logo.name)
+    for icon in ("fang-icon-primary.svg", "fang-icon-reverse.svg"):
+        copyfile(SITE.parent / "tools" / "assets" / icon, output / icon)
     for name in (*app_assets, "favicon.png", "social-card.png"):
         copyfile(SITE / name, output / name)
 

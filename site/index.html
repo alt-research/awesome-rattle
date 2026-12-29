@@ -4,23 +4,6 @@
         <p>A community index of $library_count libraries for Rattle, Anthropic’s Rust-like language with machine-checked contracts.</p>
       </div>
       <nav class="stacks" aria-label="Browse by category, one sheet per library">
-        <svg width="0" height="0" aria-hidden="true">
-          <defs>
-            <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
-              <path stroke="currentColor" stroke-width="1.15" d="M0 0V3"/>
-            </pattern>
-            <path id="cover" d="M5-1 56-21 89-5 38 15Z"/>
-            <g id="sheet" stroke="currentColor" stroke-width=".85" stroke-linejoin="round">
-              <path fill="var(--paper)" d="M5-1v2l33 16L89-3v-2L56-21Z"/>
-              <path fill="currentColor" d="M5-1v2l33 16v-2Z"/>
-              <use href="#cover" fill="var(--paper)"/>
-            </g>
-            <g id="print" transform="matrix(1 -.392 1 .485 15 -.5)" fill="currentColor">
-              <path d="M0 0h17v2H0zM0 5h40v.9H0zM0 8h40v.9H0zM0 11h27v.9H0z"/>
-            </g>
-            <path id="shadow" d="M3-1 54-21 94-2 43 18Z" fill="url(#hatch)"/>
-          </defs>
-        </svg>
         $stacks
       </nav>
     </div>
@@ -36,7 +19,7 @@
         <div class="proof-filters" hidden>
           <h3 id="scope-label">Proof scope</h3>
           <div role="group" aria-labelledby="scope-label">$filters</div>
-          <a class="guide-link" href="./proofs/">What’s proved? <span aria-hidden="true">→</span></a>
+          <a class="arrow-right guide-link" href="./proofs/">What’s proved?</a>
         </div>
       </aside>
       <div class="results" tabindex="-1">

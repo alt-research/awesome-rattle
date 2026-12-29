@@ -6,6 +6,10 @@ on:
     paths:
       - README.md
       - CONTRIBUTING.md
+      - PROOF_SOURCES.md
+      - REWRITES.md
+      - tools/packages.json
+      - tools/rattle_pkg/catalog.py
       - 'site/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:

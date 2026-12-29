@@ -28,6 +28,24 @@ const links = [...document.querySelectorAll("#category-links a")];
 const scopes = [...document.querySelectorAll(".proof-filters button")];
 const list = document.querySelector("#library-list");
 
+// Match Fang's spelling aliases and rank exact names, prefixes, then other name matches.
+function normalize(value) {
+  return value.toLowerCase().replaceAll("_", "-");
+}
+
+function rankMatches(matches, terms) {
+  const phrase = terms.join(" ");
+  const scores = new Map();
+  for (const entry of matches) {
+    const name = entry.normalized;
+    const hits = terms.filter((term) => name.includes(term)).length;
+    const exact = phrase === name || phrase === name.replace(/-rattle$/, "");
+    const prefix = name.startsWith(phrase);
+    scores.set(entry, exact ? terms.length + 2 : prefix ? terms.length + 1 : hits);
+  }
+  matches.sort((a, b) => scores.get(b) - scores.get(a));
+}
+
 const groups = [...list.querySelectorAll(".library-group")].map((section) => {
   const heading = section.querySelector("h3");
   return {
@@ -36,27 +54,29 @@ const groups = [...list.querySelectorAll(".library-group")].map((section) => {
   };
 });
 const entries = groups.flatMap((group) => [...group.body.rows].map((row) => {
-  const name = row.cells[0].textContent;
+  const name = row.querySelector(".library-name").textContent;
   const scope = row.dataset.proof;
   const label = row.querySelector(".scope").title;
-  const text = [name, group.name, scope, label, row.cells[1].textContent].join(" ").toLowerCase();
+  const pinnable = Boolean(row.querySelector("[data-command]"));
+  const text = normalize([name, group.name, scope, label, row.cells[1].textContent].join(" "));
   const source = document.createElement("small");
   source.textContent = group.name;
-  row.cells[0].append(source);
-  return { row, group, name, scope, text };
+  row.querySelector(".library-actions").before(source);
+  return { row, group, name, normalized: normalize(name), scope, text, pinnable };
 }));
 
 const compact = matchMedia("(max-width: 32rem)");
 const categoryIds = links.map((link, index) => index ? link.hash.slice(1) : "");
-const syncDropdowns = [
-  setupDropdown(category, links.map((link, index) => [categoryIds[index], link.firstChild.textContent])),
-  setupDropdown(proof, [["", "All scopes"], ...scopes.map((button) => [button.value])]),
-  setupDropdown(order, [
-    ["category", "By category"],
-    ["proof", "By proof scope", "By proof"],
-    ["name", "By name"],
-  ]),
-];
+const syncCategory = setupDropdown(category, links.map((link, index) => [
+  categoryIds[index], link.firstChild.textContent,
+]));
+const syncProof = setupDropdown(proof, [["", "All scopes"], ...scopes.map((button) => [button.value])]);
+const syncOrder = setupDropdown(order, [
+  ["category", "By category"],
+  ["relevance", "Best match"],
+  ["proof", "By proof scope", "By proof"],
+  ["name", "By name"],
+]);
 const controls = { q: query, category, proof, order };
 
 function restoreView() {
@@ -74,7 +94,7 @@ function restoreView() {
 function catalogUrl(page) {
   const url = new URL(location.href);
   for (const [key, field] of Object.entries(controls)) {
-    if (!field.value || (field === order && field.value === "category")) url.searchParams.delete(key);
+    if (!field.value) url.searchParams.delete(key);
     else url.searchParams.set(key, field.value);
   }
   if (page > 1) url.searchParams.set("page", page);
@@ -88,11 +108,12 @@ function renderPagination(page, pageCount) {
     pager.replaceChildren();
     if (pager.hidden) continue;
 
-    function addLink(number, text, label) {
+    function addLink(number, label, direction) {
       const active = number === page;
       const disabled = number < 1 || number > pageCount;
       const item = document.createElement(active || disabled ? "span" : "a");
-      item.textContent = text;
+      if (direction) item.className = `page-arrow ${direction}`;
+      else item.textContent = number;
       item.setAttribute("aria-label", label);
       if (active) item.setAttribute("aria-current", "page");
       else if (disabled) item.setAttribute("aria-disabled", "true");
@@ -104,12 +125,12 @@ function renderPagination(page, pageCount) {
       pager.append(item);
     }
 
-    addLink(page - 1, "←", "Previous page");
+    addLink(page - 1, "Previous page", "previous");
     const first = Math.max(1, Math.min(page - 2, pageCount - 4));
     for (let n = first; n <= Math.min(first + 4, pageCount); n++) {
-      addLink(n, String(n), `Page ${n}`);
+      addLink(n, `Page ${n}`);
     }
-    addLink(page + 1, "→", "Next page");
+    addLink(page + 1, "Next page", "next");
   }
 }
 
@@ -131,6 +152,7 @@ const alphabetical = [...entries].sort((a, b) => a.name.localeCompare(b.name, "e
 // Sort the complete result set before slicing it into pages.
 const orders = {
   category: entries,
+  relevance: entries,
   name: alphabetical,
   proof: scopes.flatMap((button) => alphabetical.filter((entry) => entry.scope === button.value)),
 };
@@ -167,9 +189,9 @@ function addGroup(title, rows, definition) {
   sortedList.append(section);
 }
 
-function renderGroups(matches) {
+function renderGroups(matches, sortOrder) {
   const wasSorted = list.hidden;
-  const byCategory = order.value === "category";
+  const byCategory = sortOrder === "category" || (sortOrder === "relevance" && !query.value.trim());
   list.hidden = !byCategory;
   sortedList.hidden = byCategory;
   if (byCategory) {
@@ -184,7 +206,9 @@ function renderGroups(matches) {
   }
 
   sortedList.replaceChildren();
-  if (order.value === "name") {
+  if (sortOrder === "relevance") {
+    addGroup("Search results", matches);
+  } else if (sortOrder === "name") {
     addGroup("Libraries A–Z", matches);
   } else {
     for (const button of scopes) {
@@ -195,12 +219,16 @@ function renderGroups(matches) {
 }
 
 function filterLibraries(requestedPage = 1) {
-  for (const sync of syncDropdowns) sync();
-  const terms = query.value.toLowerCase().split(/\s+/).filter(Boolean);
+  syncCategory();
+  syncProof();
+  const terms = normalize(query.value).split(/\s+/).filter(Boolean);
+  const sortOrder = syncOrder(terms.length ? "relevance" : "category");
+  const catalogOnly = terms.join(" ") === "catalog only";
   const totals = new Map();
   const increment = (key) => totals.set(key, (totals.get(key) || 0) + 1);
-  const matches = orders[order.value].filter((entry) => {
-    const textMatch = terms.every((term) => entry.text.includes(term));
+  const matches = orders[sortOrder].filter((entry) => {
+    const textMatch = catalogOnly ? !entry.pinnable : terms.every((term) =>
+      term === "fang" ? entry.pinnable : entry.text.includes(term));
     const scopeMatch = !proof.value || proof.value === entry.scope;
     const categoryMatch = !category.value || category.value === entry.group.id;
     // Each filter shows how many results that choice would give with the other filters.
@@ -211,6 +239,7 @@ function filterLibraries(requestedPage = 1) {
     if (textMatch && categoryMatch) increment(entry.scope);
     return textMatch && scopeMatch && categoryMatch;
   });
+  if (terms.length && sortOrder === "relevance") rankMatches(matches, terms);
 
   links.forEach((link, index) => {
     const id = categoryIds[index];
@@ -227,7 +256,7 @@ function filterLibraries(requestedPage = 1) {
   const start = (page - 1) * PAGE_SIZE;
   const visible = matches.slice(start, start + PAGE_SIZE);
   for (const entry of entries) entry.row.hidden = !visible.includes(entry);
-  renderGroups(visible);
+  renderGroups(visible, sortOrder);
   renderPagination(page, pageCount);
   resultCount.textContent = pageCount > 1
     ? `${start + 1}–${start + visible.length} of ${total} libraries`
