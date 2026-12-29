@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge-flat.svg" alt="Awesome"></a>
-  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-211-0969da" alt="Libraries: 211"></a>
-  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-151_of_211-1a7f37" alt="Core behavior proved in 151 of 211 libraries"></a>
+  <a href="#libraries"><img src="https://img.shields.io/badge/libraries-216-0969da" alt="Libraries: 216"></a>
+  <a href="#proof-coverage"><img src="https://img.shields.io/badge/core_behavior_proved-156_of_216-1a7f37" alt="Core behavior proved in 156 of 216 libraries"></a>
 </p>
 
 <p align="center">
@@ -82,9 +82,9 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 The label next to each library summarizes what its proofs cover. For example, a checksum library can prove that it returns the expected checksum for every input, or it can prove that it reads the input safely.
 
 - 🟢 **Core** — Core behavior proved\
-  **151 libraries (72%)** — The proofs show that each core function returns the result its specification defines.
+  **156 libraries (72%)** — The proofs show that each core function returns the result its specification defines.
 - 🟠 **Partial** — Some results proved\
-  **57 libraries (27%)** — The proofs show that some core functions return the results their specifications define.
+  **57 libraries (26%)** — The proofs show that some core functions return the results their specifications define.
 - 🟠 **Specific** — Specific guarantees\
   **1 library (0%)** — Proofs cover particular rules, such as avoiding data races.
 - 🔴 **Memory** — Memory safety\
@@ -199,6 +199,7 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [raft-rattle](https://github.com/jiayaoqijia/raft-rattle) | 🟠&nbsp;Partial | The Raft core of one node. Proved: one vote per term, commits never go back, and only with a majority. Not about whole clusters. |
 | [rattle-dataframe](https://github.com/alexvresearch/rattle-dataframe) | 🟠&nbsp;Partial | Typed tables, joins, grouping, and Arrow and Parquet I/O. <!-- site-details: Typed tables and nullable batches with joins, grouping, and Arrow and Parquet I/O. Proofs cover selected transforms and byte reads. --> |
 | [rattle-parallel](https://github.com/alexvresearch/rattle-parallel) | 🟢&nbsp;Core | Rayon-style collections with proved results for maps, folds, searches, and sorting. <!-- site-details: Rayon-style parallel collections with proved results for maps, filters, reductions, scans, searches, and stable sorting under the stated callback conditions. --> |
+| [rattle-query](https://github.com/alexvresearch/rattle-query) | 🟢&nbsp;Core | In-memory SQL results and errors provably match the library’s specification, though equivalence of indexed joins to testing every row pair remains unproved. <!-- site-details: Runs SQL on in-memory tables. Proofs show that results and errors match the library’s specification, which describes indexed joins. Equivalence to checking every pair of rows remains unproved. Tests compare queries with SQLite. --> |
 | [rbtree-rattle](https://github.com/jiayaoqijia/rbtree-rattle) | 🟢&nbsp;Core | Sorted map backed by a red-black tree, with double-ended range iterators. |
 | [redb-rattle](https://github.com/jiayaoqijia/redb-rattle) | 🟠&nbsp;Partial | An embedded key-value store with transactions: a crash at any point of a commit leaves the old state or the new one, proved under a stated model of the disk. Its own file format, and no pages are freed yet. |
 | [roaring-rattle](https://github.com/jiayaoqijia/roaring-rattle) | 🟢&nbsp;Core | Compressed u32 sets with ordered iteration, set algebra and page-based range updates. <!-- site-details: Proved membership, cardinality, ordered traversal, min, max and four set operations. Tested against Rust Roaring and BTreeSet. No serialization, rank, select or 64-bit keys. --> |
@@ -310,8 +311,12 @@ bls12_381-rattle, c-kzg-rattle, ed25519-dalek-rattle, k256-rattle, p256-rattle, 
 | [quick-xml-rattle](https://github.com/jiayaoqijia/quick-xml-rattle) | 🟢&nbsp;Core | Pull UTF-8 XML events from slices or chunks, resolve namespaces and write bounded output. No full document validation. Deep or wide inputs can take quadratic time. |
 | [rand_core-rattle](https://github.com/jiayaoqijia/rand_core-rattle) | 🟢&nbsp;Core | Random-generator traits, seed expansion, and block buffering. It makes no random numbers itself. |
 | [raptorq-rattle](https://github.com/jiayaoqijia/raptorq-rattle) | 🟠&nbsp;Partial | Restores data from any large enough set of packets (RFC 6330). A block that decodes is proved to be the original. Slow. |
+| [rattle-compression](https://github.com/alexvresearch/rattle-compression) | 🟢&nbsp;Core | Six compression formats with proved round trips and tested interoperability. <!-- site-details: DEFLATE, GZIP, zlib, Snappy, LZ4 and Zstandard. Readers follow the format specifications in the library and writers preserve the input on decoding. Tests compare other implementations. --> |
 | [rattle-machine-learning](https://github.com/alexvresearch/rattle-machine-learning) | 🟢&nbsp;Core | Classical ML with proved results for fitting, prediction, and evaluation. <!-- site-details: Classical machine learning with proved results for fitting, clustering, predictions, pipelines, and cross-validation. Contracts specify the floating-point operations and their order. --> |
 | [rattle-protobuf](https://github.com/IbraheemNofal/rattle-protobuf) | 🟠&nbsp;Partial | Protobuf wire decoder with a proof for variable-length integers. <!-- site-details: Protocol Buffers wire decoder with a result proof for variable-length integers and reference tests for message traversal. --> |
+| [rattle-sparse-matrices](https://github.com/alexvresearch/rattle-sparse-matrices) | 🟢&nbsp;Core | Sparse products and solvers with proved floating-point steps and no convergence guarantee. <!-- site-details: Sparse matrix operations and linear solvers. Proofs specify the floating-point operations and stopping rules. Tests measure accuracy. Iterative solvers may stop before convergence. --> |
+| [rattle-statistics](https://github.com/alexvresearch/rattle-statistics) | 🟢&nbsp;Core | Distributions, hypothesis tests and confidence intervals with proved floating-point steps and tested accuracy. <!-- site-details: Proofs specify the floating-point operations for distributions, hypothesis tests and confidence intervals. Tests measure numerical accuracy. --> |
+| [rattle-timezones](https://github.com/alexvresearch/rattle-timezones) | 🟢&nbsp;Core | Time zone conversions with proofs that local times map to exactly the matching UTC instants. <!-- site-details: Finds every UTC instant for a local time exactly once, including skipped and repeated hours. Tests compare the bundled IANA zone data with Python. --> |
 | [reed-solomon-erasure-rattle](https://github.com/jiayaoqijia/reed-solomon-erasure-rattle) | 🟢&nbsp;Core | Reed-Solomon recovery from any k intact shards in a GF(256) stripe of up to 256 shards. <!-- site-details: Proved systematic encoding, acceptance of valid stripes and recovery after known erasures. Tested rejection of inconsistent parity and comparisons with Rust. No detection of silent corruption from k rows or 16-bit field. --> |
 | [rmp-rattle](https://github.com/jiayaoqijia/rmp-rattle) | 🟢&nbsp;Core | MessagePack headers with borrowed string and byte payloads. <!-- site-details: MessagePack length headers for maps, arrays, strings and binary data, with borrowed string and byte payloads. --> |
 | [ruint-rattle](https://github.com/jiayaoqijia/ruint-rattle) | 🟢&nbsp;Core | Unsigned integers of 256 bits, as Ethereum uses them. Not constant-time, so not for secret keys. |
