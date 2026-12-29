@@ -134,6 +134,36 @@ class LibraryPages(unittest.TestCase):
             self.assertEqual(order.inner_text(), "By category")
 
     @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_open_catalog_menus_follow_scroll(self):
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page(viewport={"width": 375, "height": 667}, has_touch=True)
+            page.route("https://**/*", lambda route: route.abort())
+            page.goto((self.root / "index.html").as_uri())
+            page.evaluate("document.fonts.ready")
+            header = page.locator(".site-header").bounding_box()["height"]
+            for selector in ("#category-filter", "#proof-filter", "#order"):
+                with self.subTest(selector=selector):
+                    page.evaluate("window.scrollTo(0, 0)")
+                    trigger = page.locator(selector)
+                    trigger.tap()
+                    menu = page.get_by_role("menu")
+                    self.assertLess(menu.bounding_box()["y"], trigger.bounding_box()["y"])
+                    # Scroll the page, not the options, until the toolbar sticks.
+                    page.evaluate("""() => new Promise(resolve => {
+                      window.addEventListener("scroll", () => requestAnimationFrame(() => resolve()), { once: true });
+                      window.scrollBy(0, 500);
+                    })""")
+                    box = menu.bounding_box()
+                    self.assertGreaterEqual(box["y"], header)
+                    self.assertLessEqual(box["y"] + box["height"], 667)
+                    self.assertTrue(menu.locator('[aria-checked="true"]:focus').is_visible())
+                    page.keyboard.press("Escape")
+                    self.assertFalse(menu.is_visible())
+                    self.assertTrue(trigger.evaluate("el => el === document.activeElement"))
+
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
     def test_catalog_focus_clears_sticky_controls(self):
         from playwright.sync_api import sync_playwright
 

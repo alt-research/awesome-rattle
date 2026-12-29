@@ -51,13 +51,19 @@ function setupDropdown(trigger, options) {
   }
   compact.addEventListener("change", updateLabel);
 
-  // Fit the popup around the trigger without scrolling the page.
-  function placeMenu() {
+  // Measure on open and resize. Scrolling can move the trigger without resizing it.
+  let menuHeight;
+  function measureMenu() {
     menu.style.removeProperty("--menu-space");
+    menuHeight = menu.offsetHeight;
+    placeMenu();
+  }
+
+  function placeMenu() {
     const { top, bottom } = trigger.getBoundingClientRect();
     const above = top - document.querySelector(".site-header").getBoundingClientRect().bottom;
     const below = document.documentElement.clientHeight - bottom;
-    const upward = below < menu.offsetHeight + 12 && above > below;
+    const upward = below < menuHeight + 12 && above > below;
     menu.classList.toggle("opens-up", upward);
     menu.style.setProperty("--menu-space", ((upward ? above : below) - 12) + "px");
   }
@@ -66,9 +72,12 @@ function setupDropdown(trigger, options) {
     menu.hidden = !open;
     trigger.setAttribute("aria-expanded", String(open));
     if (open) {
-      placeMenu();
+      measureMenu();
+      window.addEventListener("scroll", placeMenu);
       menu.scrollTop = selected.offsetTop - (menu.clientHeight - selected.offsetHeight) / 2;
       selected.focus({ preventScroll: true });
+    } else {
+      window.removeEventListener("scroll", placeMenu);
     }
   }
   function close() {
@@ -103,7 +112,7 @@ function setupDropdown(trigger, options) {
   document.addEventListener("focusin", dismiss);
   window.addEventListener("resize", () => {
     if (menu.hidden) return;
-    if (trigger.offsetWidth) placeMenu();
+    if (trigger.offsetWidth) measureMenu();
     else toggle(false);
   });
   return sync;
