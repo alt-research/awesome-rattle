@@ -133,6 +133,31 @@ class LibraryPages(unittest.TestCase):
             query.fill("serde-json")
             self.assertEqual(order.inner_text(), "By category")
 
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_catalog_focus_clears_sticky_controls(self):
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page(has_touch=True)
+            page.route("https://**/*", lambda route: route.abort())
+            for width, height, search in [(375, 667, ""), (390, 844, "?order=name&proof=Core")]:
+                with self.subTest(width=width):
+                    page.set_viewport_size({"width": width, "height": height})
+                    page.goto((self.root / "index.html").as_uri() + search + "#libraries")
+                    page.evaluate("document.fonts.ready")
+                    page.locator("#library-query").focus()
+                    for key in ("Tab", "Shift+Tab"):
+                        for _ in range(32):
+                            page.keyboard.press(key)
+                            hidden = page.evaluate("""() => {
+                              const target = document.activeElement;
+                              if (!target.closest(".library-group")) return false;
+                              const top = target.getBoundingClientRect().top;
+                              const bar = document.querySelector("#catalog-controls");
+                              return top < bar.getBoundingClientRect().bottom - 1;
+                            }""")
+                            self.assertFalse(hidden, f"{key} hid a catalog control")
+
     def test_detail_routes(self):
         routes = re.findall(r'class="library-name" href="\./(libs/[^"]+/)"', self.index)
         self.assertEqual(len(routes), len(self.catalog.libraries))
