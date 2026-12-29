@@ -3,4 +3,6 @@
   <url>
     <loc>https://fang.rattle.to/</loc>
   </url>
+  <url><loc>https://fang.rattle.to/builder/</loc></url>
+  <url><loc>https://fang.rattle.to/quickstart/</loc></url>
 </urlset>

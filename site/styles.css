@@ -87,7 +87,7 @@ button, select { cursor: pointer; }
 }
 .arrow-out::after, .resources li > a::after { --icon: var(--external-arrow); }
 .arrow-up::after { rotate: -90deg; }
-.guide-link::after, .proof-links a::after, .section-title a::after,
+.guide-link::after, .proof-links a::after, .fang-links a::after, .section-title a::after,
 .proof-guide .arrow-right::after, .resources li > a::after { margin-left: .3em; }
 .resources li > a::after, .site-footer .arrow-out::after { width: .85em; height: .85em; }
 .select::after, .notes summary::after, :is(.declarations, .library-group) summary::before { --icon: var(--chevron); }
@@ -511,10 +511,9 @@ input:not(:placeholder-shown) + kbd { display: none; }
   z-index: 1;
   width: max(100%, 11rem);
   max-height: 45vh;
-  max-height: 45dvh;
+  max-height: min(45dvh, var(--menu-space, 45dvh));
   overflow-y: auto;
   overscroll-behavior: contain;
-  scroll-margin-bottom: .75rem;
   padding: .25rem;
   background: var(--paper);
   border: 1px solid var(--muted);
@@ -522,6 +521,7 @@ input:not(:placeholder-shown) + kbd { display: none; }
   box-shadow: 0 .3rem .8rem #0030201a;
   font-size: 1rem;
 }
+.select-menu.opens-up { top: auto; bottom: calc(100% + .35rem); }
 .category .select-menu { left: 0; right: auto; width: max(100%, min(17rem, 90vw)); }
 .select-menu button {
   display: flex;
@@ -686,7 +686,7 @@ code { font-size: .92em; }
   padding-block: clamp(2rem, 3.6vw, 3.25rem);
   border-bottom: 1px solid var(--ink);
 }
-.library-heading nav:first-child, .library-title, .proof-links, .command-options, .section-title,
+.library-heading nav:first-child, .library-title, .proof-links, .fang-links, .command-options, .section-title,
 .library-detail .upstream, .library-actions a, .library-files a, .library-detail h2 {
   display: flex;
   align-items: center;
@@ -753,7 +753,8 @@ code { font-size: .92em; }
 .section-title h2 img { margin-left: -.1rem; }
 .section-title strong { font-weight: 600; color: var(--pine); }
 .library-body p { max-width: 75ch; }
-.proof-links { gap: .75rem 2rem; margin-top: 1.25rem; font-size: 1rem; flex-wrap: wrap; }
+.fang-links { padding-top: .5rem; font-weight: 600; }
+.proof-links, .fang-links { gap: .75rem 2rem; margin-top: 1.25rem; font-size: 1rem; flex-wrap: wrap; }
 .command-options label { display: flex; align-items: center; gap: .45rem; cursor: pointer; font-size: 1rem; }
 .command-options input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--pine); cursor: pointer; }
 .fang-command {
@@ -909,7 +910,7 @@ code { font-size: .92em; }
   .footer-base { gap: .65rem 1.25rem; }
 }
 @media (max-width: 32rem) {
-  .proof-links { column-gap: 1rem; }
+  .proof-links, .fang-links { column-gap: 1rem; }
   .proof-links a span { display: none; }
   .footer-grid { grid-template-columns: .83fr .95fr 1.25fr; gap: 1.5rem .5rem; font-size: .9375rem; }
   .footer-base { font-size: .875rem; gap: .5rem 1rem; }

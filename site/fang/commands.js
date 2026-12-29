@@ -73,29 +73,6 @@ document.addEventListener("keydown", event => {
 });
 filter();
 
-const copyStatus = document.querySelector("#copy-status");
-const template = document.querySelector("#copy");
 for (const code of document.querySelectorAll("#install-command, dt code")) {
-  const button = template.content.firstElementChild.cloneNode(true);
-  const label = code.id ? "Copy install command" : "Copy " + code.textContent;
-  button.setAttribute("aria-label", label);
-  let timer;
-  button.addEventListener("click", async () => {
-    clearTimeout(timer);
-    button.classList.remove("copied");
-    delete button.dataset.error;
-    copyStatus.textContent = "";
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      button.classList.add("copied");
-      copyStatus.textContent = "Copied " + code.textContent;
-      timer = setTimeout(() => button.classList.remove("copied"), 1000);
-    } catch {
-      window.getSelection().selectAllChildren(code);
-      button.dataset.error = "Text selected. Copy manually.";
-      copyStatus.textContent = button.dataset.error + " " + code.textContent;
-      timer = setTimeout(() => { delete button.dataset.error; }, 3000);
-    }
-  });
-  code.parentElement.append(button);
+  addCopy(code, code.id ? "Copy install command" : "Copy " + code.textContent);
 }

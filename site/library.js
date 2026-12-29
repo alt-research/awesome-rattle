@@ -79,6 +79,12 @@ if (command) {
     preview.parentElement.hidden = false;
     function syncPreview() {
       command.textContent = addCommand + (preview.checked ? " --dry-run" : "");
+      for (const link of document.querySelectorAll(".fang-links a")) {
+        const url = new URL(link.href);
+        if (preview.checked) url.searchParams.set("dry-run", "1");
+        else url.searchParams.delete("dry-run");
+        link.href = url.href;
+      }
       reset();
     }
     preview.addEventListener("change", syncPreview);

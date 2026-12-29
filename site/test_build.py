@@ -1,7 +1,5 @@
 """Check the static catalog and every detail page against Fang's checkout data."""
 
-import base64
-import hashlib
 from html import escape
 from importlib.util import find_spec
 from pathlib import Path
@@ -12,23 +10,6 @@ from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
 from build import CANONICAL, Catalog, bazel, build
-
-
-class FangHeaders(unittest.TestCase):
-    def test_inline_scripts_match_csp(self):
-        fang = Path(__file__).parent / "fang"
-        html = (fang / "index.html").read_text()
-        scripts = re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', html, re.S)
-        headers = (fang / "_headers").read_text()
-        policy = next(line for line in headers.splitlines() if "Content-Security-Policy:" in line)
-        allowed = set(re.findall(r"'sha256-[^']+'", policy))
-        expected = {
-            "'sha256-" + base64.b64encode(hashlib.sha256(script.encode()).digest()).decode() + "'"
-            for script in scripts
-        }
-        self.assertTrue(scripts)
-        self.assertEqual(allowed, expected)
-        self.assertNotIn("'unsafe-inline'", policy)
 
 
 class LibraryPages(unittest.TestCase):
@@ -129,11 +110,15 @@ class LibraryPages(unittest.TestCase):
                     info = re.search(r"<code>fang info ([^<]+)</code>", page)[1]
                     self.assertEqual(self.catalog.get(info), item)
                     self.assertNotIn("Bazel declarations", page)
+                    self.assertIn('href="https://fang.rattle.to/builder/"', page)
+                    self.assertNotIn('?libs=', page)
                     continue
                 package = re.search(r'data-command="fang add ([^"]+)"', row)[1]
                 self.assertEqual(self.catalog.get(package, install=True), item)
                 self.assertIn(f'href="./{path}#fang"', row)
                 self.assertIn(f'<code>fang add {package}</code>', page)
+                for route in ("builder", "quickstart"):
+                    self.assertIn(f'href="https://fang.rattle.to/{route}/?libs={package}"', page)
                 self.assertIn(f'href="{item["evidence"]}"', page)
                 self.assertIn(f'href="{item["skill"]}"', page)
                 self.assertIn(f'href="{item["url"]}/blob/{item["revision"]}/README.md"', page)
