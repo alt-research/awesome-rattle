@@ -1,5 +1,4 @@
 """Refresh catalog data from one Awesome Rattle commit, independently of the CLI."""
-from contextlib import suppress
 from http.client import HTTPException
 import json
 import os
@@ -10,7 +9,8 @@ from .catalog import Catalog, PIN
 from .project import parse_json, read_json, write
 
 REPOSITORY = "alt-research/awesome-rattle"
-MASTER = f"https://api.github.com/repos/{REPOSITORY}/git/ref/heads/master"
+GIT_API = f"https://api.github.com/repos/{REPOSITORY}/git"
+MASTER = f"{GIT_API}/ref/heads/master"
 MAX_BYTES = 4 * 1024 * 1024
 
 
@@ -56,6 +56,12 @@ def latest_revision():
     revision = target.get("sha")
     if not isinstance(revision, str) or not PIN.fullmatch(revision):
         raise ValueError("Invalid GitHub commit ID")
+    commit = parse_json(download(f"{GIT_API}/commits/{revision}"), "GitHub commit")
+    if not isinstance(commit, dict) or commit.get("sha") != revision:
+        raise ValueError("GitHub returned a different catalog commit")
+    verification = commit.get("verification")
+    if not isinstance(verification, dict) or verification.get("verified") is not True:
+        raise ValueError("The catalog commit signature has not been verified by GitHub")
     return revision
 
 
@@ -85,12 +91,7 @@ def manage_catalog(action):
             raise ValueError(f"Unknown catalog action: {action}")
         try:
             revision = latest_revision()
-            # Missing or invalid data can be repaired by downloading both files.
-            if path.exists():
-                with suppress(ValueError):
-                    cached = active_catalog()
-                    if cached.revision == revision:
-                        return cached
+        # Replace legacy or locally edited cache contents even when the revision matches.
             snapshot = fetch_snapshot(revision)
             catalog = Catalog(snapshot=snapshot)
         except (OSError, HTTPException, ValueError) as error:

@@ -7,7 +7,7 @@ Base URL: https://fang.rattle.to/
 Fang supports Linux and macOS. Install the Go launcher with Go 1.23 or later and use Python 3.10 or later to run it.
 
 ```sh
-go install github.com/alt-research/awesome-rattle/cmd/fang@master
+go install github.com/alt-research/awesome-rattle/cmd/fang@v0.1.0
 fang search --kind library checksum
 fang info adler2
 ```

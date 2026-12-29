@@ -7,7 +7,7 @@ site=$(cd "$(dirname "$0")" && pwd)
 assets="$site/../../tools/assets"
 mkdir -p "$1/fonts"
 out=$(cd "$1" && pwd)
-cp "$site/commands.js" "$site/package.svg" \
+cp "$site/commands.js" "$site/package.svg" "$site/_headers" \
    "$site/llms.txt" "$site/robots.txt" "$site/sitemap.xml" "$out/"
 cp "$site/../fonts/"* "$out/fonts/"
 cp "$site/../navigation.js" "$site/../dropdown.js" "$assets/fang-social.png" \

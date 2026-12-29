@@ -31,7 +31,7 @@ jobs:
         run: |
           python3.12 -m venv "$RUNNER_TEMP/fang-venv"
           export PATH="$RUNNER_TEMP/fang-venv/bin:$PATH"
-          python -m pip install -r tools/requirements-mcp.txt
+          python -m pip install --require-hashes -r tools/requirements-mcp.txt
           go test ./...
           python -B -m unittest discover -s tools/tests
           export GOBIN="$RUNNER_TEMP/fang-bin"
@@ -42,6 +42,12 @@ jobs:
           "$GOBIN/fang" --json info adler2 > "$RUNNER_TEMP/fang.json"
           "$GOBIN/rattle-pkg" --json info adler2 > "$RUNNER_TEMP/rattle-pkg.json"
           cmp "$RUNNER_TEMP/fang.json" "$RUNNER_TEMP/rattle-pkg.json"
+      - name: Audit the locked MCP dependencies
+        uses: pypa/gh-action-pip-audit@1220774d901786e6f652ae159f7b6bc8fea6d266 # v1.1.0
+        with:
+          inputs: tools/requirements-mcp.txt
+          require-hashes: true
+          no-deps: true
       - name: Build and check both standalone filenames
         run: |
           export PATH="$RUNNER_TEMP/fang-venv/bin:$PATH"
@@ -57,6 +63,7 @@ jobs:
           sh site/fang/build.sh "$RUNNER_TEMP/fang-site"
           cd "$RUNNER_TEMP/fang-site"
           test -s fang-favicon.svg
+          grep -Fq 'Content-Security-Policy:' _headers
           assets=(style.css navigation.js dropdown.js commands.js)
           version=$(cat "${assets[@]}" | sha256sum | cut -c1-12)
           for asset in "${assets[@]}"; do
