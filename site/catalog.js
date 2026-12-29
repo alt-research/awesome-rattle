@@ -80,6 +80,19 @@ const syncOrder = setupDropdown(order, [
 ]);
 const controls = { q: query, category, proof, order };
 
+// Keep counts in the open menus only. The closed buttons show just the filter names.
+function menuCounts(trigger) {
+  const menu = document.getElementById(trigger.getAttribute("aria-controls"));
+  return [...menu.children].map((item) => {
+    const count = document.createElement("span");
+    count.className = "count";
+    item.append(count);
+    return { value: item.value, count };
+  });
+}
+const categoryCounts = menuCounts(category);
+const proofCounts = menuCounts(proof);
+
 function restoreView() {
   const params = new URLSearchParams(location.search);
   for (const [key, field] of Object.entries(controls)) {
@@ -227,19 +240,21 @@ function filterLibraries(requestedPage = 1) {
   const terms = normalize(query.value).split(/\s+/).filter(Boolean);
   const sortOrder = syncOrder(terms.length ? "relevance" : "category");
   const catalogOnly = terms.join(" ") === "catalog only";
-  const totals = new Map();
-  const increment = (key) => totals.set(key, (totals.get(key) || 0) + 1);
+  const categoryTotals = new Map();
+  const proofTotals = new Map();
+  function increment(totals, value) {
+    // The empty value clears this filter while retaining the other one.
+    totals.set("", (totals.get("") || 0) + 1);
+    totals.set(value, (totals.get(value) || 0) + 1);
+  }
   const matches = orders[sortOrder].filter((entry) => {
     const textMatch = catalogOnly ? !entry.pinnable : terms.every((term) =>
       term === "fang" ? entry.pinnable : entry.text.includes(term));
     const scopeMatch = !proof.value || proof.value === entry.scope;
     const categoryMatch = !category.value || category.value === entry.group.id;
     // Each filter shows how many results that choice would give with the other filters.
-    if (textMatch && scopeMatch) {
-      increment("");
-      increment(entry.group.id);
-    }
-    if (textMatch && categoryMatch) increment(entry.scope);
+    if (textMatch && scopeMatch) increment(categoryTotals, entry.group.id);
+    if (textMatch && categoryMatch) increment(proofTotals, entry.scope);
     return textMatch && scopeMatch && categoryMatch;
   });
   if (terms.length && sortOrder === "relevance") rankMatches(matches, terms);
@@ -247,12 +262,14 @@ function filterLibraries(requestedPage = 1) {
   links.forEach((link, index) => {
     const id = categoryIds[index];
     link.setAttribute("aria-current", String(id === category.value));
-    link.querySelector("span").textContent = totals.get(id) || 0;
+    link.querySelector("span").textContent = categoryTotals.get(id) || 0;
   });
   for (const button of scopes) {
     button.setAttribute("aria-pressed", String(button.value === proof.value));
-    button.querySelector(".count").textContent = totals.get(button.value) || 0;
+    button.querySelector(".count").textContent = proofTotals.get(button.value) || 0;
   }
+  for (const { value, count } of categoryCounts) count.textContent = categoryTotals.get(value) || 0;
+  for (const { value, count } of proofCounts) count.textContent = proofTotals.get(value) || 0;
   const total = matches.length;
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const page = Math.min(requestedPage, pageCount);
