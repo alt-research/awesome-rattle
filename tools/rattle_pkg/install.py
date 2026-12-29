@@ -1,4 +1,5 @@
 """Install a binary from the successful build's outputs, independent of bazel-bin symlinks."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -95,6 +96,7 @@ def install(project, target, locked, bin_dir, force, dry_run):
         raise ValueError("A bin directory cannot contain a PATH separator")
     dest = directory / target.split(":")[1]
     check_destination(dest, force)
+    digest = None
     if not dry_run:
         with TemporaryDirectory() as log:
             events = Path(log) / "events.json"
@@ -109,6 +111,11 @@ def install(project, target, locked, bin_dir, force, dry_run):
         with TemporaryDirectory(dir=directory) as staging:
             temp = Path(staging) / dest.name
             shutil.copyfile(source, temp)
+            digest = hashlib.sha256()
+            with temp.open("rb") as binary:
+                for chunk in iter(lambda: binary.read(1024 * 1024), b""):
+                    digest.update(chunk)
+            digest = digest.hexdigest()
             temp.chmod(0o755)
             if force:
                 temp.replace(dest)
@@ -118,4 +125,5 @@ def install(project, target, locked, bin_dir, force, dry_run):
     text = f"{'Would build and install' if dry_run else 'Installed'} {target} to {dest}"
     if not on_path:
         text += f'\nTo use it in this shell, run export PATH={shlex.quote(str(directory))}:"$PATH"'
-    return dict(target=target, path=str(dest), on_path=on_path, dry_run=dry_run, locked=locked), text
+    return dict(target=target, path=str(dest), on_path=on_path, dry_run=dry_run, locked=locked,
+                sha256=digest, proof_status="delegated_to_bazel"), text

@@ -1,4 +1,5 @@
 """Black-box installation checks with a deterministic Bazel event stream."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -59,11 +60,15 @@ class Install(unittest.TestCase):
     def test_preview_and_install(self):
         data = json.loads(self.call("--json", "install", "--dry-run", RATTLE_BIN="", HOME=str(self.base)))
         self.assertEqual(data["path"], str(self.base / ".local/bin/demo"))
+        self.assertIsNone(data["sha256"])
+        self.assertEqual(data["proof_status"], "delegated_to_bazel")
         self.assertFalse((self.base / ".local").exists())
         self.assertFalse(self.called.exists())
         (self.root / "MODULE.bazel.lock").write_text("{}")
         data = json.loads(self.call("--json", "install", "--locked", cwd=self.root / "src"))
         self.assertEqual(data["path"], str(self.dest))
+        self.assertEqual(data["sha256"], hashlib.sha256(self.dest.read_bytes()).hexdigest())
+        self.assertEqual(data["proof_status"], "delegated_to_bazel")
         self.assertFalse(data["on_path"])
         args = json.loads(self.called.read_text())
         self.assertEqual(args[:2], ["build", "--lockfile_mode=error"])

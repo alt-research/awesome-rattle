@@ -30,7 +30,7 @@
 With Go 1.23+ and Python 3.10+, try Fang from any directory on Linux or macOS.
 
 ```sh
-go run github.com/alt-research/awesome-rattle/cmd/fang@master search checksum
+go run github.com/alt-research/awesome-rattle/cmd/fang@v0.1.0 search checksum
 ```
 
 ### Install the command
@@ -38,11 +38,11 @@ go run github.com/alt-research/awesome-rattle/cmd/fang@master search checksum
 ```sh
 mkdir -p "$HOME/.local/bin"
 export PATH="$HOME/.local/bin:$PATH"
-GOBIN="$HOME/.local/bin" go install github.com/alt-research/awesome-rattle/cmd/fang@master
+GOBIN="$HOME/.local/bin" go install github.com/alt-research/awesome-rattle/cmd/fang@v0.1.0
 fang --version
 ```
 
-- **Update Fang** by running the install command again. For a fixed version, replace `@master` with `@` followed by a reviewed commit.
+- **Update Fang** by running the install command with a newer [release tag](https://github.com/alt-research/awesome-rattle/releases). Use `fang catalog refresh` for catalog updates.
 - **Choose Python** with `RATTLE_PYTHON` if needed. Fang tries `python3` in your active environment first, then compatible versioned commands such as `python3.13`. The Go launcher's `--version` reports the installed version or checkout revision and works without Python.
 - **Standalone Linux x86-64 builds** [bundle the catalog and Python](#build-a-standalone-manager). For MCP, use the Go launcher in an environment with the Python SDK, or use the checkout launcher. The launcher and standalone binary both use your own Bazel and Rattle toolchain.
 
@@ -75,7 +75,7 @@ The [catalog](../README.md#libraries) supplies descriptions and proof labels. [P
 
 ## Refresh the catalog
 
-Run `fang catalog refresh` from any directory to download the latest listings and pins. Fang validates the README and package index from the same commit before replacing the cache. A failed refresh keeps the last valid snapshot. Search and pin previews work offline.
+Run `fang catalog refresh` from any directory to download the latest listings and pins. Fang checks GitHub’s signature verdict for the catalog commit, then validates the README and package index from that revision before replacing the cache. A failed refresh keeps the last valid snapshot. Search and pin previews work offline.
 
 | Command | Result |
 | --- | --- |
@@ -135,7 +135,7 @@ The installed `hello` prints `20 + 22 = 42`. Use `fang add NAME` to add a depend
 
 - Choose the destination with `--bin-dir DIR`, then `RATTLE_BIN`, then `~/.local/bin`. The command prints a PATH hint when needed and never edits your shell configuration.
 - Preview with `fang install --dry-run`. Use `--force` to replace an existing regular file after a successful build. An ordinary installed file survives `bazel clean`.
-- Use `fang install --locked --force` for a rebuild once the Bazel lock exists. With `--json` before the command, stdout contains the install plan or result and Bazel logs go to stderr.
+- Use `fang install --locked --force` for a rebuild once the Bazel lock exists. With `--json` before the command, stdout contains the install plan or result and Bazel logs go to stderr. A completed install reports the installed file’s SHA-256 in JSON. The proof status is delegated to Bazel and the project’s compiler configuration.
 - In an initialized project with its own BUILD rules, specify one direct local binary, such as `fang install //example:example`. Libraries, aliases, `.dev` targets, target patterns and remote package names are unsupported. The installer expects the Rattle `_binary` rule and one local executable ELF output. It does not bundle runfiles, shared libraries or data files.
 
 ## Existing projects
@@ -209,7 +209,7 @@ Install the optional [Python SDK](https://github.com/modelcontextprotocol/python
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r tools/requirements-mcp.txt
+.venv/bin/python -m pip install --require-hashes -r tools/requirements-mcp.txt
 .venv/bin/python tools/fang mcp
 ```
 

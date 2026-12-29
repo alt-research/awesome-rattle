@@ -28,6 +28,7 @@ class TestRefresh(unittest.TestCase):
         self.pins = json.loads((TOOLS / "packages.json").read_text(encoding="utf-8"))
         self.pins["adler2-rattle"]["revision"] = "c" * 40
         self.ref = json.dumps({"object": {"type": "commit", "sha": "a" * 40}})
+        self.verified = json.dumps({"sha": "a" * 40, "verification": {"verified": True}})
 
     def cli(self, *args, launcher="fang"):
         text = subprocess.check_output(
@@ -41,32 +42,41 @@ class TestRefresh(unittest.TestCase):
         self.cli("init")
         self.cli("add", "adler2")
         before = (self.root / "rattle.lock.json").read_bytes()
-        with patch.object(refresh, "download", side_effect=[self.ref, self.readme, json.dumps(self.pins)]) as fetch:
+        files = [self.ref, self.verified, self.readme, json.dumps(self.pins)]
+        with patch.object(refresh, "download", side_effect=files) as fetch:
             catalog = refresh.manage_catalog("refresh")
         base = f"https://raw.githubusercontent.com/alt-research/awesome-rattle/{'a' * 40}"
         self.assertEqual(fetch.call_args_list, [
-            call(refresh.MASTER), call(base + "/README.md"), call(base + "/tools/packages.json")
+            call(refresh.MASTER), call(f"{refresh.GIT_API}/commits/{'a' * 40}"),
+            call(base + "/README.md"), call(base + "/tools/packages.json")
         ])
         self.assertEqual(self.cli("catalog", "status")["revision"], catalog.revision)
         self.assertEqual(self.cli("catalog", "status", launcher="rattle-pkg")["revision"], catalog.revision)
         self.assertEqual(self.cli("info", "adler2")["revision"], "c" * 40)
         self.assertIn("adler2-rattle", self.cli("outdated"))
         self.assertEqual((self.root / "rattle.lock.json").read_bytes(), before)
-        with patch.object(refresh, "download", return_value=self.ref) as fetch:
+        cached = json.loads(refresh.cache_path().read_bytes())
+        cached["packages"]["adler2-rattle"]["revision"] = "d" * 40
+        refresh.cache_path().write_text(json.dumps(cached))
+        with patch.object(refresh, "download", side_effect=files):
             refresh.manage_catalog("refresh")
-            fetch.assert_called_once_with(refresh.MASTER)
+        self.assertEqual(self.cli("info", "adler2")["revision"], "c" * 40)
         self.assertEqual(self.cli("catalog", "reset")["source"], "bundled")
         self.assertEqual(self.cli("info", "adler2"), Catalog().get("adler2"))
         self.assertFalse(refresh.cache_path().exists())
 
     def test_rejected_downloads_preserve_last_good_catalog(self):
-        with patch.object(refresh, "download", side_effect=[self.ref, self.readme, json.dumps(self.pins)]):
+        with patch.object(refresh, "download", side_effect=[self.ref, self.verified, self.readme, json.dumps(self.pins)]):
             refresh.manage_catalog("refresh")
         previous = refresh.cache_path().read_bytes()
         newer = self.ref.replace("a" * 40, "b" * 40)
+        verified = self.verified.replace("a" * 40, "b" * 40)
         self.pins["adler2-rattle"]["url"] = "https://github.com/changed/adler2-rattle"
-        for responses in ([OSError("offline")], ["{}"], [newer, self.readme, TimeoutError()],
-                          [newer, self.readme, "{}"], [newer, self.readme, json.dumps(self.pins)]):
+        for responses in ([OSError("offline")], ["{}"], [newer, self.verified],
+                          [newer, verified.replace("true", "false")], [newer, "{}"],
+                          [newer, verified, self.readme, TimeoutError()],
+                          [newer, verified, self.readme, "{}"],
+                          [newer, verified, self.readme, json.dumps(self.pins)]):
             with patch.object(refresh, "download", side_effect=responses):
                 with self.assertRaisesRegex(ValueError, "Catalog refresh failed"):
                     refresh.manage_catalog("refresh")
@@ -79,7 +89,7 @@ class TestRefresh(unittest.TestCase):
             path.write_text(invalid)
             with self.assertRaisesRegex(ValueError, "catalog refresh"):
                 refresh.active_catalog()
-        with patch.object(refresh, "download", side_effect=[self.ref, self.readme, json.dumps(self.pins)]):
+        with patch.object(refresh, "download", side_effect=[self.ref, self.verified, self.readme, json.dumps(self.pins)]):
             refresh.manage_catalog("refresh")
         self.assertEqual(refresh.active_catalog().revision, "a" * 40)
 
