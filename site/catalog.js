@@ -18,6 +18,7 @@ window.addEventListener("hashchange", followLegacyLink);
 const PAGE_SIZE = 20;
 const pagers = document.querySelectorAll(".pagination");
 const catalog = document.querySelector("#libraries");
+const toolbar = document.querySelector("#catalog-controls");
 const query = document.querySelector("#library-query");
 const proof = document.querySelector("#proof-filter");
 const category = document.querySelector("#category-filter");
@@ -324,7 +325,16 @@ function updatePlaceholder() {
 compact.addEventListener("change", updatePlaceholder);
 updatePlaceholder();
 
+// The browser can leave keyboard focus behind the sticky filter bar.
+catalog.addEventListener("focusin", (event) => {
+  const target = event.target;
+  if (!target.matches(":focus-visible") || !target.closest(".library-group")) return;
+  // Leave room for the focus outline. The toolbar height changes as filters wrap.
+  const gap = target.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom;
+  if (gap < 6) window.scrollBy(0, gap - 10);
+});
+
 restoreView();
-document.querySelector("#catalog-controls").hidden = false;
+toolbar.hidden = false;
 document.querySelector(".proof-filters").hidden = false;
 catalog.classList.add("interactive");
