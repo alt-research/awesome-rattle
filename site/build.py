@@ -6,6 +6,7 @@ from html import escape
 import json
 from pathlib import Path
 import re
+import shlex
 from shutil import copyfile, copytree
 from string import Template
 import sys
@@ -219,7 +220,10 @@ def library_table(body, labels, catalog, sources, notes_by_url, detail_pages):
         if path in detail_pages:
             raise ValueError(f"Invalid or duplicate library path for {name}")
         plan = catalog.plan([name]) if item["installable"] else None
-        command = f'fang {"add" if plan else "info"} {escape(package)}'
+        arguments = ["fang", "add" if plan else "info"]
+        if package.startswith("-"):
+            arguments.append("--")
+        command = escape(shlex.join([*arguments, package]))
         description = MARKDOWN.renderInline(details)
         detail_pages[path] = library_page(
             item, short, labels[short], description, sources.get(name),

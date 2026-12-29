@@ -1,9 +1,10 @@
 """Check the static catalog and every detail page against Fang's checkout data."""
 
-from html import escape
+from html import escape, unescape
 from importlib.util import find_spec
 from pathlib import Path
 import re
+import shlex
 from tempfile import TemporaryDirectory
 import unittest
 from urllib.parse import parse_qs, urlsplit
@@ -172,8 +173,13 @@ class LibraryPages(unittest.TestCase):
                     self.assertIn("Catalog only", row)
                     self.assertIn("Catalog only", page)
                     self.assertNotIn("fang add ", row + page)
-                    info = re.search(r"<code>fang info ([^<]+)</code>", page)[1]
-                    self.assertEqual(self.catalog.get(info), item)
+                    info = re.search(r"<code>(fang info [^<]+)</code>", page)[1]
+                    package = item["name"].removesuffix("-rattle")
+                    arguments = ["fang", "info"]
+                    if package.startswith("-"):
+                        arguments.append("--")
+                    self.assertEqual(shlex.split(unescape(info)), [*arguments, package])
+                    self.assertEqual(self.catalog.get(package), item)
                     self.assertNotIn("Bazel declarations", page)
                     self.assertIn('href="https://fang.rattle.to/builder/"', page)
                     self.assertNotIn('?libs=', page)
