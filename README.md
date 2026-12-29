@@ -69,6 +69,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 - [llm.rattle](https://github.com/bruce3401/llm.rattle) — Small Llama inference engine with memory-safety proofs and a proved INT8 dot-product routine.
 - [markitdown-rattle](https://github.com/apenugon/markitdown-rattle) — Document-to-Markdown CLI and stdio MCP server with [proved ZIP and XML guards](https://github.com/apenugon/markitdown-rattle/blob/v0.2.1/PROOFS.md) and tests for conversion and MCP behavior.
 - [merm](https://github.com/apenugon/merm) — CLI and stdio MCP server for rendering supported Mermaid diagrams to SVG, with [AnTT proofs for XML escaping and layout helpers](https://github.com/apenugon/merm/blob/c5ee720a0498d7434cd9b59f75fd77216f4ebe54/PROOFS.md).
+- [pbr-rattle](https://github.com/apenugon/pbr-rattle) — Procedural PBR texture synthesizer CLI and stdio MCP server with [AnTT proofs for torus wrapping, blending, and dimension guards](https://github.com/apenugon/pbr-rattle/blob/v0.2.1/PROOFS.md).
 - [rattle-llm-eval](https://github.com/EricFinland/rattle-llm-eval) — Compares test results and proof-checker acceptance for model-written solutions to 20 Rattle coding tasks.
 - [rattle-python](https://github.com/kadaliao/rattle-python) — Python interpreter and typed-subset compiler with memory-safety proofs.
 - [Rattle Solana Client](https://github.com/RattleSolana/Rattle-Solana-Client) — Early Solana client prototype with cluster discovery and a published verification roadmap.
