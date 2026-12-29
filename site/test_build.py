@@ -169,7 +169,7 @@ class LibraryPages(unittest.TestCase):
         with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
             page = browser.new_page(viewport={"width": 375, "height": 667})
             page.route("https://**/*", lambda route: route.abort())
-            page.route(CANONICAL + "**/*", serve)
+            page.route(CANONICAL + "**", serve)
             results = CANONICAL + "?q=rattle&proof=Core&order=name&page=2#libraries"
             page.goto(results)
             rows = page.locator(".library-name:visible")
