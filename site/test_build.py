@@ -23,6 +23,71 @@ class LibraryPages(unittest.TestCase):
         cls.catalog = Catalog()
 
     @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_phone_examples(self):
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page(viewport={"width": 320, "height": 568}, has_touch=True)
+            page.route("https://**/*", lambda route: route.abort())
+            page.goto((self.root / "examples" / "index.html").as_uri())
+            query = page.get_by_role("searchbox")
+            controls = page.get_by_role("search")
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+            page.evaluate("window.scrollBy(0, 800)")
+            self.assertAlmostEqual(controls.bounding_box()["y"], page.locator(".site-header").bounding_box()["height"])
+            query.tap()
+            query.press_sequentially("ethereum")
+            first = page.locator(".resources li:visible > a").first.bounding_box()
+            bar = controls.bounding_box()
+            self.assertGreaterEqual(first["y"], bar["y"] + bar["height"] - 1)
+            self.assertLess(first["y"] + first["height"], 568)
+            self.assertGreaterEqual(first["height"], 44)
+            query.press("Enter")
+            self.assertFalse(query.evaluate("field => field === document.activeElement"))
+            clear = page.get_by_role("button", name="Clear search")
+            self.assertGreaterEqual(clear.bounding_box()["height"], 44)
+            clear.tap()
+            self.assertEqual(query.input_value(), "")
+            page.set_viewport_size({"width": 640, "height": 320})
+            self.assertEqual(controls.evaluate("el => getComputedStyle(el).position"), "static")
+
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_examples_search(self):
+        from playwright.sync_api import sync_playwright
+
+        self.assertNotIn("examples.js", self.index)
+        url = (self.root / "examples" / "index.html").as_uri() + "?q=ETH_RATTLE"
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page(viewport={"width": 390, "height": 800})
+            page.route("https://**/*", lambda route: route.abort())
+            page.goto(url)
+            query = page.get_by_role("searchbox", name="Search examples and applications")
+            links = page.locator(".resources li:visible > a")
+            self.assertEqual(links.all_text_contents(), ["eth-rattle"])
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
+            query.fill("ethereum consensus")
+            page.wait_for_url("**?q=ethereum+consensus")
+            page.reload()
+            self.assertIn("eth-cl-rattle", links.all_text_contents())
+            self.assertNotIn("eth-rattle", links.all_text_contents())
+
+            query.fill("no-such-application")
+            self.assertEqual(links.count(), 0)
+            self.assertEqual(page.get_by_role("status").inner_text(), "No examples match.")
+            page.get_by_role("button", name="Clear search").click()
+            page.wait_for_url(url.split("?")[0])
+            self.assertTrue(query.evaluate("field => field === document.activeElement"))
+            all_names = links.all_text_contents()
+            self.assertIn("eth-rattle", all_names)
+
+            static = browser.new_page(java_script_enabled=False)
+            static.route("https://**/*", lambda route: route.abort())
+            static.goto(url)
+            self.assertFalse(static.locator("#example-search").is_visible())
+            self.assertEqual(static.locator(".resources li:visible > a").all_text_contents(), all_names)
+
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
     def test_search_order_after_clearing_query(self):
         from playwright.sync_api import sync_playwright
 

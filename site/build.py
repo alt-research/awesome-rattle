@@ -27,6 +27,7 @@ CANONICAL = "https://rattle.to/"
 SOCIAL_IMAGE = CANONICAL + "social-card.png"
 IMAGE_ALT = "Awesome Rattle — six stacks of paper representing library categories in the Rattle catalog."
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable("table")
+EXAMPLES = Template((SITE / "examples.html").read_text(encoding="utf-8"))
 PACKAGE = Template((SITE / "package.html").read_text(encoding="utf-8"))
 LIBRARY = Template((SITE / "library.html").read_text(encoding="utf-8"))
 
@@ -373,6 +374,8 @@ def write_pages(output, pages, navigation, asset_version):
         scripts = []
         if not path:
             scripts.extend(("dropdown.js", "catalog.js"))
+        elif path == "examples/":
+            scripts.append("examples.js")
         if not path or detail:
             scripts.append("library.js")
         html = layout.substitute(
@@ -481,7 +484,7 @@ def build(output):
             "Examples",
             "Example Programs & Applications — Awesome Rattle",
             "Explore Rattle programs, from a small expression compiler to databases and web applications.",
-            resource_index(content["Examples and applications"]),
+            EXAMPLES.substitute(examples=resource_index(content["Examples and applications"])),
         ),
         "proofs/": Page(
             "Proof guide",
@@ -497,7 +500,7 @@ def build(output):
         ),
     }
     pages = {**navigation, **detail_pages}
-    app_assets = ("styles.css", "navigation.js", "dropdown.js", "catalog.js", "library.js")
+    app_assets = ("styles.css", "navigation.js", "dropdown.js", "catalog.js", "library.js", "examples.js")
     asset_version = sha256(b"".join((SITE / name).read_bytes() for name in app_assets)).hexdigest()[:12]
     write_pages(output, pages, navigation, asset_version)
     write_discovery_files(output, content, pages)
