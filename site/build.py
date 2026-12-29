@@ -10,8 +10,11 @@ from shutil import copyfile, copytree
 from string import Template
 import sys
 from typing import NamedTuple
+from urllib.parse import urlencode
 
 from markdown_it import MarkdownIt
+
+from library_paths import library_id, slug
 
 
 SITE = Path(__file__).resolve().parent
@@ -38,10 +41,6 @@ class Page(NamedTuple):
 def sections(text, level):
     parts = re.split(rf"(?m)^{'#' * level} (.+)\n", text)
     return dict(zip(parts[1::2], parts[2::2]))
-
-
-def slug(title):
-    return re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
 
 
 def render(text):
@@ -86,13 +85,6 @@ def proof_label(short, label):
         f'<span class="scope" data-scope="{escape(short)}" '
         f'title="{escape(label)}">{escape(short)}</span>'
     )
-
-
-def library_id(name):
-    identifier = slug(name.removesuffix("-rattle"))
-    if not identifier:
-        raise ValueError(f"Invalid library path for {name}")
-    return identifier
 
 
 def category_browser(names, index, category):
@@ -198,6 +190,8 @@ def library_page(item, short, proof, details, source, neighbors, note, fang):
         evidence=escape(evidence), evidence_label=link,
         fang_title="Use with Fang" if item["installable"] else "Find with Fang",
         fang=fang, package=package,
+        builder_text="Open in Builder" if item["installable"] else "Browse Builder",
+        fang_query="?" + urlencode({"libs": name.removesuffix("-rattle")}) if item["installable"] else "",
     )
     description = item["description"].replace("`", "")
     return Page(name, f"{name} — Awesome Rattle", f"{name} — {label}. {description}", body)

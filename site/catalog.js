@@ -116,8 +116,10 @@ function renderPagination(page, pageCount) {
       else item.textContent = number;
       item.setAttribute("aria-label", label);
       if (active) item.setAttribute("aria-current", "page");
-      else if (disabled) item.setAttribute("aria-disabled", "true");
-      else {
+      else if (disabled) {
+        item.setAttribute("role", "link");
+        item.setAttribute("aria-disabled", "true");
+      } else {
         const url = catalogUrl(number);
         url.hash = "libraries";
         item.href = url;

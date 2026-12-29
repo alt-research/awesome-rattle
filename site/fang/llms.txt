@@ -16,6 +16,8 @@ Search and pin previews work offline with the bundled catalog. Run `fang catalog
 
 ## Documentation
 
+- [Quickstart](https://fang.rattle.to/quickstart/) walks through the first project in five steps.
+- [Dependency builder](https://fang.rattle.to/builder/) previews CLI commands, Bazel declarations and JSON plans for selected libraries.
 - [Fang install guide](https://fang.rattle.to/#install): Install the CLI and check its version.
 - [Fang commands and maintenance](https://github.com/alt-research/awesome-rattle/tree/master/tools): Project setup, dependency pins, catalog refresh, and the read-only MCP server.
 - [Awesome Rattle catalog](https://rattle.to/index.md): Rattle libraries, tools, and proof labels in Markdown.

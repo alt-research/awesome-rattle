@@ -1,0 +1,113 @@
+    <header class="work-heading">
+      <div>
+        <h1><i>Fang</i> quickstart</h1>
+        <p>Build your first Rattle project in five steps. Copy each command into your terminal and check the result before continuing.</p>
+      </div>
+      <img src="../manual.svg" width="288" height="155" alt="">
+    </header>
+    <p id="selection-warning" role="status" hidden></p>
+    <div id="guide">
+      <div>
+        <nav aria-label="Quickstart steps" id="steps">
+          <a href="#install"><span>01</span> <span>Install Fang</span></a>
+          <a href="#find"><span>02</span> <span>Find libraries</span></a>
+          <a href="#new"><span>03</span> <span>Create a project</span></a>
+          <a href="#add"><span>04</span> <span>Add dependencies</span></a>
+          <a href="#run"><span>05</span> <span>Build and run</span></a>
+        </nav>
+        <div class="guide-libraries">
+          <h2 id="example-title">Example library</h2>
+          <p id="guide-selection"><a class="arrow-out" href="https://rattle.to/libs/adler2/">adler2</a></p>
+          <a class="arrow-right" href="../builder/">Edit in Builder</a>
+        </div>
+      </div>
+
+      <div id="lesson">
+        <section id="install">
+          <h2>Install Fang</h2>
+          <p>You’ll need Go 1.23 or later and Python 3.10 or later on Linux or macOS. To build the starter in steps 3–5, use x86-64 Linux with Bazel and a bootstrapped Rattle checkout.</p>
+          <div class="install-line"><code id="install-command"><!--email_off-->go install github.com/<wbr>alt-research/<wbr>awesome-rattle/<wbr>cmd/fang@v0.1.0<!--/email_off--></code></div>
+          <p>Check that your shell can find the Go launcher.</p>
+          <div class="install-line"><code>fang --version</code></div>
+          <p class="expected">Fang prints the installed version or checkout revision.</p>
+          <details class="notes">
+            <summary>Command not found?</summary>
+            <p>Add Go’s binary directory to your <code>PATH</code>. If <code>GOBIN</code> is unset, Go normally uses <code>$(go env GOPATH)/bin</code>. Open a new terminal and try again.</p>
+          </details>
+        </section>
+        <section id="find">
+          <h2>Find libraries</h2>
+          <p>Search the local catalog from any directory. Use <code>fang info</code> to see a library’s proof scope, source and pinned revision.</p>
+          <div id="inspect" class="fields" hidden>
+            <label id="inspect-label" for="inspect-name">Library to inspect</label>
+            <div class="dropdown">
+              <button type="button" class="select" id="inspect-name" aria-labelledby="inspect-label inspect-value">
+                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10M7.5 4.5l9 5V13"/>
+                </svg>
+                <span class="select-value" id="inspect-value"></span>
+              </button>
+            </div>
+          </div>
+          <div class="install-line"><code id="search-command">fang search --kind library adler2</code></div>
+          <div class="install-line"><code id="info-command">fang info adler2</code></div>
+          <p class="expected">Look for <code>installable: True</code>, a Git revision and a Bazel target. Compare the result with the site catalog.</p>
+          <div id="reference" hidden>
+            <a class="arrow-out" href="https://rattle.to/libs/adler2/">adler2</a>
+            <span></span>
+            <code></code>
+          </div>
+          <details class="notes">
+            <summary>Missing a library or seeing a different revision?</summary>
+            <p>Run <code>fang catalog refresh</code> to update your local snapshot, then check again. Refreshing leaves project files alone.</p>
+          </details>
+        </section>
+        <section id="new">
+          <h2>Create a project</h2>
+          <p>On x86-64 Linux, start beside your bootstrapped Rattle checkout. Pick a fresh directory. The path after <code>--rattle</code> points from the new project to the checkout’s inner <code>rattle</code> directory.</p>
+          <div id="project-options" hidden>
+            <label for="project">Project name</label>
+            <input type="text" id="project" value="demo" spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="project-error">
+            <p class="fine" role="status" id="project-error"></p>
+          </div>
+          <div class="install-line"><code id="new-command">fang new demo --rattle ../rattle/rattle
+cd demo</code></div>
+          <p class="expected">The new directory contains <code>src/main.rt</code>, <code>rattle.json</code> and the Bazel files for a starter binary.</p>
+          <details class="notes">
+            <summary>Already have a project?</summary>
+            <p>For a Rattle project with a direct dependency on <code>rattle</code> in <code>MODULE.bazel</code>, run <code>fang init</code> at its root instead. The build and run examples below use the starter binary.</p>
+          </details>
+        </section>
+        <section id="add">
+          <h2>Add dependencies</h2>
+          <p>From the project directory, preview the changes. Check each revision against your selection in the <a href="../builder/">dependency builder</a>.</p>
+          <div class="install-line"><code id="preview-command">fang add adler2 --dry-run</code></div>
+          <p class="expected">The preview shows the planned changes and leaves your files untouched.</p>
+          <details id="write-command" open>
+            <summary>Write the dependencies</summary>
+            <div class="install-line"><code id="add-command">fang add adler2</code></div>
+            <p>Fang records the dependencies in <code>rattle.json</code> and pins their revisions in <code>rattle.lock.json</code>. The starter’s BUILD target picks up their labels automatically.</p>
+          </details>
+          <details class="notes">
+            <summary>Fang can’t find the project?</summary>
+            <p>Run <code>fang locate-project</code> from the directory containing <code>rattle.json</code>. Check that the path points to the project you intended to change.</p>
+          </details>
+        </section>
+        <section id="run">
+          <h2>Build and run</h2>
+          <p>After adding the dependencies, build the starter and run it with the lockfile. Only build projects and dependencies you trust. Bazel can download and execute code.</p>
+          <div class="install-line"><code>fang build
+fang run --locked</code></div>
+          <p class="expected">The starter prints <code>20 + 22 = 42</code>. To use a dependency, import it in <code>src/main.rt</code>.</p>
+          <details class="notes">
+            <summary>Build or lockfile error?</summary>
+            <p>Run <code>fang check</code> to inspect the managed files. Check the compiler path and make sure Bazel is on your <code>PATH</code> before rebuilding.</p>
+          </details>
+        </section>
+        <nav aria-label="Step navigation" id="step-controls" hidden>
+          <a id="back-step" class="arrow-right" href="#install">Previous</a>
+          <a id="next-step" class="arrow-right" href="#find">Next</a>
+        </nav>
+      </div>
+    </div>
+    <script id="package-names" type="application/json">__PACKAGES__</script>

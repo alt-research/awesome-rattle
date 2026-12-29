@@ -1,0 +1,81 @@
+    <header class="work-heading">
+      <div>
+        <h1><i>Dependency</i> builder</h1>
+        <p>Choose libraries for your Rattle project. Preview the Fang command, Bazel declarations and JSON plan before you run anything.</p>
+      </div>
+      <img src="../dependencies.svg" width="288" height="155" alt="">
+    </header>
+
+    <noscript>
+      <p>Enable JavaScript to combine dependencies, or run the commands below in your Fang project. Use <code>fang plan NAME</code> to inspect the pins first.</p>
+      <ul class="static-packages">__STATIC_LIST__</ul>
+    </noscript>
+    <p id="selection-warning" role="status" hidden></p>
+    <div id="builder" hidden>
+      <section aria-labelledby="browse-title" id="browse" tabindex="-1">
+        <div class="work-title">
+          <h2 id="browse-title">Libraries</h2>
+          <a href="#selection" class="jump arrow-right">Selected (<span data-total>0</span>)</a>
+          <a class="arrow-out catalog-link" href="https://rattle.to/#libraries">Awesome Rattle</a>
+        </div>
+        <div class="fields">
+          <label class="search">
+            <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.3" cy="10.3" r="7.3"/><path d="m16 16 5 5"/>
+            </svg>
+            <input id="find" type="search" aria-label="Search libraries" placeholder="Search libraries" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <div class="dropdown category">
+            <button class="select" type="button" id="category-filter">
+              <span class="visually-hidden">Category</span><span class="select-value"></span>
+            </button>
+          </div>
+        </div>
+        <div class="summary">
+          <p id="library-count" role="status"></p>
+          <button id="reset" type="button" hidden>Clear filters</button>
+          <nav class="pagination" aria-label="Library pages">
+            <button type="button" aria-label="Previous page" class="page-arrow previous"></button>
+            <button type="button" aria-label="Next page" class="page-arrow next"></button>
+          </nav>
+        </div>
+        <ul id="matches"></ul>
+        <p id="empty" hidden>No libraries match. Try a shorter name or another category.</p>
+      </section>
+
+      <section id="selection" tabindex="-1" aria-labelledby="selected-title">
+        <div class="work-title">
+          <h2 id="selected-title">Selected (<span data-total>0</span>)</h2>
+          <button class="text-button" id="clear-all" type="button" hidden>Clear all</button>
+        </div>
+        <div id="unselected">
+          <p>Add a library to see its pinned revision and generate your command.</p>
+          <button type="button" id="example" class="line-button arrow-right">Try an example</button>
+        </div>
+        <div id="plan" hidden>
+          <ul id="chosen"></ul>
+          <div class="output-bar">
+            <div role="tablist" aria-label="Output format">
+              <button type="button" role="tab" id="cli" aria-controls="output">CLI</button>
+              <button type="button" role="tab" id="bazel" aria-controls="output">Bazel</button>
+              <button type="button" role="tab" id="json" aria-controls="output">JSON</button>
+            </div>
+            <label><input type="checkbox" id="dry-run"> Dry run</label>
+          </div>
+          <div id="output" role="tabpanel">
+            <pre tabindex="0"><code id="snippet"></code></pre>
+          </div>
+          <p id="plan-note" class="fine"></p>
+          <button type="button" class="line-button" id="share">
+            <svg viewBox="0 0 20 20" aria-hidden="true" class="nav-icon"><path d="M8 6l2-2a4.25 4.25 0 0 1 6 6l-2 2M6 8l-2 2a4.25 4.25 0 0 0 6 6l2-2M7 13l6-6"/></svg>
+            <span>Copy link</span>
+          </button>
+          <input id="share-url" aria-label="Selection link" readonly hidden>
+        </div>
+        <p class="start-link"><a href="../quickstart/" class="arrow-right">Follow the quickstart</a></p>
+        <a class="jump arrow-up" href="#browse">Back to libraries</a>
+        <p class="visually-hidden" role="status" id="change-status"></p>
+      </section>
+    </div>
+    <script id="catalog-data" type="application/json">__CATALOG__</script>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 155" color="#003020" fill="none">
+  <title>Open Fang manual with a bookmark</title>
+  <defs>
+    <pattern id="shadow" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M0 0V4" stroke="currentColor"/>
+    </pattern>
+    <path id="edge" d="M100 127Q156 96 186 105Q206 78 261 58"/>
+  </defs>
+  <path d="M18 96 107 155 280 80 182 20Z" fill="url(#shadow)"/>
+  <g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M15 88 182 13 268 66v7l-74 43q-5 10-16 8l-79 23-84-54Z" fill="currentColor"/>
+    <path d="m22 77 78 50v15L22 92Z" fill="currentColor"/>
+    <path d="M100 127 261 58v14q-55 20-75 47-30-9-86 22Z" fill="#f6f7ef"/>
+    <g stroke-width="1.1">
+      <use href="#edge" y="3"/><use href="#edge" y="6"/><use href="#edge" y="9"/><use href="#edge" y="12"/>
+    </g>
+    <path d="M22 77Q78 46 108 55Q128 28 183 8L261 58Q206 78 186 105Q156 96 100 127Z" fill="#f6f7ef"/>
+    <path d="M108 55 186 105v14"/>
+    <path d="M120 117q10-5 23-9v30l-12-4-11 12Z" fill="#a8f800"/>
+  </g>
+  <g transform="matrix(1 -.39 1 .64 44 75)">
+    <path d="M0 0h37v5H0Z" fill="currentColor"/>
+    <path d="M0 14H55M0 20H51M0 26H38M0 38H51M0 44H56M0 50H45M0 56H18" stroke="currentColor" stroke-width="1.5"/>
+  </g>
+  <g transform="matrix(1 -.6 1 .64 134 50)">
+    <path d="M0 0h52v17H0Z" fill="#a8f800" stroke="currentColor"/>
+    <path d="m6 4 5 4-5 4m9 0h10" stroke="currentColor" stroke-width="2"/>
+    <path d="M0 25H48M0 31H51M0 37H32M0 48H51M0 54H43" stroke="currentColor" stroke-width="1.5"/>
+  </g>
+</svg>

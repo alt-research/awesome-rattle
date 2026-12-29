@@ -6,7 +6,8 @@ function setupDropdown(trigger, options) {
   menu.className = "select-menu";
   menu.hidden = true;
   menu.setAttribute("role", "menu");
-  menu.setAttribute("aria-label", trigger.querySelector(".visually-hidden").textContent);
+  const title = trigger.labels[0] || trigger.querySelector(".visually-hidden");
+  menu.setAttribute("aria-label", title.textContent);
   trigger.setAttribute("aria-haspopup", "menu");
   trigger.setAttribute("aria-controls", menu.id);
   trigger.setAttribute("aria-expanded", "false");
@@ -50,12 +51,23 @@ function setupDropdown(trigger, options) {
   }
   compact.addEventListener("change", updateLabel);
 
+  // Fit the popup around the trigger without scrolling the page.
+  function placeMenu() {
+    menu.style.removeProperty("--menu-space");
+    const { top, bottom } = trigger.getBoundingClientRect();
+    const above = top - document.querySelector(".site-header").getBoundingClientRect().bottom;
+    const below = document.documentElement.clientHeight - bottom;
+    const upward = below < menu.offsetHeight + 12 && above > below;
+    menu.classList.toggle("opens-up", upward);
+    menu.style.setProperty("--menu-space", ((upward ? above : below) - 12) + "px");
+  }
+
   function toggle(open) {
     menu.hidden = !open;
     trigger.setAttribute("aria-expanded", String(open));
     if (open) {
-      menu.scrollIntoView({ block: "nearest" });
-      selected.scrollIntoView({ block: "nearest" });
+      placeMenu();
+      menu.scrollTop = selected.offsetTop - (menu.clientHeight - selected.offsetHeight) / 2;
       selected.focus({ preventScroll: true });
     }
   }
@@ -90,7 +102,9 @@ function setupDropdown(trigger, options) {
   document.addEventListener("click", dismiss);
   document.addEventListener("focusin", dismiss);
   window.addEventListener("resize", () => {
-    if (!menu.hidden && !trigger.offsetWidth) toggle(false);
+    if (menu.hidden) return;
+    if (trigger.offsetWidth) placeMenu();
+    else toggle(false);
   });
   return sync;
 }
