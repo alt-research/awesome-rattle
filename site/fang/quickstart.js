@@ -53,16 +53,29 @@ document.querySelector("#navigation [aria-current]").href = location.search || "
 
 const project = document.querySelector("#project");
 const create = document.querySelector("#new-command");
+const projectError = document.querySelector("#project-error");
 const reserved = new Set(["core", "std", "rattle", "alloc", "os", "heap", "global", "access", "all"]);
+// Match Fang's Project.check_identity using only the dependencies in this guide.
+const dependencyNames = new Map();
+for (const name of selected) {
+  dependencyNames.set(packages[name].module, name);
+  dependencyNames.set(packages[name].crate, name);
+}
 function updateProject() {
   const name = project.value;
-  const valid = /^[a-z][a-z0-9_]*$/.test(name) && !reserved.has(name);
-  document.querySelector("#project-error").textContent = valid ? "" : reserved.has(name)
-    ? "That name is reserved. Choose another name."
-    : "Start with a lowercase letter and use only lowercase letters, digits and underscores.";
+  let error = "";
+  if (!/^[a-z][a-z0-9_]*$/.test(name)) {
+    error = "Start with a lowercase letter and use only lowercase letters, digits and underscores.";
+  } else if (reserved.has(name)) {
+    error = "That name is reserved. Choose another name.";
+  } else if (dependencyNames.has(name)) {
+    error = "The " + dependencyNames.get(name) + " dependency uses this name. Choose a different project name.";
+  }
+  const valid = !error;
+  projectError.textContent = error;
   project.setAttribute("aria-invalid", String(!valid));
   create.parentElement.hidden = !valid;
-  create.textContent = valid ? "fang new " + name + " --rattle ../rattle/rattle\ncd " + name : "";
+  create.textContent = valid ? `fang new ${name} --rattle ../rattle/rattle && cd ./${name}` : "";
   resetCreate();
 }
 const resetCreate = addCopy(create, "Copy project commands");

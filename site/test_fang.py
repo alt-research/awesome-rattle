@@ -2,6 +2,7 @@
 
 import base64
 from hashlib import sha256
+from html import unescape
 from importlib.util import find_spec
 import json
 from pathlib import Path
@@ -52,6 +53,11 @@ class FangPages(unittest.TestCase):
             html = (self.fang / route / "index.html").read_text(encoding="utf-8")
             self.assertIn(f"<!--email_off-->{install}<!--/email_off-->", html.replace("<wbr>", ""))
 
+    def test_static_project_command(self):
+        html = (self.fang / "quickstart/index.html").read_text(encoding="utf-8")
+        command = re.search(r'<code id="new-command">(.+?)</code>', html, re.S)[1]
+        self.assertEqual(unescape(command), "fang new demo --rattle ../rattle/rattle && cd ./demo")
+
     def test_assets_and_catalog(self):
         for route in ("", "builder/", "quickstart/"):
             html = (self.fang / route / "index.html").read_text(encoding="utf-8")
@@ -81,6 +87,8 @@ class FangPages(unittest.TestCase):
                 self.assertEqual("pin" in entry, item["installable"])
                 if item["installable"]:
                     self.assertEqual(quickstart[name]["details"], entry["details"])
+                    self.assertEqual(quickstart[name]["module"], item["module"])
+                    self.assertEqual(quickstart[name]["crate"], item["target"].split(":")[-1])
                     self.assertEqual(entry["pin"]["revision"], item["revision"])
                     self.assertEqual(entry["evidence"], item["evidence"])
                     self.assertEqual(builder["header"] + "\n\n" + entry["bazel"] + "\n",
@@ -95,6 +103,36 @@ class FangPages(unittest.TestCase):
         path = root / url.path.lstrip("/")
         headers = {"Content-Security-Policy": self.policy} if root == self.fang else {}
         route.fulfill(path=path / "index.html" if path.is_dir() else path, headers=headers)
+
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_quickstart_project_names(self):
+        from playwright.sync_api import expect, sync_playwright
+
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page()
+            page.route("https://**/*", self.serve)
+            project = page.locator("#project")
+            command = page.locator("#new-command")
+            error = page.locator("#project-error")
+            for query, library, names in [
+                ("", "adler2", ("adler2", "adler2_rattle")),
+                ("?libs=url,serde_json", "serde_json", ("json_value", "serde_json_rattle")),
+            ]:
+                page.goto(FANG + "quickstart/" + query + "#new")
+                for name in names:
+                    with self.subTest(name=name):
+                        project.fill(name)
+                        expect(project).to_have_attribute("aria-invalid", "true")
+                        expect(error).to_contain_text(library)
+                        expect(command).to_be_hidden()
+                        expect(command).to_have_text("")
+
+            # A crate outside the current selection is a valid project name.
+            project.fill("adler2")
+            expect(project).to_have_attribute("aria-invalid", "false")
+            expect(error).to_be_empty()
+            expect(command).to_be_visible()
+            expect(command).to_have_text("fang new adler2 --rattle ../rattle/rattle && cd ./adler2")
 
     @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
     def test_builder_and_quickstart(self):
@@ -145,7 +183,7 @@ class FangPages(unittest.TestCase):
             self.assertFalse(page.locator("#new-command").is_visible())
             page.locator("#project").fill("hello")
             self.assertEqual(page.locator("#new-command").text_content(),
-                             "fang new hello --rattle ../rattle/rattle\ncd hello")
+                             "fang new hello --rattle ../rattle/rattle && cd ./hello")
             page.locator("#next-step").click()
             expect(page.locator("#add")).to_be_visible()
             self.assertEqual(page.locator("#preview-command").text_content(), "fang add serde_json adler2 --dry-run")

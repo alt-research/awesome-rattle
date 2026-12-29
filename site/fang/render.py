@@ -56,7 +56,10 @@ def render(out):
     layout = Template((SITE / "layout.html").read_text(encoding="utf-8"))
     data = library_data()
     available = {
-        item["name"]: dict(details=item["details"], proof=item["proof"], revision=item["pin"]["revision"][:10])
+        item["name"]: dict(
+            details=item["details"], proof=item["proof"], revision=item["pin"]["revision"][:10],
+            module=item["pin"]["module"], crate=item["pin"]["target"].split(":")[-1],
+        )
         for item in data["libraries"] if "pin" in item
     }
     if "adler2" not in available:
