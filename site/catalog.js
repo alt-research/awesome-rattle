@@ -67,6 +67,20 @@ const entries = groups.flatMap((group) => [...group.body.rows].map((row) => {
 }));
 
 const compact = matchMedia("(max-width: 32rem)");
+const filterToggle = document.querySelector("#filter-toggle");
+const filterCount = document.querySelector("#filter-count");
+filterToggle.addEventListener("click", () => {
+  const open = filterToggle.getAttribute("aria-expanded") === "true";
+  filterToggle.setAttribute("aria-expanded", String(!open));
+});
+toolbar.addEventListener("keydown", (event) => {
+  // An open dropdown handles the first Escape. Leave native search clearing alone.
+  if (event.key !== "Escape" || event.defaultPrevented || event.target === query ||
+      !compact.matches || filterToggle.getAttribute("aria-expanded") !== "true") return;
+  filterToggle.setAttribute("aria-expanded", "false");
+  filterToggle.focus({ preventScroll: true });
+});
+
 const categoryIds = links.map((link, index) => index ? link.hash.slice(1) : "");
 const syncCategory = setupDropdown(category, links.map((link, index) => [
   categoryIds[index], link.firstChild.textContent,
@@ -281,7 +295,9 @@ function filterLibraries(requestedPage = 1) {
   resultCount.textContent = pageCount > 1
     ? `${start + 1}–${start + visible.length} of ${total} libraries`
     : `${total} of ${entries.length} libraries`;
-  reset.hidden = !terms.length && !category.value && !proof.value;
+  const activeFilters = [category.value, proof.value].filter(Boolean).length;
+  filterCount.textContent = activeFilters ? ` (${activeFilters})` : "";
+  reset.hidden = !terms.length && !activeFilters;
   document.querySelector("#empty").hidden = total > 0;
 
   const url = catalogUrl(page);
@@ -320,6 +336,12 @@ for (const button of scopes) {
   });
 }
 query.addEventListener("input", update);
+query.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.isComposing && matchMedia("(pointer: coarse)").matches) {
+    query.blur();
+    catalog.scrollIntoView();
+  }
+});
 for (const trigger of [category, proof, order]) trigger.addEventListener("change", update);
 reset.addEventListener("click", () => {
   category.value = proof.value = query.value = "";

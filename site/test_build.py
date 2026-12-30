@@ -89,6 +89,68 @@ class LibraryPages(unittest.TestCase):
             self.assertEqual(static.locator(".resources li:visible > a").all_text_contents(), all_names)
 
     @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_phone_catalog_toolbar(self):
+        from playwright.sync_api import expect, sync_playwright
+
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page(viewport={"width": 320, "height": 568}, has_touch=True)
+            page.route("https://**/*", lambda route: route.abort())
+            url = (self.root / "index.html").as_uri() + "?proof=Core&order=name#libraries"
+            page.goto(url)
+            page.evaluate("document.fonts.ready")
+            toolbar = page.locator("#catalog-controls")
+            toggle = page.get_by_role("button", name=re.compile("^Filters"))
+            query = page.get_by_role("searchbox")
+            proof = page.locator("#proof-filter")
+            expect(toggle).to_have_attribute("aria-expanded", "false")
+            expect(toggle).to_contain_text("(1)")
+            expect(proof).to_be_hidden()
+            self.assertLessEqual(toolbar.bounding_box()["height"], 112)
+            self.assertGreaterEqual(toggle.bounding_box()["height"], 44)
+            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
+            toggle.tap()
+            expect(toggle).to_have_attribute("aria-expanded", "true")
+            expect(proof).to_contain_text("Core")
+            expect(page.locator("#order")).to_contain_text("By name")
+            proof.tap()
+            page.keyboard.press("Escape")
+            expect(proof).to_be_focused()
+            page.keyboard.press("Escape")
+            expect(toggle).to_be_focused()
+            expect(proof).to_be_hidden()
+            self.assertEqual(page.url, url)
+
+            query.fill("aes")
+            query.press("Enter")
+            expect(query).not_to_be_focused()
+            expect(page.locator(".library-name:visible").first).to_be_in_viewport()
+            page.get_by_role("button", name="Clear filters").tap()
+            expect(query).to_be_focused()
+            expect(toggle).not_to_contain_text("(1)")
+            page.set_viewport_size({"width": 768, "height": 1024})
+            expect(toggle).to_be_hidden()
+            expect(proof).to_be_visible()
+            expect(page.locator("#order")).to_contain_text("By name")
+
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_mobile_resource_links(self):
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page(viewport={"width": 320, "height": 568}, has_touch=True)
+            page.route("https://**/*", lambda route: route.abort())
+            for route in ("start", "tools", "examples"):
+                with self.subTest(route=route):
+                    page.goto((self.root / route / "index.html").as_uri())
+                    links = page.locator(".resources li > a")
+                    self.assertGreater(links.count(), 0)
+                    self.assertTrue(links.evaluate_all("""links => links.every(link =>
+                      link.offsetHeight >= 44 && link.offsetWidth === link.parentElement.clientWidth
+                    )"""))
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
     def test_mobile_filter_counts(self):
         from playwright.sync_api import sync_playwright
 
@@ -96,6 +158,7 @@ class LibraryPages(unittest.TestCase):
             page = browser.new_page(viewport={"width": 320, "height": 568}, has_touch=True)
             page.route("https://**/*", lambda route: route.abort())
             page.goto((self.root / "index.html").as_uri() + "?proof=Core#libraries")
+            page.locator("#filter-toggle").tap()
             categories = page.locator("#category-filter")
             proof = page.locator("#proof-filter")
             menu = page.get_by_role("menu")
@@ -184,6 +247,7 @@ class LibraryPages(unittest.TestCase):
             page.route("https://**/*", lambda route: route.abort())
             page.goto((self.root / "index.html").as_uri())
             page.evaluate("document.fonts.ready")
+            page.locator("#filter-toggle").tap()
             header = page.locator(".site-header").bounding_box()["height"]
             for selector in ("#category-filter", "#proof-filter", "#order"):
                 with self.subTest(selector=selector):
