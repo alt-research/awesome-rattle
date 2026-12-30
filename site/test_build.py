@@ -134,6 +134,67 @@ class LibraryPages(unittest.TestCase):
             expect(page.locator("#order")).to_contain_text("By name")
 
     @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_phone_copy_feedback(self):
+        from playwright.sync_api import expect, sync_playwright
+
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page(viewport={"width": 320, "height": 568}, has_touch=True)
+            page.route("https://**/*", lambda route: route.abort())
+            page.add_init_script("""Object.defineProperty(navigator, "clipboard", {
+                value: {writeText: async text => { window.copied = text; }}
+            })""")
+            page.goto((self.root / "libs/light-poseidon/index.html").as_uri() + "#fang")
+            page.evaluate("document.fonts.ready")
+            command = page.locator(".fang-command")
+            button = command.get_by_role("button")
+            for preview in (False, True):
+                with self.subTest(preview=preview):
+                    page.locator("#dry-run").set_checked(preview)
+                    height = command.bounding_box()["height"]
+                    width = button.bounding_box()["width"]
+                    button.tap()
+                    expect(button).to_have_text("Copied")
+                    self.assertEqual(page.evaluate("window.copied"), command.locator("code").inner_text())
+                    self.assertEqual(command.bounding_box()["height"], height)
+                    self.assertEqual(button.bounding_box()["width"], width)
+
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_phone_library_targets(self):
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page(viewport={"width": 375, "height": 667}, has_touch=True)
+            page.route("https://**/*", lambda route: route.abort())
+            page.goto((self.root / "index.html").as_uri() + "?q=aes#libraries")
+            for selector in (".library-actions a", ".library-actions button", "td:last-child a"):
+                box = page.locator(selector + ":visible").first.bounding_box()
+                self.assertGreaterEqual(min(box["height"], box["width"]), 44)
+            page.goto((self.root / "libs/aes/index.html").as_uri() + "#fang")
+            page.locator(".declarations summary").tap()
+            buttons = page.locator(".copy-value, .fang-command button")
+            self.assertEqual(buttons.count(), 5)
+            for button in buttons.all():
+                box = button.bounding_box()
+                self.assertGreaterEqual(min(box["height"], box["width"]), 44)
+
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
+    def test_phone_links_without_javascript(self):
+        from playwright.sync_api import sync_playwright
+
+        with sync_playwright() as playwright, playwright.chromium.launch(channel="chrome") as browser:
+            page = browser.new_page(viewport={"width": 375, "height": 667}, java_script_enabled=False)
+            page.route("https://**/*", lambda route: route.abort())
+            for route, fragment, heading in (
+                ("index.html", "libraries", "#category-label"),
+                ("libs/aes/index.html", "fang", "#fang h2"),
+            ):
+                with self.subTest(fragment=fragment):
+                    page.goto((self.root / route).as_uri() + "#" + fragment)
+                    header = page.locator(".site-header").bounding_box()
+                    self.assertGreater(page.evaluate("scrollY"), 0)
+                    self.assertGreaterEqual(page.locator(heading).bounding_box()["y"], header["height"])
+
+    @unittest.skipUnless(find_spec("playwright"), "Browser checks require Playwright and Chrome")
     def test_mobile_resource_links(self):
         from playwright.sync_api import sync_playwright
 

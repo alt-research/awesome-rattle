@@ -255,6 +255,8 @@ button, select { cursor: pointer; }
     visibility: hidden;
     pointer-events: none;
   }
+  /* Without the menu script the navigation occupies a second row. */
+  :root:has(.menu[hidden]) { --header: 6.5rem; }
   .site-header nav:has(.menu[hidden]) { flex-wrap: wrap; gap: 0; height: auto; padding-top: .5rem; }
   .menu[hidden] + #navigation {
     position: static;
@@ -910,6 +912,11 @@ code { font-size: .92em; }
   .category-browser > svg { grid-column: 4; grid-row: 1; justify-self: end; width: 4.65rem; }
   .library-body { row-gap: var(--section-space); }
   .library-body aside { padding: var(--section-space) 0 0; border: none; border-top: 1px solid var(--rule); }
+  /* Reserve room for Copy, Copied and Selected without rewrapping the command. */
+  .fang-command { gap: .375rem; padding-inline: .625rem; }
+  .fang-command button { min-width: 6.25rem; min-height: 2.75rem; justify-content: center; padding-inline: .4rem; }
+  .copy-value { width: 2.75rem; height: 2.75rem; }
+  .declarations pre { padding-right: 3.5rem; }
   .section-title { align-items: baseline; }
   .section-title h2 img { width: 1em; height: 1em; }
   .footer-grid { grid-template-columns: 1fr 1fr 1.25fr; gap: 1.65rem 1rem; padding-block: 2rem 1.5rem; }
@@ -984,16 +991,17 @@ code { font-size: .92em; }
   tbody tr {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: .5rem;
-    padding: 1rem 0 1.2rem;
+    gap: .125rem .5rem;
+    padding: .875rem 0 1rem;
     border-top: 1px solid var(--rule);
   }
   tbody :is(th,td), tbody td:last-child { width: auto; border: none; padding: 0; }
   tbody th { font-size: 1.125rem; }
   tbody td:first-of-type { grid-column: 1 / -1; grid-row: 2; }
   tbody td:last-child { align-self: start; line-height: 1.65; }
+  tbody td:last-child a { display: flex; align-items: center; min-height: 2.75rem; margin-block: -.55rem; }
   .library-actions { gap: 0 1.2rem; }
-  .library-actions > * { min-height: 2rem; line-height: 2rem; }
+  .library-actions :is(a, button) { min-height: 2.75rem; }
   .scope { gap: .4rem; }
   .reference { padding-block: 1.8rem 2.5rem; }
   .reading ul li { grid-template-columns: 1fr; gap: .4rem; padding-block: 1rem; }
