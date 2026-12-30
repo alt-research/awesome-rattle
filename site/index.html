@@ -29,9 +29,17 @@
               <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="10.3" cy="10.3" r="7.3"/><path d="m16 16 5 5"/>
               </svg>
-              <input id="library-query" type="search" aria-label="Search libraries" placeholder="Search by name, purpose, or category" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
+              <input id="library-query" type="search" aria-label="Search libraries" placeholder="Search by name, purpose, or category"
+                     enterkeyhint="search" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
               <kbd aria-hidden="true">/</kbd>
             </label>
+            <button type="button" id="filter-toggle" aria-expanded="false" aria-controls="category-filter proof-filter order">
+              <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M2 6h4m4 0h8M2 14h8m4 0h4" stroke-linecap="round"/>
+                <circle cx="8" cy="6" r="2"/><circle cx="12" cy="14" r="2"/>
+              </svg>
+              <span>Filters<span id="filter-count"></span><span class="visually-hidden"> and sorting</span></span>
+            </button>
             <div class="dropdown category">
               <button class="select" type="button" id="category-filter">
                 <span class="visually-hidden">Category</span>
@@ -56,7 +64,7 @@
           </div>
           <div class="summary">
             <p id="library-status" role="status"></p>
-            <button type="button" id="reset">Clear filters</button>
+            <button type="button" id="reset" aria-label="Clear filters">Clear<span> filters</span></button>
             <nav class="pagination" aria-label="Library pages above results" hidden></nav>
           </div>
         </div>
