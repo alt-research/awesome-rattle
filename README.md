@@ -42,6 +42,7 @@ Read the guide’s [`max` contract](https://github.com/anthropics/rattle/blob/ma
 - [Language reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md) — Look up syntax and contract rules while writing Rattle.
 - [AnTT primer](https://github.com/anthropics/rattle/blob/main/antt/docs/primer.md) — Learn the proof language used in Rattle contracts.
 - [Rattle Forum](https://rattleforum.com/rattle-first-contract) — Walk through the implementation, specification, and proof of the upstream `max` example, with a companion [Linux setup guide](https://rattleforum.com/install-rattle-linux).
+- [Rattle Field Guide](https://rattle-lang.org/) — Independent Rattle tutorial, AnTT syntax and proof-error cheatsheet, and a plain-language guide to what Rattle proofs guarantee.
 - [rattle.show](https://rattle.show) — Walkthroughs of Rattle programs that explain what each proof covers and what it assumes, including [zlib](https://rattle.show/exhibit/zlib) and a [worked machine-code example](https://rattle.show/machine-code).
 - [Rattlify](https://github.com/HiradEmami/rattlify) — Interactive lessons and puzzles for learning to read and write contracts in a browser.
 
